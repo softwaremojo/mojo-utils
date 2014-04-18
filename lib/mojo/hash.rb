@@ -29,7 +29,7 @@ module DeepSymbolisable
   def deep_symbolise(&block)
     method = self.class.to_s.downcase.intern
     syms = DeepSymbolisable::Symbolisers
-    syms.respond_to? method ? syms.send method, self, &block : self
+    syms.respond_to? method ? syms.send(method, self, &block) : self
   end
 
   module Symbolisers

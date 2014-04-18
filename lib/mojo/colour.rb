@@ -7,13 +7,13 @@ module Mojo
       define_method("#{ c }!") { |*args| colour! c, args[0] }
     }
 
-    @@colour = capable?
-
     # From AwesomePrint.colorize? by Michael Dvorkin
     # https://github.com/michaeldv/awesome_print/blob/master/lib/awesome_print/inspector.rb
     def self.capable?
       STDOUT.tty? && (ENV['TERM'] && ENV['TERM'] != 'dumb' || ENV['ANSICON'])
     end
+
+    @@colour = capable?
 
     def self.colour=(f)
       @@colour = f && capable?

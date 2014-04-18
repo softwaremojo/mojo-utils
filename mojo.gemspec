@@ -12,7 +12,7 @@ Gem::Specification.new do |s|
   s.homepage    = 'http://github.com/fissionxuiptz/mojo'
   s.license     = 'MIT'
 
-  s.summary     = 'Software Mojo library'
+  s.summary     = 'SoftwareMojo library'
   s.description = 'A library of useful ruby stuff'
 
   s.files       = `git ls-files`.split $/
