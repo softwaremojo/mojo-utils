@@ -15,8 +15,8 @@ Gem::Specification.new do |s|
   s.summary     = 'SoftwareMojo library'
   s.description = 'A library of useful ruby stuff'
 
-  s.files       = `git ls-files`.split $/
-  s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
-  s.test_files  = s.files.grep(%r{^(test|spec|features)/})
+  s.files       = `git ls-files`.split "\n"
+  s.executables = s.files.grep(/^bin\//) { |f| File.basename f }
+  s.test_files  = s.files.grep(/^(test|spec|features)\//)
   s.require_paths = ['lib']
 end
