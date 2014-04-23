@@ -1,3 +1,3 @@
-Dir['mojo/*'].each do |lib|
-  require File.dirname(__FILE__) + "/#{ lib.sub(/\.rb$/, '') }"
+Dir["#{ File.dirname(__FILE__) }/mojo/*"].each do |lib|
+  require lib.sub(/\.rb$/, '')
 end
