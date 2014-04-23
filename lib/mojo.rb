@@ -1,3 +1,3 @@
-%w(colour hash metameta version).each do |lib|
-  require File.dirname(__FILE__) + "/mojo/#{ lib }"
+Dir['mojo/*'].each do |lib|
+  require File.dirname(__FILE__) + "/#{ lib.sub(/\.rb$/, '') }"
 end
