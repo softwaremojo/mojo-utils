@@ -29,6 +29,7 @@ module Mojo
       y709:       proc { |r, g, b| N[0.2126 * r + 0.7152 * g + 0.0722 * b] },
       intensity:  proc { |r, g, b| N[(r + g + b) / 3.0] },
       luma:       proc { |*rgb| ATTRS[:y601][*rgb] },
+      luminance:  proc { |*rgb| ATTRS[:luma][*rgb] },
       lightness:  proc { |*rgb| N[(rgb.max + rgb.min) / 2] },
       saturation: proc { |*rgb| ATTRS[:s_hsl][*rgb] },
       v:          proc { |*rgb| N[rgb.max] },
