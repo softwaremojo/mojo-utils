@@ -1,9 +1,9 @@
+# :nodoc:
 module Mojo
+  # :nodoc:
   class Future < Thread
-    VERSION = "0.0.1"
-
     def self.all(futures)
-      Future { futures.map &:value }
+      Future { futures.map(&:value) }
     end
 
     def to_s
@@ -19,6 +19,6 @@ module Mojo
   end
 
   def self.Future(&block)
-    Future.start &block
+    Future.start(&block)
   end
 end
