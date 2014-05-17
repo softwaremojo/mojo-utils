@@ -1,10 +1,12 @@
-require File.dirname(__FILE__) + '/try'
+require_relative 'object/try'
+require_relative 'hash/accessible'
 
 # :nodoc:
 module Mojo
   # :nodoc:
   module Colour
     COLOURS = Marshal.load(File.binread(File.dirname(__FILE__) + '/../../data/colours.dat'))
+    COLOURS.instance_exec { extend Mojo::Hash::Accessible }
 
     ANSI_COLOURS = COLOURS.select { |k, v| v[:ansi] }.tap do |c|
       c.each { |k, v| c[k] = COLOURS[v[:ansi]] if v[:ansi].is_a? Symbol }
@@ -126,7 +128,7 @@ module Mojo
 
     def to_rgb
       case self
-      when Array then map { |e| e.to_rgb }
+      when Array then map { |e| e.try :to_rgb }
       when String, Symbol
         key = extract_colour || downcase
 

@@ -1,5 +1,7 @@
 require 'thread'
+require_relative 'object/eigenclass'
 
+# :nodoc:
 module Mojo
   # Erik Veen's Meta-Meta-Programming
   # http://www.erikveen.dds.nl/monitorfunctions/
@@ -118,11 +120,3 @@ module Mojo
 end
 
 Module.class_exec { include Mojo::MetaMeta }
-
-Object.class_exec do
-  def metaclass
-    class << self
-      self
-    end
-  end
-end
