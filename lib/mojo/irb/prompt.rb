@@ -9,9 +9,9 @@ module Mojo
     # :nodoc:
     module Prompt
       CHAR      = ?❯
-      WRAP      = proc { |str| '['.__red + str.__red(1) + ']'.__red }
-      PROMPT    = " #{ CHAR.__red }#{ CHAR.__red(1) }#{ CHAR.__white } "
-      SH_PROMPT = " #{ CHAR.__red }   "
+      WRAP      = proc { |str| '['.intern.red + str.intern.red(1) + ']'.intern.red }
+      PROMPT    = " #{ CHAR.intern.red }#{ CHAR.intern.red(1) }#{ CHAR.intern.white } "
+      SH_PROMPT = " #{ CHAR.intern.red }   "
 
       def self.apply!
         setup
@@ -34,7 +34,7 @@ module Mojo
           PROMPT_S: short_prompt << '%l',
           PROMPT_C: short_prompt,
           PROMPT_N: short_prompt,
-          RETURN:   "#{ (CHAR * 3).__red } %s\n"
+          RETURN:   "#{ (CHAR * 3).intern.red } %s\n"
         }
 
         ::IRB.conf[:USE_READLINE] = true
