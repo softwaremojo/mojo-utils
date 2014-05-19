@@ -18,9 +18,7 @@ module Mojo
 
     ANSI_COLOURS.keys.each do |c|
       define_method(c)           { |*args| apply_colour  c, args[0] }
-      define_method("__#{ c }")  { |*args| apply_colour  c, args[0] }
       define_method("#{ c }!")   { |*args| apply_colour! c, args[0] }
-      define_method("__#{ c }!") { |*args| apply_colour! c, args[0] }
     end
 
     # Normalize

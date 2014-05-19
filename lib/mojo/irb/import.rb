@@ -30,12 +30,12 @@ module Mojo
 
     def self.__require(g, rethrow = false)
       if require g
-        $__mojo_gems << g.__green
+        $__mojo_gems << g.intern.green
       else
-        $__mojo_gems << g.__black(1)
+        $__mojo_gems << g.intern.black(1)
       end
     rescue LoadError
-      rethrow ? raise(LoadError) : $__mojo_gems << g.__red
+      rethrow ? raise(LoadError) : $__mojo_gems << g.intern.red
     end
 
     def self.__run(g, method = nil)
