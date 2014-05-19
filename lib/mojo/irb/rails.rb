@@ -46,3 +46,5 @@ module Mojo
     end
   end
 end
+
+include Mojo::IRB::Rails
