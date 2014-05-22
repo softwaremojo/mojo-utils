@@ -4,9 +4,11 @@ module Mojo
   module Object
     # :nodoc:
     module InterestingMethods
+
       def interesting_methods(obj = self)
         (obj.methods - Object.new.methods).sort
       end
+
     end
   end
 end

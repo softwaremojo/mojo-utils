@@ -6,9 +6,11 @@ module Mojo
   module IRB
     # :nodoc:
     module Clipboard
+
       def ep
-        IRB.CurrentContext.workspace.evaluate(self, paste)
+        ::IRB.CurrentContext.workspace.evaluate(self, paste)
       end
+
     end
   end
 end

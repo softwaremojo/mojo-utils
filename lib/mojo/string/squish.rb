@@ -4,6 +4,7 @@ module Mojo
   module String
     # :nodoc:
     module Squish
+
       def squish
         dup.squish!
       end
@@ -12,6 +13,7 @@ module Mojo
         strip!
         gsub!(/[[:space:]]+/, ' ')
       end
+
     end
   end
 end

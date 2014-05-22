@@ -1,9 +1,12 @@
+require_relative 'remove'
+
 # :nodoc:
 module Mojo
   # :nodoc:
   module String
     # :nodoc:
     module Squash
+
       def squash
         dup.squash!
       end
@@ -11,6 +14,7 @@ module Mojo
       def squash!
         remove!(/[[:space:]]+/)
       end
+
     end
   end
 end

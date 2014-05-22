@@ -4,6 +4,7 @@ module Mojo
   module String
     # :nodoc:
     module LevenshteinDistance
+
       def levenshtein_distance(str)
         m = to_s.length
         n = str.to_s.length
@@ -29,6 +30,7 @@ module Mojo
 
         d[m][n]
       end
+
     end
   end
 end

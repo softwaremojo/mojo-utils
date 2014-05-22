@@ -4,9 +4,11 @@ module Mojo
   module Object
     # :nodoc:
     module Display
+
       def display
         tap { |o| puts o }
       end
+
     end
   end
 end

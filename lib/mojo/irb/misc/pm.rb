@@ -1,6 +1,10 @@
+# :nodoc:
 module Mojo
+  # :nodoc:
   module IRB
+    # :nodoc:
     module Misc
+
       def pm(obj, *options) # Print methods
         methods = obj.methods
         methods -= Object.methods unless options.include? :more
@@ -33,6 +37,7 @@ module Mojo
 
         data.size
       end
+
     end
   end
 end
