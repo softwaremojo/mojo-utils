@@ -4,6 +4,7 @@ module Mojo
   module String
     # :nodoc:
     module Remove
+
       def remove(pattern)
         dup.remove!(pattern)
       end
@@ -11,6 +12,7 @@ module Mojo
       def remove!(pattern)
         gsub!(pattern, '')
       end
+
     end
   end
 end

@@ -5,20 +5,24 @@ require_relative 'hash/accessible'
 module Mojo
   # :nodoc:
   module Colour
+    def self.included(base)
+      base.extend(ClassMethods)
+    end
+
     COLOURS = Marshal.load(File.binread(File.dirname(__FILE__) + '/../../data/colours.dat'))
-    COLOURS.instance_exec { extend Mojo::Hash::Accessible }
+    # COLOURS.instance_exec { extend Mojo::Hash::Accessible }
 
     ANSI_COLOURS = COLOURS.select { |k, v| v[:ansi] }.tap do |c|
-      c.each { |k, v| c[k] = COLOURS[v[:ansi]] if v[:ansi].is_a? Symbol }
+      c.each { |k, v| c[k] = COLOURS[v[:ansi]] if v[:ansi].is_a? ::Symbol }
     end
 
     FISH_COLOURS = COLOURS.select { |k, v| v[:fish] }.tap do |c|
-      c.each { |k, v| c[k] = COLOURS[v[:fish]] if v[:fish].is_a? Symbol }
+      c.each { |k, v| c[k] = COLOURS[v[:fish]] if v[:fish].is_a? ::Symbol }
     end
 
     ANSI_COLOURS.keys.each do |c|
-      define_method(c)           { |*args| apply_colour  c, args[0] }
-      define_method("#{ c }!")   { |*args| apply_colour! c, args[0] }
+      define_method(c)         { |*args| apply_colour  c, args[0] }
+      define_method("#{ c }!") { |*args| apply_colour! c, args[0] }
     end
 
     # Normalize
@@ -83,44 +87,45 @@ module Mojo
     ATTRS.each do |attr, p|
       define_method(attr) do
         case self
-        when Array          then map { |e| e.try attr }
-        when String, Symbol then p[*to_rgb]
+        when ::Array            then map { |e| e.try attr }
+        when ::String, ::Symbol then p[*to_rgb]
         end
       end
     end
 
-    # From AwesomePrint.colorize? by Michael Dvorkin
-    # https://github.com/michaeldv/awesome_print/blob/master/lib/awesome_print/inspector.rb
-    def self.capable?
-      STDOUT.tty? && (ENV['TERM'] && ENV['TERM'] != 'dumb' || ENV['ANSICON'])
-    end
+    module ClassMethods
+      # From AwesomePrint.colorize? by Michael Dvorkin
+      # https://github.com/michaeldv/awesome_print/blob/master/lib/awesome_print/inspector.rb
+      def capable?
+        STDOUT.tty? && (ENV['TERM'] && ENV['TERM'] != 'dumb' || ENV['ANSICON'])
+      end
 
-    @@colour = capable?
+      def colour=(f)
+        @@colour = f && self.capable?
+      end
 
-    def self.colour=(f)
-      @@colour = f && capable?
-    end
-
-    def self.colour?
-      @@colour
+      def colour?
+        @@colour = self.capable? unless defined? @@colour
+        @@colour
+      end
     end
 
     def colour?
-      @@colour
+      self.class.colour?
     end
 
     def uncolour
       case self
-      when String then gsub(/\e\[[0-9;]+?m(.*?)\e\[0m/, '\\1')
-      when Array  then map { |e| e.try :uncolour }
+      when ::String then gsub(/\e\[[0-9;]+?m(.*?)\e\[0m/, '\\1')
+      when ::Array  then map { |e| e.try :uncolour }
       else self
       end
     end
 
     def uncolour!
       case self
-      when String then replace uncolour
-      when Array  then each { |e| e.try :uncolour! }
+      when ::String then replace uncolour
+      when ::Array  then each { |e| e.try :uncolour! }
       end
 
       self
@@ -128,8 +133,8 @@ module Mojo
 
     def to_rgb
       case self
-      when Array then map { |e| e.try :to_rgb }
-      when String, Symbol
+      when ::Array then map { |e| e.try :to_rgb }
+      when ::String, ::Symbol
         key = extract_colour || downcase
 
         if (rgb = FISH_COLOURS[key.to_sym] || FISH_COLOURS.find { |k, v| v[:hex] == key }.try(:last))
@@ -145,8 +150,8 @@ module Mojo
 
     def coloured?
       case self
-      when String then !!extract_colour
-      when Array  then map { |e| e.try :coloured? }
+      when ::String then !!extract_colour
+      when ::Array  then map { |e| e.try :coloured? }
       end
     end
 
@@ -154,22 +159,22 @@ module Mojo
 
     def extract_colour
       case self
-      when String
+      when ::String
         if (m = match(/\e\[[01];(?<code>3[0-8])m.*?\e\[0m/))
           c = ANSI_COLOURS.detect { |k, v| v[:code] == m[:code].to_i }
           c ? c[0] : nil
         end
-      when Array
+      when ::Array
         map { |e| e.try :colour }
       end
     end
 
     def apply_colour(name, intense = false)
       return case self
-             when String, Symbol
+             when ::String, ::Symbol
                code = ANSI_COLOURS[name][:code]
                "\e[#{ intense ? 1 : 0 };#{ code }m#{ self }\e[0m"
-             when Array
+             when ::Array
                map { |e| e.try name, intense }
              end if colour?
 
@@ -178,8 +183,8 @@ module Mojo
 
     def apply_colour!(name, intense = false)
       case self
-      when String then replace send(name, intense)
-      when Array  then each { |e| e.try "#{ name }!", intense }
+      when ::String then replace send(name, intense)
+      when ::Array  then each { |e| e.try "#{ name }!", intense }
       end if colour?
 
       self
@@ -187,9 +192,6 @@ module Mojo
   end
 end
 
-[String, Symbol, Array].each do |c|
-  c.class_exec do
-    include Mojo::Colour
-    extend Mojo::Colour
-  end
-end
+String.class_exec { include Mojo::Colour }
+Symbol.class_exec { include Mojo::Colour }
+Array.class_exec  { include Mojo::Colour }

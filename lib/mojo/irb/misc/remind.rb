@@ -1,6 +1,10 @@
+# :nodoc:
 module Mojo
+  # :nodoc:
   module IRB
+    # :nodoc:
     module Misc
+
       def remind
         sep = ?= * 100
         puts <<-EOS.gsub(/^\s+\|/, '')
@@ -28,6 +32,7 @@ module Mojo
           |#{ sep.black }
         EOS
       end
+
     end
   end
 end

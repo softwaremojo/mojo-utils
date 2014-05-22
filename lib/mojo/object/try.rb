@@ -4,6 +4,7 @@ module Mojo
   module Object
     # :nodoc:
     module Try
+
       def try(*args, &block)
         if args.empty? && block_given?
           yield self
@@ -11,6 +12,7 @@ module Mojo
           public_send(*args, &block) if respond_to? args.first
         end
       end
+
     end
   end
 end

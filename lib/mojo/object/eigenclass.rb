@@ -4,11 +4,13 @@ module Mojo
   module Object
     # :nodoc:
     module Eigenclass
+
       def eigenclass
         class << self
           self
         end
       end
+
     end
   end
 end
