@@ -132,7 +132,7 @@ module Mojo
       when String, Symbol
         key = extract_colour || downcase
 
-        if (rgb = FISH_COLOURS[key.to_sym] || FISH_COLOURS.find { |k, v| v[:hex] == key })
+        if (rgb = FISH_COLOURS[key.to_sym] || FISH_COLOURS.find { |k, v| v[:hex] == key }.try(:last))
           rgb[:rgb].map(&:to_f)
         else
           (key = key.to_s).sub!(/^#?(\h)(\h)(\h)$/, '\1\1\2\2\3\3')
