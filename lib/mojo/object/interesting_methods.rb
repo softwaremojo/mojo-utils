@@ -6,7 +6,7 @@ module Mojo
     module InterestingMethods
 
       def interesting_methods(obj = self)
-        (obj.methods - Object.new.methods).sort
+        (obj.methods - ::Object.new.methods).sort
       end
 
     end
