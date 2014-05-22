@@ -16,7 +16,8 @@ Gem::Specification.new do |s|
   s.description = 'A library of useful ruby stuff'
 
   s.files       = `git ls-files`.split "\n"
+  s.extensions  = ['ext/damerau_levenshtein/extconf.rb']
   s.executables = s.files.grep(/^bin\//) { |f| File.basename f }
   s.test_files  = s.files.grep(/^(test|spec|features)\//)
-  s.require_paths = ['lib']
+  s.require_paths = ['lib', 'lib/mojo']
 end

@@ -1,5 +1,5 @@
 require_relative 'string/cut'
-require_relative 'string/levenshtein_distance'
+require_relative 'string/distance'
 require_relative 'string/remove'
 require_relative 'string/squash'
 require_relative 'string/squish'
