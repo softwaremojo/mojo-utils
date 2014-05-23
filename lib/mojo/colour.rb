@@ -10,7 +10,7 @@ module Mojo
     end
 
     COLOURS = Marshal.load(File.binread(File.dirname(__FILE__) + '/../../data/colours.dat'))
-    # COLOURS.instance_exec { extend Mojo::Hash::Accessible }
+    COLOURS.instance_exec { extend Mojo::Hash::Accessible }
 
     ANSI_COLOURS = COLOURS.select { |k, v| v[:ansi] }.tap do |c|
       c.each { |k, v| c[k] = COLOURS[v[:ansi]] if v[:ansi].is_a? ::Symbol }
