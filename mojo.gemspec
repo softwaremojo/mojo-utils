@@ -19,5 +19,5 @@ Gem::Specification.new do |s|
   s.extensions  = ['ext/damerau_levenshtein/extconf.rb']
   s.executables = s.files.grep(/^bin\//) { |f| File.basename f }
   s.test_files  = s.files.grep(/^(test|spec|features)\//)
-  s.require_paths = ['lib', 'lib/mojo']
+  s.require_paths = ['lib']
 end

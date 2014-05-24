@@ -5,6 +5,8 @@ require_relative 'irb/benchmark'
 require_relative 'irb/misc'
 require_relative 'irb/rails'
 
+require_relative 'dev'
+
 require_relative 'object/interesting_methods'
 require_relative 'object/local_methods'
 
