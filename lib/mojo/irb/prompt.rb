@@ -60,7 +60,7 @@ module Mojo
       end
 
       def self.current_ruby
-        @@current_ruby ||= ENV['RBENV_VERSION']
+        @@current_ruby ||= ENV['RBENV_VERSION'] || `rbenv version-name`.strip
       end
 
       def self.cwd
