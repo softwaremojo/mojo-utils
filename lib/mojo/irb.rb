@@ -1,4 +1,5 @@
 require_relative 'irb/import'
+require_relative 'irb/fast_load'
 require_relative 'irb/prompt'
 require_relative 'irb/clipboard'
 require_relative 'irb/benchmark'
