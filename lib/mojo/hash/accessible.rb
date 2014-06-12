@@ -5,7 +5,7 @@ module Mojo
     # :nodoc:
     module Accessible
       def method_missing(method)
-        has_key? method ? self[method] : super
+        has_key?(method) ? self[method] : super
       end
     end
   end
