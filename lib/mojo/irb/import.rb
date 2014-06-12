@@ -10,6 +10,9 @@ module Mojo
       args.each do |g|
         begin
           g, method = g.split('#')
+
+          next if g.empty?
+
           __require g, true
           __run g, method
         rescue LoadError
@@ -29,11 +32,11 @@ module Mojo
     private
 
     def self.__require(g, rethrow = false)
-      if require g
-        $__mojo_gems << g.intern.green
-      else
-        $__mojo_gems << g.intern.black(1)
-      end
+      $__mojo_gems << if require g
+                        g.intern.green
+                      else
+                        g.intern.black(1)
+                      end
     rescue LoadError
       rethrow ? raise(LoadError) : $__mojo_gems << g.intern.red
     end
