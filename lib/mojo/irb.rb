@@ -4,6 +4,7 @@ require_relative 'irb/clipboard'
 require_relative 'irb/benchmark'
 require_relative 'irb/misc'
 require_relative 'irb/rails'
+require_relative 'irb/shell'
 
 require_relative 'dev'
 

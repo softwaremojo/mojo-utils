@@ -1,0 +1,15 @@
+# :nodoc:
+module Mojo
+  # :nodoc:
+  module IRB
+    # :nodoc:
+    module Shell
+
+      def cd(target = ENV['HOME'])
+        Dir.chdir(target.strip)
+        "Directory changed to #{ Dir.pwd }"
+      end
+
+    end
+  end
+end
