@@ -1,5 +1,8 @@
+# :nodoc:
 module Mojo
+  # :nodoc:
   module Float
+    # :nodoc:
     module ToRad
       RADIAN_PER_DEGREE = Math::PI / 180.0
 
