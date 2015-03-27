@@ -52,4 +52,4 @@ module Mojo
   end
 end
 
-include Mojo::IRB::FastLoad
+extend Mojo::IRB::FastLoad
