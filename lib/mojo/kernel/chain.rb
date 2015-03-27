@@ -1,5 +1,7 @@
 module Kernel
-  private def chain(*funcs)
+  private
+
+  def chain(*funcs)
     lambda do |x|
       funcs.inject x do |val, func|
         func.is_a?(Proc) ? func.call(val) : val.send(func)
