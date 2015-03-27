@@ -4,4 +4,4 @@ require_relative 'shell/clear'
 require_relative 'shell/dir'
 require_relative 'shell/pwd'
 
-include Mojo::IRB::Shell
+extend Mojo::IRB::Shell

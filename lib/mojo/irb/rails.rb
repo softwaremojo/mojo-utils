@@ -42,9 +42,24 @@ module Mojo
             key ? all.order(key) : all
           end
         end
+
+        def formatted_routes
+          ActionDispatch::Routing::RoutesInspector.new(
+            ::Rails.application.routes.routes
+          ).format(
+            ActionDispatch::Routing::ConsoleFormatter.new
+          ).split("\n")
+        end
+
+        def route(filter = nil)
+          ::Rails.application.reload_routes!
+          fr = formatted_routes
+          fr.select! { |r| r.match(filter) } if filter
+          puts fr
+        end
       end
     end
   end
 end
 
-include Mojo::IRB::Rails
+extend Mojo::IRB::Rails if defined? Rails
