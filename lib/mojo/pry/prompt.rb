@@ -15,12 +15,23 @@ module Mojo
 
       def self.apply!
         setup
-        # ::IRB.conf[:PROMPT_MODE] = :INFORMATIVE
       end
 
       private
 
+      def colour(name, text)
+        "\001#{Pry::Helpers::Text.send name, '{text}'}\002".sub '{text}', "\002#{text}\001"
+      end
+
       def self.setup
+        Pry.config.prompt = [
+          proc do |object, nest_level, pry|
+            prompt  = colour :bright_black, Pry.view_clip(object)
+            prompt += ":#{nest_level}" if nest_level > 0
+            prompt += colour :cyan, ' » '
+          end, proc { |object, nest_level, pry| colour :cyan, '» ' }
+        ]
+
         # ::IRB.conf[:PROMPT][:SHORT] = {
         #   PROMPT_I: "%03n:%i #{ CHAR * 3 } ",
         #   PROMPT_C: "%03n:%i   * ",

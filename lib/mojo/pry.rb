@@ -12,4 +12,4 @@ require_relative 'dev'
 require_relative 'object/interesting_methods'
 require_relative 'object/local_methods'
 
-# Mojo::IRB::Prompt.apply!
+Mojo::Pry::Prompt.apply!
