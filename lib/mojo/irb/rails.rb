@@ -1,32 +1,44 @@
-# :nodoc:
-module Mojo
+if defined? ::Rails
+  require_relative 'rails/sql'
+
   # :nodoc:
-  module IRB
+  module Mojo
     # :nodoc:
-    module Rails
-      if defined? ::Rails
+    module IRB
+      # :nodoc:
+      module Rails
         def self.models
-          Dir[File.join ::Rails.root, 'app', 'models', '*.rb'].map { |f|
-            f.split('/').last.split('.').first.camelize.constantize
-          }.tap { |klasses|
-            klasses << PaperTrail::Version if defined? PaperTrail::Version
-          }.select { |klass|
-            klass.respond_to? :count
-          }
+          ::Rails.application.eager_load!
+
+          extras = [PaperTrail::VersionAssociation] rescue []
+
+          ActiveRecord::Base.descendants
+            .reject(&:abstract_class)
+            .sort_by(&:to_s)
+            .delete_if { |klass| extras.include? klass }
+            .map { |klass| [klass] + klass.descendants }
+            .select { |klasses| klasses.first.superclass == ActiveRecord::Base }
+            .tap { |klasses| klasses << extras }
+            .flatten
         end
 
         def models
           if defined? Hirb
-            puts Hirb::Helpers::AutoTable.render(Rails.models)
+            puts Hirb::Helpers::UnicodeTable.render(Rails.models, headers: false)
           else
             Rails.models.map(&:to_s)
           end
         end
 
         def records
-          rec = Rails.models.map { |model| [model.to_s, model.unscoped.count] }
+          rec = SQL.with_quiet_logger do
+            Rails.models.map do |model|
+              [(model.superclass == ActiveRecord::Base ? model.to_s : " - #{model}"), model.unscoped.count]
+            end
+          end
+
           if defined? Hirb
-            puts Hirb::Helpers::AutoTable.render(rec)
+            puts Hirb::Helpers::UnicodeTable.render(rec, headers: false)
           else
             rec
           end
@@ -36,9 +48,11 @@ module Mojo
 
         models.each do |model|
           define_method(model.to_s.demodulize.underscore.pluralize) do
+            has_column = proc { |name| model.column_names.include? name.to_s }
             all = model.all
             key = model.primary_key
-            key = [:ancestor_id, :descendant_id] if key.nil? && model.column_names.include?('ancestor_id')
+            key = :created_at if key && model.column_types[key].class.to_s[/Uuid$/] && has_column[:created_at]
+            key = [:ancestor_id, :descendant_id] if key.nil? && has_column[:ancestor_id]
             key ? all.order(key) : all
           end
         end
@@ -57,9 +71,22 @@ module Mojo
           fr.select! { |r| r.match(filter) } if filter
           puts fr
         end
+
+        def with_quiet_logger(&block)
+          SQL.with_quiet_logger &block
+        end
+
+        def sql(str = '')
+          SQL.sql str
+        end
+
+        def show(table)
+          SQL.describe_table(table)
+          SQL.describe_indices(table)
+        end
       end
     end
   end
-end
 
-extend Mojo::IRB::Rails if defined? Rails
+  extend Mojo::IRB::Rails
+end
