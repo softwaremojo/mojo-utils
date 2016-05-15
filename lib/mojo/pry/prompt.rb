@@ -9,15 +9,13 @@ module Mojo
     # :nodoc:
     module Prompt
       CHAR      = ?❯
-      WRAP      = proc { |str| '['.intern.red + str.intern.red(1) + ']'.intern.red }
+      WRAP      = proc { |str| '['.intern.red + str.to_s.intern.red(1) + ']'.intern.red }
       PROMPT    = " #{ CHAR.intern.red }#{ CHAR.intern.red(1) }#{ CHAR.intern.white } "
       SH_PROMPT = " #{ CHAR.intern.red }   "
 
       def self.apply!
         setup
       end
-
-      private
 
       def self.setup
         ::Pry.config.prompt = [

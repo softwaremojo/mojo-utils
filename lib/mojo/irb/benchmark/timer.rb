@@ -5,10 +5,8 @@ module Mojo
     # :nodoc:
     module Benchmark
 
-      def timer(&block)
-        result = nil
-        puts ::Benchmark.measure { result = block.() }
-        result
+      def timer
+        puts ::Benchmark.measure { yield }
       end
 
     end

@@ -45,7 +45,7 @@ module Mojo
       return unless method
 
       # camelize
-      klass = g.to_s
+      klass = g.to_s.split('-', 2).first
       klass = klass.sub(/^[a-z\d]*/) { $&.capitalize }
       klass.gsub!(/(?:_|(\/))([a-z\d]*)/i) { "#{ $1 }#{ $2.capitalize }" }
       klass.gsub!('/', '::')
