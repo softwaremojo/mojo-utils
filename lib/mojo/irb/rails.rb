@@ -13,6 +13,7 @@ if defined? ::Rails
           extras = [PaperTrail::VersionAssociation] rescue []
 
           ActiveRecord::Base.descendants
+            .select(&:table_exists?)
             .reject(&:abstract_class)
             .sort_by(&:to_s)
             .delete_if { |klass| extras.include? klass }
