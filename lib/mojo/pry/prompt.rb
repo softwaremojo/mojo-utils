@@ -28,6 +28,7 @@ module Mojo
         [
           WRAP[current_ruby],
           WRAP[cwd],
+          WRAP[Time.now.strftime('%Y-%m-%d %H:%M:%S')],
           WRAP["#{ ::Pry.view_clip obj }:#{ level }"]
         ].join('-') + PROMPT
       end
