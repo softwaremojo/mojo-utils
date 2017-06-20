@@ -1,14 +1,11 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module Object
-    # :nodoc:
-    module It
+# frozen_string_literal: true
 
+module Mojo
+  module Object
+    module It
       def it
         self
       end
-
     end
   end
 end

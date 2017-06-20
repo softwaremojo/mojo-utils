@@ -1,19 +1,17 @@
+# frozen_string_literal: true
+
 if defined? ::Rails
-  # :nodoc:
   module Mojo
-    # :nodoc:
     module IRB
-      # :nodoc:
       module Rails
-        # :nodoc:
         class SQL
           class << self
-            def with_quiet_logger(&block)
+            def with_quiet_logger
               return_value = nil
 
               ActiveRecord::Base.logger.level.tap do |level|
                 ActiveRecord::Base.logger.level = Logger::FATAL
-                return_value = block.call
+                return_value = yield
                 ActiveRecord::Base.logger.level = level
               end
 

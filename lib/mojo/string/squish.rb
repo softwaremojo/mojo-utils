@@ -1,10 +1,8 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module String
-    # :nodoc:
-    module Squish
+# frozen_string_literal: true
 
+module Mojo
+  module String
+    module Squish
       def squish
         dup.squish!
       end
@@ -13,7 +11,6 @@ module Mojo
         strip!
         gsub!(/[[:space:]]+/, ' ')
       end
-
     end
   end
 end

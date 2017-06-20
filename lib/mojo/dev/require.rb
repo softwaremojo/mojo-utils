@@ -1,20 +1,21 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module Dev
-    # :nodoc:
-    module Require
+# frozen_string_literal: true
 
-      def dev_require(g)
-        __req g
+require 'singleton'
+require_relative '../global'
+
+module Mojo
+  module Dev
+    module Require
+      def dev_require(gem_name)
+        __req gem_name
       end
 
-      def dev_load(g)
-        __req g, true
+      def dev_load(gem_name)
+        __req gem_name, true
       end
 
       def dev_reload
-        dev_load @@_last_loaded if defined? @@_last_loaded
+        dev_load Global.last_loaded if Global.last_loaded
       end
 
       def dev_retry
@@ -22,26 +23,24 @@ module Mojo
         eval last_command
       end
 
-      alias_method :drl, :dev_reload
-      alias_method :drt, :dev_retry
+      alias drl dev_reload
+      alias drt dev_retry
 
       private
 
-      def __req(g, _load = false)
+      def __req(gem_name, use_load = false)
         return puts '$DEV_PATH must be set' unless ENV['DEV_PATH']
 
-        @@_last_loaded = g
-        g.sub!(/\.rb$/, '')
-        f = "#{ File.expand_path(ENV['DEV_PATH']) }/#{ g.split('/')[0] }/lib/#{ g }#{ '.rb' if _load }"
+        Global.last_loaded = gem_name
+        gem_name.sub!(/\.rb$/, '')
+        file = "#{File.expand_path(ENV['DEV_PATH'])}/#{gem_name.split('/')[0]}/lib/#{gem_name}#{'.rb' if use_load}"
 
-        _load ? load(f) : require(f)
+        use_load ? load(file) : require(file)
       end
 
       def last_command
-        last = Readline::HISTORY.to_a[-2]
-        ['dev_retry', 'drt'].include?(last) ? @@_last_command : (@@_last_command = last)
+        %w[dev_retry drt].include?(cmd = Readline::HISTORY.to_a[-2]) ? Global.dev_last_command : (Global.dev_last_command = cmd)
       end
-
     end
   end
 end

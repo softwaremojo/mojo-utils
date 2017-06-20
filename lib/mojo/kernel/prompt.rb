@@ -1,5 +1,7 @@
+# frozen_string_literal: true
+
 module Kernel
-  CONVERSIONS = %i(to_i to_f to_r to_sym to_c)
+  CONVERSIONS = [%i[to_i to_f to_r to_sym to_c]].freeze
 
   private
 

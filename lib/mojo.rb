@@ -1,10 +1,8 @@
-# main module definition
-Dir["#{ File.dirname(__FILE__) }/mojo/*"].each do |lib|
-  require lib.sub(/\.rb$/, '')
-end
+# frozen_string_literal: true
 
 require_relative 'mojo/version'
 
+require_relative 'mojo/global'
 require_relative 'mojo/object'
 require_relative 'mojo/colour'
 require_relative 'mojo/future'

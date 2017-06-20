@@ -1,14 +1,15 @@
+# frozen_string_literal: true
+
 require 'thread'
 require_relative 'object/eigenclass'
 
-# :nodoc:
 module Mojo
   # Erik Veen's Meta-Meta-Programming
   # http://www.erikveen.dds.nl/monitorfunctions/
   module MetaMeta
-    def wrap(*method_names, &block)
-      fail ArgumentError, 'method is missing' if method_names.empty?
-      fail ArgumentError, 'block is missing'  unless block_given?
+    def wrap(*method_names)
+      raise ArgumentError, 'method is missing' if method_names.empty?
+      raise ArgumentError, 'block is missing'  unless block_given?
 
       Thread.exclusive do
         method_names.flatten.each do |method_name|
@@ -20,26 +21,26 @@ module Mojo
           module_eval <<-EOF
 
             # Get the method which is to be wrapped.
-            method = instance_method(:"#{ method_name }") rescue nil
+            method = instance_method(:"#{method_name}") rescue nil
 
             # But it shouldn't be defined in a super class...
-            if method.to_s != "#<UnboundMethod: #{ self }##{ method_name }>"
+            if method.to_s != "#<UnboundMethod: #{self}##{method_name}>"
               method = nil
             end
 
             if method.nil? and ($VERBOSE or $DEBUG)
               $stderr.puts "Wrapping a non-existing method " +
-                           "[#{ self }##{ method_name }]."
+                           "[#{self}##{method_name}]."
             end
 
             # Store the method-to-be-wrapped and the wrapping block.
-            define_method(:"_wm_previous_#{ method_name }_#{ count }_") do
+            define_method(:"_wm_previous_#{method_name}_#{count}_") do
               [method, block]
             end
 
             # Avoid this stupid "warning: method redefined".
-            unless :#{ method_name } == :initialize
-              undef_method(:"#{ method_name }") rescue nil
+            unless :#{method_name} == :initialize
+              undef_method(:"#{method_name}") rescue nil
             end
 
             # Define __class__ and __kind_of__.
@@ -52,7 +53,7 @@ module Mojo
             end
 
             # Define the new method.
-            def #{ method_name }(*args, &blk)
+            def #{method_name}(*args, &blk)
               if self.__kind_of__(Module)
                 context = metaclass
               else
@@ -63,7 +64,7 @@ module Mojo
               # as well as the wrapping block (new).
               # Note: An UnboundMethod of self.superclass.metaclass can't be
               # bound to self.metaclass, so we "walk up" the class hierarchy.
-              previous = context.instance_method(:"_wm_previous_#{ method_name }_#{ count }_")
+              previous = context.instance_method(:"_wm_previous_#{method_name}_#{count}_")
 
               begin
                 previous = previous.bind(zelf ||= self)
@@ -75,7 +76,7 @@ module Mojo
 
               # If there's no method-to-be-wrapped in the current class, we
               # should look for it in the superclass.
-              old ||= context.superclass.instance_method(:"#{ method_name }") rescue nil
+              old ||= context.superclass.instance_method(:"#{method_name}") rescue nil
 
               # Since old is an unbound method, we should bind it.
               # Note: An UnboundMethod of self.superclass.metaclass can't be
@@ -106,12 +107,12 @@ module Mojo
       before_and_after(false, true, *method_names, &block)
     end
 
-    def before_and_after(do_before, do_after, *method_names, &block)
+    def before_and_after(do_before, do_after, *method_names)
       method_names.flatten.each do |method|
         wrap method do |meth, args, blk, obj|
-          block.call(obj, method, args, blk) if do_before
+          yield(obj, method, args, blk) if do_before
           res = meth.call(*args, &blk) if meth
-          block.call(obj, method, args, blk) if do_after
+          yield(obj, method, args, blk) if do_after
           res
         end
       end

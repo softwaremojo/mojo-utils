@@ -1,17 +1,14 @@
-# encoding: UTF-8
+# frozen_string_literal: true
 
 require_relative '../colour'
 
-# :nodoc:
 module Mojo
-  # :nodoc:
   module Pry
-    # :nodoc:
     module Prompt
-      CHAR      = ?❯
+      CHAR      = '❯'
       WRAP      = proc { |str| '['.intern.red + str.to_s.intern.red(1) + ']'.intern.red }
-      PROMPT    = " #{ CHAR.intern.red }#{ CHAR.intern.red(1) }#{ CHAR.intern.white } "
-      SH_PROMPT = " #{ CHAR.intern.red }   "
+      PROMPT    = " #{CHAR.intern.red}#{CHAR.intern.red(1)}#{CHAR.intern.white} "
+      SH_PROMPT = " #{CHAR.intern.red}   "
 
       def self.apply!
         setup
@@ -19,8 +16,8 @@ module Mojo
 
       def self.setup
         ::Pry.config.prompt = [
-          proc { |obj, level, pry| prompt obj, level },
-          proc { |obj, level, pry| SH_PROMPT }
+          proc { |obj, level, _pry| prompt obj, level },
+          proc { |_obj, _level, _pry| SH_PROMPT }
         ]
       end
 
@@ -29,12 +26,12 @@ module Mojo
           WRAP[current_ruby],
           WRAP[cwd],
           WRAP[Time.now.strftime('%Y-%m-%d %H:%M:%S')],
-          WRAP["#{ ::Pry.view_clip obj }:#{ level }"]
+          WRAP["#{::Pry.view_clip obj}:#{level}"]
         ].join('-') + PROMPT
       end
 
       def self.current_ruby
-        @@current_ruby ||= ENV['RBENV_VERSION'] || `rbenv version-name`.strip
+        Global.current_ruby ||= ENV['RBENV_VERSION'] || `rbenv version-name`.strip
       end
 
       def self.cwd

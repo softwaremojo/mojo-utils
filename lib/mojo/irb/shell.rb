@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative 'shell/cat'
 require_relative 'shell/chdir'
 require_relative 'shell/clear'

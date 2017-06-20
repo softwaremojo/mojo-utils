@@ -1,11 +1,14 @@
-# :nodoc:
+# frozen_string_literal: true
+
 module Mojo
-  # :nodoc:
   module Hash
-    # :nodoc:
     module Accessible
       def method_missing(method)
-        has_key?(method) ? self[method] : super
+        key?(method) ? self[method] : super
+      end
+
+      def respond_to_missing?(method, include_private = false)
+        key?(method) ? true : super
       end
     end
   end

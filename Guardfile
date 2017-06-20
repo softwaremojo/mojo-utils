@@ -1,4 +1,6 @@
-notification :gntp
+# frozen_string_literal: true
+
+notification :terminal_notifier if `uname`.match?(/Darwin/)
 
 guard :minitest do
   # with Minitest::Unit
@@ -7,10 +9,10 @@ guard :minitest do
   watch(%r{^test/test_helper\.rb$})      { 'test' }
 end
 
-# guard :rubocop do
-#   watch(%r{.+\.rb$})
-#   watch(%r{(?:.+/)?\.rubocop\.yml$}) { |m| File.dirname(m[0]) }
-# end
+guard :rubocop do
+  watch(/.+\.rb$/)
+  watch(%r{(?:.+/)?\.rubocop\.yml$}) { |m| File.dirname(m[0]) }
+end
 
 # Add files and commands to this file, like the example:
 #   watch(%r{file/path}) { `command(s)` }

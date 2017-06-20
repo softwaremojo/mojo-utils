@@ -1,10 +1,8 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module IRB
-    # :nodoc:
-    module FastLoad
+# frozen_string_literal: true
 
+module Mojo
+  module IRB
+    module FastLoad
       def fast_load(filename = nil)
         until filename
           if defined?(Hirb) && (files = list_rb_files).any?
@@ -15,13 +13,13 @@ module Mojo
           end
         end
 
-        filename << '.rb' unless filename =~ /\.rb$/
-        @@recent = filename
+        filename << '.rb' unless filename.match?(/\.rb$/)
+        Global.fast_loaded = filename
         load filename
       end
 
       def fast_reload
-        fast_load @@recent
+        fast_load Global.fast_loaded
       end
 
       def fast_retry
@@ -29,15 +27,14 @@ module Mojo
         eval last_command
       end
 
-      alias_method :fl, :fast_load
-      alias_method :rl, :fast_reload
-      alias_method :rt, :fast_retry
+      alias fl fast_load
+      alias rl fast_reload
+      alias rt fast_retry
 
       private
 
       def last_command
-        last = Readline::HISTORY.to_a[-2]
-        ['fast_retry', 'rt'].include?(last) ? @@last : (@@last = last)
+        %w[fast_retry rt].include?(cmd = Readline::HISTORY.to_a[-2]) ? Global.last_command : Global.last_command = cmd
       end
 
       def list_rb_files(dir = Dir.pwd)
@@ -47,7 +44,6 @@ module Mojo
       def choose(files)
         menu(files, prompt: 'Choose a file (or ^C): ', directions: false).first
       end
-
     end
   end
 end
