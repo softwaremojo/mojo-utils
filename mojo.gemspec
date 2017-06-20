@@ -6,12 +6,12 @@ $LOAD_PATH.unshift lib unless $LOAD_PATH.include? lib
 require 'mojo/version'
 
 Gem::Specification.new do |s|
-  s.name        = 'mojo'
+  s.name        = 'mojo-fission'
   s.version     = Mojo::VERSION
   s.date        = Time.new.strftime '%Y-%m-%d'
   s.author      = 'Fission Xuiptz'
   s.email       = 'fissionxuiptz@softwaremojo.com'
-  s.homepage    = 'http://github.com/fissionxuiptz/mojo'
+  s.homepage    = 'http://gitlab.com/fissionxuiptz/mojo'
   s.license     = 'MIT'
 
   s.summary     = 'SoftwareMojo library'
