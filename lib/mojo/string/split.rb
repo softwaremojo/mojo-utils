@@ -1,14 +1,11 @@
-# :nodoc:
+# frozen_string_literal: true
+
 module Mojo
-  # :nodoc:
   module String
-    # :nodoc:
     module Split
-
-      def /(str)
-        split str
+      def /(other)
+        split other
       end
-
     end
   end
 end

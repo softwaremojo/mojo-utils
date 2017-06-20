@@ -1,15 +1,12 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module IRB
-    # :nodoc:
-    module Shell
+# frozen_string_literal: true
 
+module Mojo
+  module IRB
+    module Shell
       def chdir(target = ENV['HOME'])
         Dir.chdir(target.strip)
-        "Directory changed to #{ Dir.pwd }"
+        "Directory changed to #{Dir.pwd}"
       end
-
     end
   end
 end

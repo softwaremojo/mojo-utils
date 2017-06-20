@@ -1,15 +1,12 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module IRB
-    # :nodoc:
-    module Shell
+# frozen_string_literal: true
 
+module Mojo
+  module IRB
+    module Shell
       def clear
         system 'clear'
-        defined?(::Rails) ? "Rails environment: #{ ::Rails.env }" : "No rails environment"
+        defined?(::Rails) ? "Rails environment: #{::Rails.env}" : 'No rails environment'
       end
-
     end
   end
 end

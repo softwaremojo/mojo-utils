@@ -1,78 +1,77 @@
-# encoding: UTF-8
+# frozen_string_literal: true
 
 require_relative '../colour'
 
-# :nodoc:
 module Mojo
-  # :nodoc:
   module IRB
-    # :nodoc:
     module Prompt
-      CHAR      = ?❯
+      CHAR      = '❯'
       WRAP      = proc { |str| '['.intern.red + str.intern.red(1) + ']'.intern.red }
-      PROMPT    = " #{ CHAR.intern.red }#{ CHAR.intern.red(1) }#{ CHAR.intern.white } "
-      SH_PROMPT = " #{ CHAR.intern.red }   "
+      PROMPT    = " #{CHAR.intern.red}#{CHAR.intern.red(1)}#{CHAR.intern.white} "
+      SH_PROMPT = " #{CHAR.intern.red}   "
 
-      def self.apply!
-        setup
-        ::IRB.conf[:PROMPT_MODE] = :INFORMATIVE
-      end
-
-      private
-
-      def self.setup
-        ::IRB.conf[:PROMPT][:SHORT] = {
-          PROMPT_I: "%03n:%i #{ CHAR * 3 } ",
-          PROMPT_C: "%03n:%i   * ",
-          PROMPT_S: "%03n:%i%l ",
-          PROMPT_N: "%03n:%i #{ CHAR * 3 } ",
-          RETURN:   "#{ CHAR * 3 } %s\n"
-        }
-
-        ::IRB.conf[:PROMPT][:INFORMATIVE] = {
-          PROMPT_I: prompt,
-          PROMPT_S: short_prompt << '%l',
-          PROMPT_C: short_prompt,
-          PROMPT_N: short_prompt,
-          RETURN:   "#{ (CHAR * 3).intern.red } %s\n"
-        }
-
-        ::IRB.conf[:USE_READLINE] = true
-        ::IRB.conf[:AUTO_INDENT]  = false
-        ::IRB.conf[:HISTORY_FILE] = "#{ ENV['HOME'] }/.irb-save-history"
-        ::IRB.conf[:SAVE_HISTORY] = 1000
-      end
-
-      def self.prompt
-        buf = []
-        buf << WRAP[current_ruby]
-        buf << WRAP[cwd]
-        buf << WRAP[ni]
-        buf.join('-') + PROMPT
-      end
-
-      def self.short_prompt
-        ' ' * (size - size(WRAP[ni] + SH_PROMPT)) + WRAP[ni] + SH_PROMPT
-      end
-
-      def self.size(str = self.prompt)
-        str.gsub(/\e\[.*?m/, '').size
-      end
-
-      def self.current_ruby
-        @@current_ruby ||= ENV['RBENV_VERSION'] || `rbenv version-name`.strip
-      end
-
-      def self.cwd
-        case Dir.pwd
-        when '/'         then '/'
-        when ENV['HOME'] then '~'
-        else Dir.pwd.split('/').last
+      class << self
+        def apply!
+          setup
+          ::IRB.conf[:PROMPT_MODE] = :INFORMATIVE
         end
-      end
 
-      def self.ni
-        '%03n:%i'
+        private
+
+        def setup
+          ::IRB.conf[:PROMPT][:SHORT] = {
+            PROMPT_I: "%03n:%i #{CHAR * 3} ",
+            PROMPT_C: '%03n:%i   * ',
+            PROMPT_S: '%03n:%i%l ',
+            PROMPT_N: "%03n:%i #{CHAR * 3} ",
+            RETURN:   "#{CHAR * 3} %s\n"
+          }
+
+          ::IRB.conf[:PROMPT][:INFORMATIVE] = {
+            PROMPT_I: prompt,
+            PROMPT_S: short_prompt << '%l',
+            PROMPT_C: short_prompt,
+            PROMPT_N: short_prompt,
+            RETURN:   "#{(CHAR * 3).intern.red} %s\n"
+          }
+
+          ::IRB.conf[:USE_READLINE] = true
+          ::IRB.conf[:AUTO_INDENT]  = false
+          ::IRB.conf[:HISTORY_FILE] = "#{ENV['HOME']}/.irb-save-history"
+          ::IRB.conf[:SAVE_HISTORY] = 1000
+        end
+
+        def prompt
+          buf = []
+          buf << WRAP[current_ruby]
+          buf << WRAP[cwd]
+          buf << WRAP[ni]
+          buf.join('-') + PROMPT
+        end
+
+        def short_prompt
+          ' ' * (size - size(WRAP[ni] + SH_PROMPT)) + WRAP[ni] + SH_PROMPT
+        end
+
+        def size(str = prompt)
+          str.gsub(/\e\[.*?m/, '').size
+        end
+
+        def current_ruby
+          Global.current_ruby ||= ENV['RBENV_VERSION'] || `rbenv version-name`.strip
+        end
+
+        def cwd
+          case Dir.pwd
+          when '/'         then '/'
+          when ENV['HOME'] then '~'
+          else Dir.pwd.split('/').last
+          end
+        end
+
+        def ni
+          '%03n:%i'
+        end
       end
     end
   end

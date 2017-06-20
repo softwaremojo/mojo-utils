@@ -1,56 +1,55 @@
+# frozen_string_literal: true
+
 require_relative '../colour'
+require_relative '../global'
 
-# :nodoc:
 module Mojo
-  # :nodoc:
   module IRB
-    $__mojo_gems ||= []
+    Mojo::Global.gems ||= []
 
-    def self.import(*args)
-      args.each do |g|
-        begin
-          g, method = g.split('#')
+    class << self
+      def import(*args)
+        args.each do |gem_name|
+          begin
+            gem_name, method = gem_name.split('#')
 
-          next if g.empty?
+            next if gem_name.empty?
 
-          __require g, true
-          __run g, method
-        rescue LoadError
-          gem_name = g.split('/').first
-          gems_ver = File.basename(Gem::RUBYGEMS_DIR)
-          gems_lib = "#{ Gem::RUBYGEMS_DIR }/../gems/#{ gems_ver }/gems/*"
+            __require gem_name, true
+            __run gem_name, method
+          rescue LoadError
+            name = gem_name.split('/').first
+            gems_ver = File.basename(Gem::RUBYGEMS_DIR)
+            gems_lib = "#{Gem::RUBYGEMS_DIR}/../gems/#{gems_ver}/gems/*"
 
-          gems = Dir[gems_lib].select { |dir| File.basename(dir) =~ /^#{ gem_name }-\d/ }
-          $LOAD_PATH << "#{ gems.last }/lib" if gems.any?
+            gems = Dir[gems_lib].select { |dir| File.basename(dir) =~ /^#{name}-\d/ }
+            $LOAD_PATH << "#{gems.last}/lib" if gems.any?
 
-          __require g
-          __run g, method
+            __require gem_name
+            __run gem_name, method
+          end
         end
       end
-    end
 
-    private
+      private
 
-    def self.__require(g, rethrow = false)
-      $__mojo_gems << if require g
-                        g.intern.green
-                      else
-                        g.intern.black(1)
-                      end
-    rescue LoadError
-      rethrow ? raise(LoadError) : $__mojo_gems << g.intern.red
-    end
+      def __require(gem_name, rethrow = false)
+        Global.gems << (require gem_name) ? gem_name.intern.green : gem_name.intern.black(1)
+      rescue LoadError
+        rethrow ? raise(LoadError) : Global.gems << gem_name.intern.red
+      end
 
-    def self.__run(g, method = nil)
-      return unless method
+      def __run(gem_name, method = nil)
+        return unless method
 
-      # camelize
-      klass = g.to_s.split('-', 2).first
-      klass = klass.sub(/^[a-z\d]*/) { $&.capitalize }
-      klass.gsub!(/(?:_|(\/))([a-z\d]*)/i) { "#{ $1 }#{ $2.capitalize }" }
-      klass.gsub!('/', '::')
+        # camelize
+        klass = gem_name.to_s.split('-', 2).first
+        klass = klass.sub(/^[a-z\d]*/) { $&.capitalize }
+        klass.gsub!(%r{(?:_|(/))([a-z\d]*)}i) { "#{Regexp.last_match(1)}#{Regexp.last_match(2).capitalize}" }
+        klass.gsub!('/', '::')
 
-      Object.const_get(klass).send method if Kernel.const_defined? klass
+        Object.const_get(klass).send method if Kernel.const_defined? klass
+      end
     end
   end
 end

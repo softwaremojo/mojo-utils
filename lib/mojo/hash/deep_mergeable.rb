@@ -1,15 +1,14 @@
-# :nodoc:
+# frozen_string_literal: true
+
 module Mojo
-  # :nodoc:
   module Hash
-    # :nodoc:
     module DeepMergeable
       def deep_merge(other)
-        __merge = -> (_, a, b) do
-          a.is_a?(Hash) && b.is_a?(Hash) ? a.merge(b, &__merge) : b
+        merger = lambda do |_, a, b|
+          a.is_a?(Hash) && b.is_a?(Hash) ? a.merge(b, &merger) : b
         end
 
-        merge(other, &__merge)
+        merge(other, &merger)
       end
 
       def deep_merge!(other)

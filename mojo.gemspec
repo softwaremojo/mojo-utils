@@ -1,4 +1,6 @@
 # coding: utf-8
+# frozen_string_literal: true
+
 lib = File.expand_path '../lib', __FILE__
 $LOAD_PATH.unshift lib unless $LOAD_PATH.include? lib
 require 'mojo/version'
@@ -17,7 +19,7 @@ Gem::Specification.new do |s|
 
   s.files       = `git ls-files`.split "\n"
   s.extensions  = ['ext/damerau_levenshtein/extconf.rb']
-  s.executables = s.files.grep(/^bin\//) { |f| File.basename f }
-  s.test_files  = s.files.grep(/^(test|spec|features)\//)
+  s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
+  s.test_files  = s.files.grep(%r{^(test|spec|features)/})
   s.require_paths = ['lib']
 end

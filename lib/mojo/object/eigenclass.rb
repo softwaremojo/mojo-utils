@@ -1,16 +1,13 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module Object
-    # :nodoc:
-    module Eigenclass
+# frozen_string_literal: true
 
+module Mojo
+  module Object
+    module Eigenclass
       def eigenclass
         class << self
           self
         end
       end
-
     end
   end
 end

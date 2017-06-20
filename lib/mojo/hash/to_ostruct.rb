@@ -1,10 +1,9 @@
+# frozen_string_literal: true
+
 require 'ostruct'
 
-# :nodoc:
 module Mojo
-  # :nodoc:
   module Hash
-    # :nodoc:
     module ToOstruct
       def to_ostruct
         ary = map do |k, v|

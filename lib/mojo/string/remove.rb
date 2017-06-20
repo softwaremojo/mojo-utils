@@ -1,10 +1,8 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module String
-    # :nodoc:
-    module Remove
+# frozen_string_literal: true
 
+module Mojo
+  module String
+    module Remove
       def remove(pattern)
         dup.remove!(pattern)
       end
@@ -12,7 +10,6 @@ module Mojo
       def remove!(pattern)
         gsub!(pattern, '')
       end
-
     end
   end
 end

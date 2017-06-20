@@ -1,17 +1,14 @@
-# :nodoc:
-module Mojo
-  # :nodoc:
-  module Float
-    # :nodoc:
-    module Sign
+# frozen_string_literal: true
 
+module Mojo
+  module Float
+    module Sign
       def sign
         self <=> 0
       end
-
     end
   end
 end
 
-Float.class_exec  { include Mojo::Float::Sign }
-Fixnum.class_exec { include Mojo::Float::Sign }
+Float.class_exec { include Mojo::Float::Sign }
+Integer.class_exec { include Mojo::Float::Sign }

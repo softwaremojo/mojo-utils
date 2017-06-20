@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Mojo
   module Util
     def end_data(file = nil)
@@ -8,7 +10,7 @@ module Mojo
 
     def end_yaml(file = nil)
       file ||= caller_locations(1, 1)[0].path
-      data = ::YAML.load(end_data(file))
+      data = ::YAML.load(end_data(file)) # rubocop:disable Security/YAMLLoad
       return data.with_indifferent_access if data.is_a? Hash
       data
     end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative 'irb/import'
 require_relative 'irb/fast_load'
 require_relative 'irb/prompt'
@@ -11,5 +13,7 @@ require_relative 'dev'
 
 require_relative 'object/interesting_methods'
 require_relative 'object/local_methods'
+
+require_relative 'match'
 
 Mojo::IRB::Prompt.apply!
