@@ -1,21 +1,21 @@
 # frozen_string_literal: true
 
 class MultiDelegator
-  def initialize(*targets)
-    @targets = targets
-  end
-
   def self.delegate(*methods)
-    methods.each do |m|
-      define_method(m) do |*args|
-        @targets.map { |t| t.send(m, *args) }
+    Class.new do
+      def initialize(*targets)
+        @targets = targets
+      end
+
+      methods.each do |m|
+        define_method(m) do |*args|
+          @targets.map { |t| t.__send__(m, *args) }
+        end
+      end
+
+      class << self
+        alias to new
       end
     end
-
-    self
-  end
-
-  class << self
-    alias to new
   end
 end
