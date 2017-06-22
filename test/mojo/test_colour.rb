@@ -2,7 +2,6 @@
 
 require 'minitest/autorun'
 require_relative '../../lib/mojo/colour'
-require 'minitest/pride'
 
 # rubocop:disable all
 ATTRS =       %i[  red  green blue   hue  hue2  chroma chroma2   v   luma  lightness intensity y601  y709  s_hsv s_hsl s_hsi].freeze

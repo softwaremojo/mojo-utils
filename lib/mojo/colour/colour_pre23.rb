@@ -131,11 +131,11 @@ module Mojo
 
     def to_rgb
       case self
-      when ::Array then map { |e| e&.to_rgb }
+      when ::Array then map { |e| e.try(:to_rgb) }
       when ::String, ::Symbol
         key = extract_colour || downcase
 
-        if (rgb = FISH_COLOURS[key.to_sym] || FISH_COLOURS.find { |_k, v| v[:hex] == key }&.last)
+        if (rgb = FISH_COLOURS[key.to_sym] || FISH_COLOURS.find { |_k, v| v[:hex] == key }.try(:last))
           rgb[:rgb].map(&:to_f)
         else
           key.to_s.sub(/^#?(\h)(\h)(\h)$/, '\1\1\2\2\3\3')
