@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'yaml'
+require_relative '../object/try_pre23'
 require_relative '../hash/accessible'
 require_relative '../global'
 
