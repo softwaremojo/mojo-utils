@@ -34,9 +34,9 @@ module Mojo
       private
 
       def __require(gem_name, rethrow = false)
-        Global.gems << (require gem_name) ? gem_name.intern.green : gem_name.intern.black(1)
+        Global.gems << (require gem_name ? gem_name.to_sym.green : gem_name.to_sym.black(1))
       rescue LoadError
-        rethrow ? raise(LoadError) : Global.gems << gem_name.intern.red
+        rethrow ? raise(LoadError) : Global.gems << gem_name.to_sym.red
       end
 
       def __run(gem_name, method = nil)
