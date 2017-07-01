@@ -6,9 +6,9 @@ module Mojo
   module IRB
     module Prompt
       CHAR      = '❯'
-      WRAP      = proc { |str| '['.intern.red + str.intern.red(1) + ']'.intern.red }
-      PROMPT    = " #{CHAR.intern.red}#{CHAR.intern.red(1)}#{CHAR.intern.white} "
-      SH_PROMPT = " #{CHAR.intern.red}   "
+      WRAP      = proc { |str| '['.to_sym.red + str.to_sym.red(1) + ']'.to_sym.red }
+      PROMPT    = " #{CHAR.to_sym.red}#{CHAR.to_sym.red(1)}#{CHAR.to_sym.white} "
+      SH_PROMPT = " #{CHAR.to_sym.red}   "
 
       class << self
         def apply!
@@ -32,7 +32,7 @@ module Mojo
             PROMPT_S: short_prompt << '%l',
             PROMPT_C: short_prompt,
             PROMPT_N: short_prompt,
-            RETURN:   "#{(CHAR * 3).intern.red} %s\n"
+            RETURN:   "#{(CHAR * 3).to_sym.red} %s\n"
           }
 
           ::IRB.conf[:USE_READLINE] = true

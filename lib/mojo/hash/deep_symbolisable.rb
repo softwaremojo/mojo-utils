@@ -16,7 +16,7 @@ module Mojo
     #        2) myhash.extend DeepSymbolisable
     module DeepSymbolisable
       def symbolise(&block)
-        method = self.class.to_s.downcase.intern
+        method = self.class.to_s.downcase.to_sym
         syms = DeepSymbolisable::Symbolisers
         syms.respond_to?(method) ? syms.send(method, self, &block) : self
       end
@@ -34,8 +34,8 @@ module Mojo
 
             # Pre-process the key with a block if it was given
             key = yield key if block_given?
-            # Symbolize the key string if it responds to intern
-            sym_key = key.respond_to?(:intern) ? key.intern : key
+            # Symbolize the key string if it responds to to_sym
+            sym_key = key.respond_to?(:to_sym) ? key.to_sym : key
 
             # write it back into the result and return the updated hash
             result[sym_key] = value

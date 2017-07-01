@@ -4,7 +4,7 @@ module Mojo
   module IRB
     module Shell
       def dir
-        puts(Dir.entries(Dir.pwd).sort.map { |f| File.directory?(f) ? f.intern.blue << '/' : f })
+        puts(Dir.entries(Dir.pwd).sort.map { |f| File.directory?(f) ? f.to_sym.blue << '/' : f })
       end
     end
   end

@@ -6,9 +6,9 @@ module Mojo
   module Pry
     module Prompt
       CHAR      = '❯'
-      WRAP      = proc { |str| '['.intern.red + str.to_s.intern.red(1) + ']'.intern.red }
-      PROMPT    = " #{CHAR.intern.red}#{CHAR.intern.red(1)}#{CHAR.intern.white} "
-      SH_PROMPT = " #{CHAR.intern.red}   "
+      WRAP      = proc { |str| '['.to_sym.red + str.to_s.to_sym.red(1) + ']'.to_sym.red }
+      PROMPT    = " #{CHAR.to_sym.red}#{CHAR.to_sym.red(1)}#{CHAR.to_sym.white} "
+      SH_PROMPT = " #{CHAR.to_sym.red}   "
 
       def self.apply!
         setup
