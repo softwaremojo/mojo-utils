@@ -16,15 +16,17 @@ module Mojo
 
       def self.setup
         ::Pry.config.prompt = [
-          proc { |obj, _level, _pry| prompt obj },
+          proc { |obj, level, _pry| prompt obj, level },
           proc { |_obj, _level, _pry| SH_PROMPT }
         ]
       end
 
-      def self.prompt(obj)
+      def self.prompt(obj, level)
         [
           WRAP[current_ruby],
-          WRAP[::Pry.view_clip obj]
+          WRAP[cwd],
+          WRAP[Time.now.strftime('%Y-%m-%d %H:%M:%S')],
+          WRAP["#{::Pry.view_clip obj}:#{level}"]
         ].join('-') + PROMPT
       end
 
