@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require 'mojo/irb/shell/cat'
-require 'mojo/irb/shell/chdir'
-require 'mojo/irb/shell/clear'
-require 'mojo/irb/shell/dir'
-require 'mojo/irb/shell/pwd'
+require 'mojo/repl/shell/cat'
+require 'mojo/repl/shell/chdir'
+require 'mojo/repl/shell/clear'
+require 'mojo/repl/shell/dir'
+require 'mojo/repl/shell/pwd'
 
-TOPLEVEL_BINDING.eval('self').extend Mojo::IRB::Shell
+TOPLEVEL_BINDING.eval('self').extend Mojo::REPL::Shell

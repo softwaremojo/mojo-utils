@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Mojo
-  module IRB
+  module REPL
     module Shell
       def cat(file = '')
         puts `cat #{ file }` unless file.empty?

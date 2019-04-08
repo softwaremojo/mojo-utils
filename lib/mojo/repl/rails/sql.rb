@@ -2,7 +2,7 @@
 
 if defined? ::Rails
   module Mojo
-    module IRB
+    module REPL
       module Rails
         class SQL
           class << self

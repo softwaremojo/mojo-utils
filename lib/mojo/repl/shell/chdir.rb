@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Mojo
-  module IRB
+  module REPL
     module Shell
       def chdir(target = ENV['HOME'])
         Dir.chdir(target.strip)

@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 if defined? ::Rails
-  require 'mojo/irb/rails/sql'
+  require 'mojo/repl/rails/sql'
 
   module Mojo
-    module IRB
+    module REPL
       module Rails
         def self.models
           ::Rails.application.eager_load!
@@ -93,5 +93,5 @@ if defined? ::Rails
     end
   end
 
-  TOPLEVEL_BINDING.eval('self').extend Mojo::IRB::Rails
+  TOPLEVEL_BINDING.eval('self').extend Mojo::REPL::Rails
 end
