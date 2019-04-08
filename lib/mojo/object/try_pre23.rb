@@ -9,8 +9,8 @@ module Mojo
 
       def try!(*args, &block)
         if a.empty? && block_given?
-          if b.arity == 0
-            instance_eval &block
+          if b.arity.zero?
+            instance_eval(&block)
           else
             yield self
           end
@@ -23,11 +23,11 @@ module Mojo
 
   module NilClass
     module Try
-      def try(*args)
+      def try(*_args)
         nil
       end
 
-      def try!(*args)
+      def try!(*_args)
         nil
       end
     end
