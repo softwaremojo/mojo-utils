@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'hash/accessible'
-require_relative 'hash/to_ostruct'
-require_relative 'hash/deep_mergeable'
-require_relative 'hash/deep_symbolisable'
+require 'mojo/hash/accessible'
+require 'mojo/hash/to_ostruct'
+require 'mojo/hash/deep_mergeable'
+require 'mojo/hash/deep_symbolisable'

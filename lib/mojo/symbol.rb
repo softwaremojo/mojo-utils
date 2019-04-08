@@ -1,3 +1,3 @@
 # frozen_string_literal: true
 
-require_relative 'symbol/with'
+require 'mojo/symbol/with'

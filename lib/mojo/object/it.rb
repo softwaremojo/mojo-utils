@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-Object.class_exec { include Mojo::Object::It }
+Object.include Mojo::Object::It

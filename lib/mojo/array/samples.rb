@@ -7,11 +7,12 @@ module Mojo
         raise ArgumentError, 'negative argument' if n.negative?
 
         (1..n).map do
-          select.with_index { |_, i| rand(2**size)[i] == 1 }.tap { |a| a << sample if a.empty? }
+          select.with_index { |_, i| rand(2**size)[i] == 1 }
+                .tap { |a| a << sample if a.empty? }
         end
       end
     end
   end
 end
 
-Array.class_exec { include Mojo::Array::Samples }
+Array.include Mojo::Array::Samples

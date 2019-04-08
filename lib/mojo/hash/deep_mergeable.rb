@@ -18,4 +18,4 @@ module Mojo
   end
 end
 
-Hash.class_exec { include Mojo::Hash::DeepMergeable }
+Hash.include Mojo::Hash::DeepMergeable

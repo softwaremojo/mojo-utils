@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-Object.class_exec { include Mojo::Object::LocalMethods }
+Object.include Mojo::Object::LocalMethods

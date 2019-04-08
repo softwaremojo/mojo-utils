@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Split }
+String.include Mojo::String::Split

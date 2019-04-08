@@ -9,7 +9,6 @@ module Mojo
     end
 
     def end_yaml(file = nil)
-      file ||= caller_locations(1, 1)[0].path
       data = ::YAML.load(end_data(file)) # rubocop:disable Security/YAMLLoad
       return data.with_indifferent_access if data.is_a? Hash
       data
@@ -17,4 +16,4 @@ module Mojo
   end
 end
 
-extend Mojo::Util
+TOPLEVEL_BINDING.eval('self').extend Mojo::Util

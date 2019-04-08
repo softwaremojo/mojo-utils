@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'singleton'
-require_relative 'string/match'
+require 'mojo/string/match'
 
 module Mojo
   class Global

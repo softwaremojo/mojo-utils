@@ -8,6 +8,6 @@ module Kernel
   def prompt(text = '', conversion = nil)
     print text unless text.empty?
     input = gets.chomp
-    CONVERSIONS.include?(conversion) ? input.send(conversion) : input
+    CONVERSIONS.include?(conversion) ? input.__send__(conversion) : input
   end
 end

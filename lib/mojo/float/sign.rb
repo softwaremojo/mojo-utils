@@ -10,5 +10,5 @@ module Mojo
   end
 end
 
-Float.class_exec { include Mojo::Float::Sign }
-Integer.class_exec { include Mojo::Float::Sign }
+Float.include Mojo::Float::Sign
+Integer.include Mojo::Float::Sign

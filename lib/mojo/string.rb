@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require_relative 'string/cut'
-require_relative 'string/distance'
-require_relative 'string/match'
-require_relative 'string/remove'
-require_relative 'string/split'
-require_relative 'string/squash'
-require_relative 'string/squish'
+require 'mojo/string/cut'
+require 'mojo/string/distance'
+require 'mojo/string/match'
+require 'mojo/string/remove'
+require 'mojo/string/split'
+require 'mojo/string/squash'
+require 'mojo/string/squish'

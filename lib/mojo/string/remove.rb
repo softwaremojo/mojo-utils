@@ -14,4 +14,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Remove }
+String.include Mojo::String::Remove

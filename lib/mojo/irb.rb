@@ -1,17 +1,20 @@
 # frozen_string_literal: true
 
-require_relative 'irb/import'
-require_relative 'irb/fast_load'
-require_relative 'irb/prompt'
-require_relative 'irb/clipboard'
-require_relative 'irb/benchmark'
-require_relative 'irb/misc'
-require_relative 'irb/rails'
-require_relative 'irb/shell'
+require 'rainbow/refinement'
 
-require_relative 'dev'
+require 'mojo/repl/benchmark'
+require 'mojo/repl/clipboard'
+require 'mojo/repl/fast_load'
+require 'mojo/repl/import'
+require 'mojo/repl/irb/remind'
+require 'mojo/repl/misc'
+require 'mojo/repl/prompt/irb'
+require 'mojo/repl/rails'
+require 'mojo/repl/shell'
 
-require_relative 'object/interesting_methods'
-require_relative 'object/local_methods'
+require 'mojo/dev'
 
-Mojo::IRB::Prompt.apply!
+require 'mojo/object/interesting_methods'
+require 'mojo/object/local_methods'
+
+Mojo::REPL::Prompt.apply!

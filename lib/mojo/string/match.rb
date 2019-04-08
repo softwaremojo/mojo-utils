@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Match } unless ''.respond_to? :match?
+String.include Mojo::String::Match unless ''.respond_to? :match?

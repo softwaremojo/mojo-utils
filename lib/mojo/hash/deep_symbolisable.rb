@@ -18,7 +18,7 @@ module Mojo
       def symbolise(&block)
         method = self.class.to_s.downcase.to_sym
         syms = DeepSymbolisable::Symbolisers
-        syms.respond_to?(method) ? syms.send(method, self, &block) : self
+        syms.respond_to?(method) ? syms.__send__(method, self, &block) : self
       end
 
       module Symbolisers
@@ -63,4 +63,4 @@ module Mojo
   end
 end
 
-Hash.class_exec { include Mojo::Hash::DeepSymbolisable }
+Hash.include Mojo::Hash::DeepSymbolisable

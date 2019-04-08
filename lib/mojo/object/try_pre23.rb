@@ -35,6 +35,6 @@ module Mojo
 end
 
 unless Object.new.respond_to? :try
-  Object.class_exec { include Mojo::Object::Try }
-  NilClass.class_exec { include Mojo::NilClass::Try }
+  Object.include Mojo::Object::Try
+  NilClass.include Mojo::NilClass::Try
 end

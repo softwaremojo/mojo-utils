@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-Array.class_exec { include Mojo::Array::Caret }
+Array.include Mojo::Array::Caret

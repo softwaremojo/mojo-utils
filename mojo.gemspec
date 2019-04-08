@@ -1,7 +1,6 @@
-# coding: utf-8
 # frozen_string_literal: true
 
-lib = File.expand_path '../lib', __FILE__
+lib = File.expand_path 'lib', __dir__
 $LOAD_PATH.unshift lib unless $LOAD_PATH.include? lib
 require 'mojo/version'
 
@@ -22,4 +21,6 @@ Gem::Specification.new do |s|
   s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
   s.test_files  = s.files.grep(%r{^(test|spec|features)/})
   s.require_paths = ['lib']
+
+  s.add_runtime_dependency('rainbow', ['~> 3.0'])
 end

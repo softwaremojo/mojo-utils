@@ -15,4 +15,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Squish }
+String.include Mojo::String::Squish

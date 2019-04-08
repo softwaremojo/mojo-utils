@@ -12,4 +12,4 @@ module Mojo
   end
 end
 
-Object.class_exec { include Mojo::Object::Eigenclass }
+Object.include Mojo::Object::Eigenclass

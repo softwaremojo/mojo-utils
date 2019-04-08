@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'float/to_rad'
+require 'mojo/float/to_rad'
 
 module Haversine
   EARTH_RADIUS_KM = 6378.1370

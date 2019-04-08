@@ -11,4 +11,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Cut }
+String.include Mojo::String::Cut

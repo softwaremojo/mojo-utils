@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
-require 'thread'
-require_relative 'object/eigenclass'
+require 'mojo/object/eigenclass'
 
 module Mojo
   # Erik Veen's Meta-Meta-Programming
@@ -18,7 +17,7 @@ module Mojo
             @_wm_count_  += 1
           end
 
-          module_eval <<-EOF
+          module_eval <<-EOF, __FILE__, __LINE__ + 1
 
             # Get the method which is to be wrapped.
             method = instance_method(:"#{method_name}") rescue nil
@@ -120,4 +119,4 @@ module Mojo
   end
 end
 
-Module.class_exec { include Mojo::MetaMeta }
+Module.include Mojo::MetaMeta

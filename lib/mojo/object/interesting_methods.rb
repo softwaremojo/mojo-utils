@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-Object.class_exec { include Mojo::Object::InterestingMethods }
+Object.include Mojo::Object::InterestingMethods

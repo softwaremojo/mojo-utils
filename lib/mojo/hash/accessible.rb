@@ -14,4 +14,4 @@ module Mojo
   end
 end
 
-Hash.class_exec { include Mojo::Hash::Accessible }
+Hash.include Mojo::Hash::Accessible

@@ -22,4 +22,4 @@ module Mojo
   end
 end
 
-Hash.class_exec { include Mojo::Hash::ToOstruct }
+Hash.include Mojo::Hash::ToOstruct

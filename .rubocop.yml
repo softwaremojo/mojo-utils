@@ -20,6 +20,9 @@ Metrics/MethodLength:
   Max: 15
   Enabled: false
 
+Naming/UncommunicativeMethodParamName:
+  Enabled: false
+
 Style/Documentation:
   Enabled: false
 

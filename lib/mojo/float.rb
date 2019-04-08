@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-require_relative 'float/sign'
-require_relative 'float/to_rad'
+require 'mojo/float/sign'
+require 'mojo/float/to_rad'

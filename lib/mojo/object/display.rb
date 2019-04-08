@@ -10,4 +10,4 @@ module Mojo
   end
 end
 
-Object.class_exec { include Mojo::Object::Display }
+Object.include Mojo::Object::Display

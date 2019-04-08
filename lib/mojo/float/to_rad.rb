@@ -12,5 +12,5 @@ module Mojo
   end
 end
 
-Float.class_exec { include Mojo::Float::ToRad }
-Integer.class_exec { include Mojo::Float::ToRad }
+Float.include Mojo::Float::ToRad
+Integer.include Mojo::Float::ToRad

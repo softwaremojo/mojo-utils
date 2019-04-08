@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative '../damerau_levenshtein'
+require 'mojo/damerau_levenshtein'
 
 module Mojo
   module String
@@ -17,5 +17,5 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Distance }
-Symbol.class_exec { include Mojo::String::Distance }
+String.include Mojo::String::Distance
+Symbol.include Mojo::String::Distance

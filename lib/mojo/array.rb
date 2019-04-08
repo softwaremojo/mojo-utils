@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-require_relative 'array/caret'
-require_relative 'array/samples'
+require 'mojo/array/caret'
+require 'mojo/array/samples'

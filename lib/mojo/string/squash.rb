@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'remove'
+require 'mojo/string/remove'
 
 module Mojo
   module String
@@ -16,4 +16,4 @@ module Mojo
   end
 end
 
-String.class_exec { include Mojo::String::Squash }
+String.include Mojo::String::Squash
