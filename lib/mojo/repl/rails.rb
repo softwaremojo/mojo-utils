@@ -11,7 +11,7 @@ if defined? ::Rails
 
           extras = begin
                      [PaperTrail::VersionAssociation]
-                   rescue
+                   rescue # rubocop:disable Style/RescueStandardError
                      []
                    end
 

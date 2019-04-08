@@ -17,7 +17,7 @@ module Mojo
             PROMPT_S: '%n%l ',
             PROMPT_C: '%n   * ',
             PROMPT_N: "%n #{CHAR * 3} ",
-            RETURN:   "#{CHAR.red} %s\n"
+            RETURN: "#{CHAR.red} %s\n"
           }
 
           ::IRB.conf[:PROMPT][:INFORMATIVE] = {
@@ -25,7 +25,7 @@ module Mojo
             PROMPT_S: short_prompt,
             PROMPT_C: short_prompt,
             PROMPT_N: short_prompt,
-            RETURN:   "#{CHAR.red} %s\n"
+            RETURN: "#{CHAR.red} %s\n"
           }
 
           ::IRB.conf[:USE_READLINE] = true

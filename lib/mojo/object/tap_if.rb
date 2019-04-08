@@ -5,7 +5,7 @@ module Mojo
     module TapIf
       def tap_if(*args)
         if args.first.is_a? Proc
-          yield self if self.instance_exec(&args.first)
+          yield self if instance_exec(&args.first)
         elsif (self && args.empty?) || args.first
           yield self
         end
@@ -13,9 +13,9 @@ module Mojo
         self
       end
 
-      def tap_unless(*args)
+      def tap_unless(*args) # rubocop:disable Metrics/PerceivedComplexity
         if args.first.is_a? Proc
-          yield self unless self.instance_exec(&args.first)
+          yield self unless instance_exec(&args.first)
         elsif (!self && args.empty?) || (!args.empty? && !args.first)
           yield self
         end

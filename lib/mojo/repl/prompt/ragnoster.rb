@@ -65,6 +65,7 @@ module Mojo
 
         def prompt(content:, fg: DEFAULT_FG, bg: DEFAULT_BG)
           return nil unless content
+
           Segment.new(fg, bg, content)
         end
 

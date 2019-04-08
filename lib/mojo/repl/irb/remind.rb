@@ -8,7 +8,7 @@ module Mojo
       module Remind
         def remind
           sep = '=' * 100
-          puts <<~REMIND #.gsub(/^\s+\|/, '')
+          puts <<~REMIND
             |#{sep.black}
             |QUICK function active
             |TIMER function active

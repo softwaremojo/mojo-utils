@@ -17,7 +17,7 @@ module Mojo
             @_wm_count_  += 1
           end
 
-          module_eval <<-EOF, __FILE__, __LINE__ + 1
+          module_eval <<-METAMETA, __FILE__, __LINE__ + 1
 
             # Get the method which is to be wrapped.
             method = instance_method(:"#{method_name}") rescue nil
@@ -89,7 +89,7 @@ module Mojo
               # Finally...
               new.call(old, args, blk, self)
             end
-          EOF
+          METAMETA
         end
       end
     end

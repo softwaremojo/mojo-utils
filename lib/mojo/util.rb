@@ -10,8 +10,7 @@ module Mojo
 
     def end_yaml(file = nil)
       data = ::YAML.load(end_data(file)) # rubocop:disable Security/YAMLLoad
-      return data.with_indifferent_access if data.is_a? Hash
-      data
+      data.is_a? Hash ? data.with_indifferent_access : data
     end
   end
 end

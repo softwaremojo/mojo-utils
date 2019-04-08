@@ -15,8 +15,8 @@ module Mojo
 
     def method_missing(method_name, *args, &_)
       name = method_name.to_s
-
       return super unless respond_to_missing?(name)
+
       name.end_with?('=') ? @global[name.chomp('=').to_sym] = args[0] : @global[name.to_sym]
     end
 
