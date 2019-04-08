@@ -11,8 +11,6 @@ require 'mojo/repl/prompt/pry'
 require 'mojo/repl/rails'
 require 'mojo/repl/shell'
 
-require 'mojo/dev'
-
 require 'mojo/object/interesting_methods'
 require 'mojo/object/local_methods'
 
