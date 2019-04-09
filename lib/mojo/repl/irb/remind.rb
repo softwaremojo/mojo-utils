@@ -7,7 +7,7 @@ module Mojo
     module IRB
       module Remind
         def remind
-          sep = '=' * 100
+          sep = '=' * 80
           puts <<~REMIND
             |#{sep.black}
             |QUICK function active

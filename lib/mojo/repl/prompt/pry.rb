@@ -19,10 +19,6 @@ module Mojo
             end,
             proc do |obj, level, pry|
               Ragnoster.new(
-                line: pry.__send__(input_method).size,
-                title: current_ruby,
-                other: cwd,
-                nesting: "#{::Pry.view_clip(obj)}#{":#{level}" unless level.zero?}",
                 waiting: true
               ).build_prompt
             end
