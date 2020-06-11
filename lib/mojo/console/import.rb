@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'active_support/inflector'
 require 'mojo/global'
 
 using Rainbow
@@ -52,13 +53,7 @@ module Mojo
       def __run(gem_name, method = nil)
         return unless method
 
-        # camelize
-        klass = gem_name.to_s.split('-', 2).first
-        klass = klass.sub(/^[a-z\d]*/) { $&.capitalize }
-        klass.gsub!(%r{(?:_|(/))([a-z\d]*)}i) { "#{Regexp.last_match(1)}#{Regexp.last_match(2).capitalize}" }
-        klass.gsub!('/', '::')
-
-        Object.const_get(klass).__send__ method if Kernel.const_defined? klass
+        gem_name.camelize.safe_constantize&.__send__ method
       end
     end
   end
