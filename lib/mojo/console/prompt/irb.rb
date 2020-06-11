@@ -11,7 +11,7 @@ module Mojo
       CHAR = Ragnoster::SEPARATOR
 
       class << self
-        def apply!
+        def apply! # rubocop:disable Metrics/MethodLength
           ::IRB.conf[:PROMPT][:SHORT] = {
             PROMPT_I: "%n #{CHAR * 3} ",
             PROMPT_S: '%n%l ',

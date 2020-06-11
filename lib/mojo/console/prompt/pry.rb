@@ -8,21 +8,21 @@ module Mojo
     module Prompt
       class << self
         def apply!
-          ::Pry.config.prompt = [
-            proc do |obj, level, pry|
-              Ragnoster.new(
-                line: pry.__send__(input_method).size,
-                title: current_ruby,
-                other: cwd,
-                nesting: "#{::Pry.view_clip(obj)}#{":#{level}" unless level.zero?}"
-              ).build_prompt
-            end,
-            proc do |obj, level, pry|
-              Ragnoster.new(
-                waiting: true
-              ).build_prompt
-            end
-          ]
+          ::Pry.config.prompt = ::Pry::Prompt.new(
+            'Fission',
+            'Fission prompt',
+            [
+              proc do |obj, level, pry|
+                Ragnoster.new(
+                  line: pry.__send__(input_method).size,
+                  title: current_ruby,
+                  other: cwd,
+                  nesting: "#{::Pry.view_clip(obj)}#{":#{level}" unless level.zero?}"
+                ).build_prompt
+              end,
+              proc { Ragnoster.new(waiting: true).build_prompt }
+            ]
+          )
         end
 
         private

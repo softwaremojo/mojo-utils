@@ -8,6 +8,6 @@ module Mojo
       end
     end
   end
-end
 
-Object.include Mojo::Object::It
+  maybe_include Object::It
+end

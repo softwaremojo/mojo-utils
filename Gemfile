@@ -8,8 +8,5 @@ group :test do
   gem 'guard'
   gem 'guard-minitest'
   gem 'guard-rubocop'
-  gem 'minitest'
-  gem 'rake'
-  gem 'terminal-notifier'
-  gem 'terminal-notifier-guard'
+  gem 'rubocop', '~> 0.85', require: false
 end

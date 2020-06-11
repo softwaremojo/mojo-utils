@@ -5,10 +5,6 @@ module Mojo
     module ActiveRecord
       module Truncate
         def truncate
-          if klass = "#{name}Version".safe_constantize
-            connection.exec_query "TRUNCATE #{klass.table_name} RESTART IDENTITY"
-          end
-
           connection.exec_query "TRUNCATE #{table_name} RESTART IDENTITY CASCADE"
         end
       end

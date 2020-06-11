@@ -8,6 +8,6 @@ module Mojo
       end
     end
   end
-end
 
-Object.include Mojo::Object::LocalMethods
+  maybe_include Object::LocalMethods
+end

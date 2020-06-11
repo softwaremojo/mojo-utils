@@ -1,24 +1,22 @@
 AllCops:
-  TargetRubyVersion: 2.4
+  TargetRubyVersion: 2.6
   DisplayCopNames: true
   UseCache: true
 
-Debugger:
-  Enabled: false
+Layout/LineLength:
+  Max: 100
 
 Metrics/AbcSize:
-  Enabled: false
+  Max: 20
 
 Metrics/CyclomaticComplexity:
   Max: 8
 
-Metrics/LineLength:
-  Max: 100
-  Enabled: false
-
 Metrics/MethodLength:
   Max: 15
-  Enabled: false
+
+Metrics/PerceivedComplexity:
+  Max: 8
 
 Naming/UncommunicativeMethodParamName:
   Enabled: false
@@ -35,6 +33,9 @@ Metrics/ModuleLength:
 Metrics/BlockLength:
   Enabled: false
 
+Naming/MethodParameterName:
+  Enabled: false
+
 Security/Eval:
   Enabled: false
 
@@ -43,3 +44,45 @@ Security/MarshalLoad:
 
 Style/DoubleNegation:
   Enabled: false
+
+Style/PerlBackrefs:
+  Enabled: false
+
+Layout/EmptyLinesAroundAttributeAccessor:
+  Enabled: true
+
+Layout/SpaceAroundMethodCallOperator:
+  Enabled: true
+
+Lint/DeprecatedOpenSSLConstant:
+  Enabled: true
+
+Lint/MixedRegexpCaptureTypes:
+  Enabled: true
+
+Lint/RaiseException:
+  Enabled: true
+
+Lint/StructNewOverride:
+  Enabled: true
+
+Style/ExponentialNotation:
+  Enabled: true
+
+Style/HashEachMethods:
+  Enabled: true
+
+Style/HashTransformKeys:
+  Enabled: true
+
+Style/HashTransformValues:
+  Enabled: true
+
+Style/RedundantRegexpCharacterClass:
+  Enabled: true
+
+Style/RedundantRegexpEscape:
+  Enabled: true
+
+Style/SlicingWithRange:
+  Enabled: true

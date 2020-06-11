@@ -10,6 +10,6 @@ module Mojo
       end
     end
   end
-end
 
-Object.include Mojo::Object::Eigenclass
+  maybe_include Object::Eigenclass
+end

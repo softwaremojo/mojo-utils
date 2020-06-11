@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'mojo/include'
 require 'mojo/console'
 require 'mojo/console/prompt/pry'
 
@@ -8,23 +9,26 @@ Mojo::Console::Prompt.apply!
 Pry.config.pager = false
 Pry.config.color = true
 Pry.config.editor = 'nvim'
-Pry.config.history.should_save = true
 
 Pry.config.commands.alias_command 'h', 'hist -T 20', desc: 'Last 20 commands'
-Pry.config.commands.alias_command 'hg', 'hist -T 20 -G', desc: 'Up to 20 commands matching expression'
+Pry.config.commands.alias_command 'hg', 'hist -T 20 -G', desc: 'Last 20 commands matching expr'
 Pry.config.commands.alias_command 'hG', 'hist -G', desc: 'Commands matching expression ever used'
 Pry.config.commands.alias_command 'hr', 'hist -r', desc: 'hist -r <command number> to run a command'
 
-Pry.config.commands.command 'pbcopy', 'Copy input to clipboard' do |input|
-  Mojo::Console::Misc::Util.pbcopy(input ? target.eval(input) : _pry_.last_result)
+Pry.config.commands.command 'copy', 'Copy input to clipboard' do |input|
+  IO.popen('pbcopy', 'w') { |io| io.write(input || pry_instance.last_result) }
 end
 
-Pry.config.commands.command 'pbpaste', 'Paste clipboard contents' do
-  Mojo::Console::Misc::Util.pbpaste
+Pry.config.commands.command 'ep', 'Evaluate clipboard contents' do
+  target.eval(IO.popen('pbpaste', 'r').read)
+end
+
+Pry.config.commands.command 'paste', 'Paste clipboard contents' do
+  IO.popen('pbpaste', 'r').read
 end
 
 Pry.config.commands.command 'subl', 'Open gem in Sublime Text' do |input|
-  Mojo::Console::Misc::Util.subl input
+  `gem open #{input} --editor subl`
 end
 
 if defined?(PryByebug)

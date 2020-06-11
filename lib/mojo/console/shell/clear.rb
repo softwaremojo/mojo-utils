@@ -5,7 +5,7 @@ module Mojo
     module Shell
       def clear
         system 'clear'
-        defined?(::Rails) ? "Rails environment: #{::Rails.env}" : 'No rails environment'
+        defined?(::Rails) ? "Rails environment: #{::Rails.env}" : 'No Rails environment'
       end
     end
   end

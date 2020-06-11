@@ -17,10 +17,10 @@ Gem::Specification.new do |s|
   s.description = 'A library of useful ruby stuff'
 
   s.files       = `git ls-files`.split "\n"
-  s.extensions  = ['ext/damerau_levenshtein/extconf.rb']
   s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
-  s.test_files  = s.files.grep(%r{^(test|spec|features)/})
+  s.test_files  = s.files.grep(%r{^(test)/})
   s.require_paths = ['lib']
 
+  s.add_runtime_dependency('activesupport', ['~> 6.0'])
   s.add_runtime_dependency('rainbow', ['~> 3.0'])
 end
