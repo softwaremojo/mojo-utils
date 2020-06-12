@@ -21,6 +21,6 @@ Gem::Specification.new do |s|
   s.test_files  = s.files.grep(%r{^(test)/})
   s.require_paths = ['lib']
 
-  s.add_runtime_dependency('activesupport', ['~> 6.0'])
+  s.add_runtime_dependency('activesupport', ['~> 5.2'])
   s.add_runtime_dependency('rainbow', ['~> 3.0'])
 end
