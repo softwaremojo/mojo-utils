@@ -1,18 +1,23 @@
 # frozen_string_literal: true
 
-if defined? ::Rails
-  require 'mojo/console/active_record/truncate'
+module Mojo
+  module Console
+    module Rails
+      def sql(str = '')
+        res = ::ActiveRecord::Base.connection.execute(str)
+        res.entries.any? ? res.entries : res
+      end
 
-  module Mojo
-    module Console
-      module Rails
-        def sql(str = '')
-          res = ::ActiveRecord::Base.connection.execute(str)
-          res.entries.any? ? res.entries : res
+      module ActiveRecord
+        def truncate
+          connection.exec_query "TRUNCATE #{table_name} RESTART IDENTITY CASCADE"
         end
       end
     end
 
-    top_extend Console::Rails
+    if defined? ::Rails
+      chuck('rails').on_top
+      chuck('rails/active_record').on ActiveRecord::Base
+    end
   end
 end

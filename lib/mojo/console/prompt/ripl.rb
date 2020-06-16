@@ -2,10 +2,10 @@
 
 module Mojo
   module Console
-    module Shell
-      def pwd
-        Dir.pwd
-      end
+    module Prompt
+      module_function
+
+      def apply!; end
     end
   end
 end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-lib = File.expand_path '../lib', __FILE__
+# Gemfury doesn't like __dir__
+lib = File.expand_path '../lib', __FILE__ # rubocop:disable Style/ExpandPathArguments
 $LOAD_PATH.unshift lib unless $LOAD_PATH.include? lib
 require 'mojo/version'
 
@@ -21,6 +22,8 @@ Gem::Specification.new do |s|
   s.test_files  = s.files.grep(%r{^(test)/})
   s.require_paths = ['lib']
 
-  s.add_runtime_dependency('activesupport', ['~> 5.2'])
-  s.add_runtime_dependency('rainbow', ['~> 3.0'])
+  s.add_runtime_dependency('activesupport', '>= 5', '<= 100')
+  s.add_runtime_dependency('amazing_print', '~> 1.2')
+  s.add_runtime_dependency('hirb-unicode-steakknife', '~> 0')
+  s.add_runtime_dependency('rainbow', '~> 3.0')
 end

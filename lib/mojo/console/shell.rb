@@ -1,9 +1,35 @@
 # frozen_string_literal: true
 
-require 'mojo/console/shell/cat'
-require 'mojo/console/shell/chdir'
-require 'mojo/console/shell/clear'
-require 'mojo/console/shell/dir'
-require 'mojo/console/shell/pwd'
+module Mojo
+  module Console
+    module Shell
+      def cat(file = '')
+        puts `cat #{file}` unless file.empty?
+      end
 
-Mojo.top_extend 'mojo/console/shell'
+      def chdir(target = ENV['HOME'])
+        Dir.chdir(target.strip)
+        "Directory changed to #{Dir.pwd}"
+      end
+
+      def clear
+        system 'clear'
+        "Rails environment: #{::Rails.env}" if defined? ::Rails
+      end
+
+      def dir
+        puts(
+          Dir.entries(Dir.pwd).sort.map do |f|
+            File.directory?(f) ? f.blue << '/' : f
+          end
+        )
+      end
+
+      def pwd
+        Dir.pwd
+      end
+    end
+
+    chuck(Shell).on_top
+  end
+end

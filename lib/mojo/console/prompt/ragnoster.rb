@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'rainbow/refinement'
+
 using Rainbow
 
 module Mojo

@@ -1,11 +1,17 @@
 # frozen_string_literal: true
 
-require 'rainbow/refinement'
+require 'amazing_print'
+require 'hirb'
 
+require 'mojo'
 require 'mojo/console/benchmark'
-require 'mojo/console/import'
+require 'mojo/console/grab'
+require 'mojo/console/prompt'
 require 'mojo/console/rails'
 require 'mojo/console/shell'
 
-require 'mojo/object/interesting_methods'
-require 'mojo/object/local_methods'
+Hirb.enable
+Hirb::View.toggle_pager
+
+chuck('hirb/console').on_top
+chuck('factory_bot/syntax/methods').on_top

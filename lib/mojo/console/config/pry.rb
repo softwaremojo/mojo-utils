@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
-require 'mojo/include'
-require 'mojo/console'
-require 'mojo/console/prompt/pry'
-
-Mojo::Console::Prompt.apply!
+Pry.config.print = proc do |output, value, pry|
+  if defined?(ActiveSupport::SafeBuffer) && value.is_a?(ActiveSupport::SafeBuffer)
+    output.print value.to_str.ai
+    output.print ' (HTML safe)' if value.html_safe?
+    output.puts
+  else
+    Hirb::View.view_or_page_output(value) || print.call(output, value, pry)
+  end
+end
 
 Pry.config.pager = false
 Pry.config.color = true
@@ -31,7 +35,7 @@ Pry.config.commands.command 'subl', 'Open gem in Sublime Text' do |input|
   `gem open #{input} --editor subl`
 end
 
-if defined?(PryByebug)
+if defined? PryByebug
   def pry_debug
     Pry.commands.alias_command 'w', 'whereami'
     Pry.commands.alias_command 's', 'step'
@@ -43,4 +47,36 @@ if defined?(PryByebug)
     Pry.commands.alias_command 'd', 'down'
     Pry.commands.alias_command 'b', 'break'
   end
+end
+
+org_logger_active_record = nil
+org_logger_rails = nil
+
+Pry.hooks.add_hook :before_session, :rails do
+  require 'logger'
+
+  new_logger = Logger.new(STDOUT)
+  new_logger = ActiveSupport::TaggedLogging.new(new_logger) if defined? ActiveSupport::TaggedLogging
+
+  if defined? ActiveRecord
+    org_logger_active_record = ActiveRecord::Base.logger
+    ActiveRecord::Base.logger = new_logger
+  end
+
+  if defined? Rails
+    if Rails.respond_to? :logger=
+      org_logger_rails = Rails.logger
+      Rails.logger = new_logger
+    end
+
+    require 'rails/console/app'
+    require 'rails/console/helpers'
+
+    chuck('rails/console_methods').on_top
+  end
+end
+
+Pry.hooks.add_hook :after_session, :rails do
+  ActiveRecord::Base.logger = org_logger_active_record if org_logger_active_record
+  Rails.logger = org_logger_rails if org_logger_rails
 end

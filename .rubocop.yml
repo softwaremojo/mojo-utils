@@ -18,12 +18,6 @@ Metrics/MethodLength:
 Metrics/PerceivedComplexity:
   Max: 8
 
-Naming/UncommunicativeMethodParamName:
-  Enabled: false
-
-Style/Documentation:
-  Enabled: false
-
 Metrics/ClassLength:
   Enabled: false
 
@@ -36,16 +30,22 @@ Metrics/BlockLength:
 Naming/MethodParameterName:
   Enabled: false
 
-Security/Eval:
-  Enabled: false
-
-Security/MarshalLoad:
+Style/Documentation:
   Enabled: false
 
 Style/DoubleNegation:
   Enabled: false
 
+Style/Lambda:
+  Enabled: false
+
+Style/ParallelAssignment:
+  Enabled: false
+
 Style/PerlBackrefs:
+  Enabled: false
+
+Style/SymbolArray:
   Enabled: false
 
 Layout/EmptyLinesAroundAttributeAccessor:
