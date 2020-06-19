@@ -3,16 +3,17 @@
 module Mojo
   module Console
     module Grab
-      def grab(gem_name)
-        require gem_name
-      rescue LoadError
-        gems_ver = File.basename(Gem::RUBYGEMS_DIR)
-        gems_lib = "#{Gem::RUBYGEMS_DIR}/../gems/#{gems_ver}/gems/*"
+      def grab(lib_name, gem_name = nil)
+        gem_name ||= lib_name
 
-        gems = Dir[gems_lib].select { |dir| File.basename(dir) =~ /^#{name}-\d/ }
-        $LOAD_PATH << "#{gems.last}/lib" if gems.any?
+        begin
+          require lib_name
+        rescue LoadError
+          require 'rubygems/dependency_installer'
 
-        require gem_name
+          Gem::DependencyInstaller.new.install gem_name
+          require lib_name rescue nil # Well we tried
+        end
       end
     end
 

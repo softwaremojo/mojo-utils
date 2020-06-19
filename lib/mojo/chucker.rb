@@ -6,6 +6,10 @@ module Mojo
   class Chucker
     attr_reader :mod
 
+    class << self
+      alias chuck new
+    end
+
     def initialize(mod)
       @mod = to_constant(mod)
     end

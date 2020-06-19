@@ -41,7 +41,7 @@ module Mojo
           ]
         end
 
-        def prompt_head(bg = :black, fg = :red)
+        def prompt_head(bg = :red, fg = :white)
           prompt content: 'λ', bg: bg, fg: fg
         end
 

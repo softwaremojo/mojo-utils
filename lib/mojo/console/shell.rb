@@ -25,9 +25,7 @@ module Mojo
         )
       end
 
-      def pwd
-        Dir.pwd
-      end
+      delegate :pwd, to: :"Mojo::Console::Prompt"
     end
 
     chuck(Shell).on_top

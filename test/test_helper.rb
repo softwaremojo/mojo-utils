@@ -3,15 +3,25 @@
 require 'mojo'
 require 'minitest/autorun'
 require 'minitest/reporters'
+require 'active_support/test_case'
 
 Minitest::Reporters.use! Minitest::Reporters::ProgressReporter.new
 
 Dir[File.expand_path('support/**/*.rb', __dir__)].sort.each(&method(:require))
 
-module Minitest
-  class Test
-    def foobar
-      @foobar ||= Minitest::Mock.new
+module Mojo
+  class Test < ActiveSupport::TestCase
+    def self.context(desc, &block)
+      desc = desc.titleize.gsub(/\W/, '')
+      klass = const_set(desc, Class.new(self))
+
+      klass.class_eval do
+        instance_methods.each do |method|
+          undef_method(method) if method =~ /^test_/
+        end
+      end
+
+      klass.class_eval(&block)
     end
   end
 end

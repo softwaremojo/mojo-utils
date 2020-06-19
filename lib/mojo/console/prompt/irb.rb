@@ -38,23 +38,14 @@ module Mojo
       def prompt
         Ragnoster.new(
           line: '%n',
-          title: current_ruby,
-          other: cwd,
+          title: "#{ruby_version} (mojo #{Mojo.version})",
+          other: pwd,
           nesting: '%m:%i'
         ).build_prompt
       end
 
       def short_prompt
         Ragnoster.new(waiting: true).build_prompt
-      end
-
-      def options
-        {
-          line: '%n',
-          title: current_ruby,
-          other: cwd,
-          nesting: '%m:%i'
-        }
       end
     end
   end

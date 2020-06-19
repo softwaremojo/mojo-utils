@@ -7,11 +7,7 @@ module Mojo
     module Prompt
       module_function
 
-      def current_ruby
-        [(RUBY_ENGINE == 'ruby' ? nil : RUBY_ENGINE), RUBY_VERSION].compact.join(' ')
-      end
-
-      def cwd
+      def pwd
         Dir.pwd.sub(ENV['HOME'], '~')
       end
 
@@ -22,11 +18,12 @@ module Mojo
   end
 end
 
-%i[Pry Ripl IRB].each do |repl|
-  break require("mojo/console/prompt/#{repl.to_s.underscore}") if Object.const_defined? repl
-end
+%i[Pry IRB].each do |repl|
+  next unless Object.const_defined? repl
 
-Mojo::Console::Prompt.apply!
+  require "mojo/console/prompt/#{repl.to_s.underscore}"
+  Mojo::Console::Prompt.apply!
+end
 
 require 'readline'
 

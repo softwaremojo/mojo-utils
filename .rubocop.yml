@@ -45,9 +45,13 @@ Style/ParallelAssignment:
 Style/PerlBackrefs:
   Enabled: false
 
+Style/RescueModifier:
+  Enabled: false
+
 Style/SymbolArray:
   Enabled: false
 
+# 0.8x new cops
 Layout/EmptyLinesAroundAttributeAccessor:
   Enabled: true
 

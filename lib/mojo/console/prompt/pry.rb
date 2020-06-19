@@ -14,8 +14,8 @@ module Mojo
           proc do |obj, level, pry|
             Ragnoster.new(
               line: pry.__send__(input_method).size,
-              title: current_ruby,
-              other: cwd,
+              title: "#{ruby_version} (mojo #{Mojo.version})",
+              other: pwd,
               nesting: "#{Pry.view_clip(obj)}#{":#{level}" unless level.zero?}"
             ).build_prompt
           end,
@@ -24,7 +24,7 @@ module Mojo
 
         Pry.config.prompt =
           if Pry::VERSION > '0.12'
-            Pry::Prompt.new('Mojo', 'Mojo Prompt', prompts)
+            Pry::Prompt.new('mojo', 'mojo prompt', prompts)
           else
             prompts
           end
