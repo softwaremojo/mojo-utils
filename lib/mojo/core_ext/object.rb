@@ -26,7 +26,7 @@ class Object
     end
 
     case args[0]
-    when Proc   then yield self if instance_eval(&args[0])
+    when Proc   then yield self if instance_exec(&args[0])
     when Symbol then yield self if try(*args)
     else             yield self if args[0]
     end
@@ -41,7 +41,7 @@ class Object
     end
 
     case args[0]
-    when Proc       then yield self unless instance_eval(&args[0])
+    when Proc       then yield self unless instance_exec(&args[0])
     when Symbol     then yield self unless try(*args)
     when nil, false then yield self
     end

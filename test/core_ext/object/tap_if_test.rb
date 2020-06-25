@@ -106,6 +106,23 @@ module CoreExt
         end
       end
 
+      context 'when the method argument is a lambda' do
+        test 'executes the block if it evaluates truthily' do
+          @foobar.expect :baz, :foobar
+          'foo'.tap_if(-> { length == 3 }, &@block)
+
+          assert_mock @foobar
+          assert_equal 'foo', @result
+        end
+
+        test 'does not execute the block if it evaluates falsily' do
+          'foo'.tap_if(-> { length == 4 }, &@block)
+
+          assert_mock @foobar
+          assert_nil @result
+        end
+      end
+
       context 'when the method is not defined' do
         test 'does not execute the block' do
           [[1, :foobar], [[], :foobar]].each do |object, *args|
