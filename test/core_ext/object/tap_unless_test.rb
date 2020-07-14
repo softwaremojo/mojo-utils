@@ -132,6 +132,15 @@ module CoreExt
           end
         end
       end
+
+      context 'when the receiver is nil' do
+        test 'does not execute the block when the argument is :nil?' do
+          nil.tap_unless(:nil?, &@block)
+
+          assert_mock @foobar
+          assert_nil @result
+        end
+      end
     end
   end
 end
