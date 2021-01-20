@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'mojo/console/config/pry'
-
 module Mojo
   module Console
     module Prompt

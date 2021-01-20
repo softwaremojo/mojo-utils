@@ -17,6 +17,12 @@ class Object
 
   alias im interesting_methods
 
+  def out(*args, &block)
+    Mojo::Shouter::Shout.out self, *args, &block
+  end
+
+  alias shout out
+
   def tap_if(*args)
     if args.empty?
       yield self if self

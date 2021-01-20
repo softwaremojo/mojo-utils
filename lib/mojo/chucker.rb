@@ -26,7 +26,7 @@ module Mojo
     private
 
     def to_constant(name)
-      name.class.in?([String, Symbol]) ? name.to_s.camelize.safe_constantize : name
+      name.is_a?(String) ? name.safe_constantize : name
     end
   end
 end

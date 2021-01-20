@@ -5,5 +5,6 @@ require 'active_support/core_ext'
 
 require 'mojo/version'
 require 'mojo/chucker'
+require 'mojo/shouter'
 require 'mojo/core_ext/kernel'
 require 'mojo/core_ext/object'
