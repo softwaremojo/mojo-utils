@@ -1,18 +1,14 @@
 module Mojo
   module Shouter
     module Refinements
-      def any_complex_data_types?(values)
-        values.any? do |v|
-          case v
-          when NilClass, FalseClass, TrueClass, Numeric, String, Symbol
-            false
-          else
-            true
-          end
+      COMPLEX_DATA_TYPE_PROC = ->(v) {
+        case v
+        when NilClass, FalseClass, TrueClass, Numeric, String, Symbol
+          false
+        else
+          true
         end
-      end
-
-      module_function :any_complex_data_types?
+      }
 
       refine Object do
         def __shout(depth = 0, *)
@@ -41,10 +37,12 @@ module Mojo
       end
 
       refine Array do
-        delegate :any_complex_data_types?, to: :"Mojo::Shouter::Refinements"
+        def new_lines?(depth)
+          depth.positive? or any? { |v| COMPLEX_DATA_TYPE_PROC[v] }
+        end
 
         def __shout(depth = 0, *)
-          nl = (depth.positive? or any_complex_data_types?(self)) ? "\n" : ""
+          nl = new_lines?(depth) ? "\n" : ""
 
           indent = !nl.empty?
           depth += 1
@@ -52,7 +50,7 @@ module Mojo
           buffer = "[#{nl}"
 
           each do |obj|
-            buffer << ", #{nl}" unless first
+            buffer << ",#{' ' unless indent}#{nl}" unless first
             buffer << "  " * depth if indent
             buffer << obj.__shout(depth)
             first = false
@@ -66,18 +64,22 @@ module Mojo
       end
 
       refine Hash do
-        delegate :any_complex_data_types?, to: :"Mojo::Shouter::Refinements"
+        def new_lines?(depth)
+          depth.positive? or keys.count > 2 or any? do |k, v|
+            COMPLEX_DATA_TYPE_PROC[k] or COMPLEX_DATA_TYPE_PROC[v]
+          end
+        end
 
         def __shout(depth = 0, *)
-          nl = (keys.count > 2 or any_complex_data_types?(values)) ? "\n" : ""
+          nl = new_lines?(depth) ? "\n" : ""
 
           indent = !nl.empty?
           depth += 1
           first = true
-          buffer = "{ #{nl}"
+          buffer = "{#{' ' unless indent}#{nl}"
 
           each do |key, val|
-            buffer << ", #{nl}" unless first
+            buffer << ",#{' ' unless indent}#{nl}" unless first
             buffer << "  " * depth if indent
             buffer << key.__shout(depth, true)
             buffer << (key.is_a?(Symbol) ? ": " : " => ")
@@ -88,7 +90,7 @@ module Mojo
           depth -= 1
           buffer << nl
           buffer << "  " * depth if indent
-          buffer << " }"
+          buffer << "#{' ' unless indent}}"
         end
       end
     end
