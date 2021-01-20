@@ -1,0 +1,108 @@
+# frozen_string_literal: true
+
+require 'rainbow/refinement'
+require 'mojo/shouter/refinements'
+
+using Rainbow
+using Mojo::Shouter::Refinements
+
+module Mojo
+  module Shouter
+    class Shout
+      TIOCGWISZ = 1_074_295_912 # Terminal IOCtl Get WIndow SiZe
+      BOX = <<~SHAPE.split("\n").freeze
+        ┏━┓
+        ┃ ┃
+        ┗━┛
+      SHAPE
+
+      attr_reader :obj, :top, :mid, :bot, :location
+
+      def self.out(obj, *args, &block)
+        new(obj, *args, &block).out
+      end
+
+      def initialize(obj, *args)
+        @location = caller_locations[3]
+        path = location.path.sub(%r{#{Dir.pwd}/}, '').sub(ENV['HOME'], '~')
+        label = "#{'#' if location.label =~ /\A[A-Za-z0-9_]+\z/}#{location.label}"
+
+        @obj = obj
+        @args = args
+
+        if block_given?
+          @top = render_class(yielded_obj = yield(obj))
+          @mid = yielded_obj.__shout
+        else
+          @top = render_class(obj)
+          @mid = obj.__shout
+        end
+
+        @top = [@top, *args].join(" #{BOX[0][1]} ")
+        @bot = [path, location.lineno, label].join(" #{BOX[2][1]} ")
+      end
+
+      def out
+        @limit = window_width - 6
+        @width = max_str_width
+
+        puts
+
+        [top, mid, bot].each_with_index do |str, i|
+          puts format if i == 1
+          str.split("\n").each { |s| puts format(s, i) }
+          puts format if i == 1
+        end
+
+        puts
+
+        obj unless location.path == '(pry)'
+      end
+
+      private
+
+      def render_class(obj)
+        "#{obj.class} < #{obj.class.superclass}"
+      end
+
+      def format(str = nil, pos = 1)
+        if pos == 1 && (str&.length || 0) > @limit
+          return str.scan(/.{1,#{@limit}}/).map { |s| format s }
+        end
+
+        parts = [recolour(str.to_s.__send__(pos == 1 ? :white : :yellow), BOX[pos][1], :red)]
+
+        if pos != 2
+          parts.unshift (BOX[pos][0..1]).red
+          parts.push (BOX[pos][1] * repeat(str) + BOX[pos][2]).red
+        else
+          parts.unshift (BOX[pos][0] + BOX[pos][1] * repeat(str)).red
+          parts.push (BOX[pos][1..-1]).red
+        end
+
+        parts.join(' ')
+      end
+
+      def recolour(str, search, colour)
+        return str if search == ' '
+
+        old_colour = str.scan(/\e\[[0-9;]*m/).first
+        str.gsub(search, search.__send__(colour) + old_colour.to_s)
+      end
+
+      def repeat(str)
+        @width - [(str&.length || 0), @limit].min
+      end
+
+      def max_str_width
+        [[top, *mid.split("\n"), bot].max { |a, b| a.length <=> b.length }.length, @limit].min + 1
+      end
+
+      def window_width
+        fd = IO.sysopen(`tty`.chomp, 'w')
+        IO.new(fd, 'w').ioctl(TIOCGWISZ, window = [0, 0].pack('SS'))
+        window.unpack('SS').last
+      end
+    end
+  end
+end

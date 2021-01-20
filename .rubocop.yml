@@ -7,16 +7,16 @@ Layout/LineLength:
   Max: 100
 
 Metrics/AbcSize:
-  Max: 20
+  Enabled: false
 
 Metrics/CyclomaticComplexity:
-  Max: 8
+  Enabled: false
 
 Metrics/MethodLength:
-  Max: 15
+  Enabled: false
 
 Metrics/PerceivedComplexity:
-  Max: 8
+  Enabled: false
 
 Metrics/ClassLength:
   Enabled: false
@@ -28,6 +28,9 @@ Metrics/BlockLength:
   Enabled: false
 
 Naming/MethodParameterName:
+  Enabled: false
+
+Style/AndOr:
   Enabled: false
 
 Style/Documentation:
@@ -89,4 +92,34 @@ Style/RedundantRegexpEscape:
   Enabled: true
 
 Style/SlicingWithRange:
+  Enabled: true
+
+Lint/DuplicateElsifCondition:
+  Enabled: true
+
+Style/AccessorGrouping:
+  Enabled: true
+
+Style/ArrayCoercion:
+  Enabled: true
+
+Style/BisectedAttrAccessor:
+  Enabled: true
+
+Style/CaseLikeIf:
+  Enabled: true
+
+Style/HashAsLastArrayItem:
+  Enabled: true
+
+Style/HashLikeCase:
+  Enabled: true
+
+Style/RedundantAssignment:
+  Enabled: true
+
+Style/RedundantFetchBlock:
+  Enabled: true
+
+Style/RedundantFileExtensionInRequire:
   Enabled: true

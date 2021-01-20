@@ -1,11 +1,35 @@
 # frozen_string_literal: true
 
+require 'logger'
+
 module Mojo
   module Console
     module Rails
       def sql(str = '')
         res = ::ActiveRecord::Base.connection.execute(str)
         res.entries.any? ? res.entries : res
+      end
+
+      def __loggers
+        @__loggers ||= {
+          rails: ::Rails.logger.clone,
+          ar_base: ::ActiveRecord::Base.logger.clone,
+          stdout: ActiveSupport::TaggedLogging.new(Logger.new(STDOUT))
+        }
+      end
+
+      def log_to_stdout
+        ::Rails.logger = __loggers[:stdout]
+        ::ActiveRecord::Base.logger = __loggers[:stdout]
+      end
+
+      def original_logging
+        ::Rails.logger = __loggers[:rails]
+        ::ActiveRecord::Base.logger = __loggers[:ar_base]
+      end
+
+      def logging_off
+        ::Rails.logger = ::ActiveRecord::Base.logger = nil
       end
 
       module ActiveRecord
@@ -16,8 +40,8 @@ module Mojo
     end
 
     if defined? ::Rails
-      chuck('rails').on_top
-      chuck('rails/active_record').on ActiveRecord::Base
+      chuck(Rails).on_top
+      chuck(Rails::ActiveRecord).on ::ActiveRecord::Base
     end
   end
 end

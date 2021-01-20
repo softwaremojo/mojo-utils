@@ -13,5 +13,5 @@ require 'mojo/console/shell'
 Hirb.enable
 Hirb::View.toggle_pager
 
-chuck('hirb/console').on_top
-chuck('factory_bot/syntax/methods').on_top
+chuck('Hirb::Console').on_top
+chuck('FactoryBot::Syntax::Methods').on_top

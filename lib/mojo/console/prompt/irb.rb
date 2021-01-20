@@ -9,7 +9,7 @@ module Mojo
     module Prompt
       module_function
 
-      def apply! # rubocop:disable Metrics/MethodLength
+      def apply!
         IRB.conf.merge!(
           USE_READLINE: true,
           AUTO_INDENT: false,

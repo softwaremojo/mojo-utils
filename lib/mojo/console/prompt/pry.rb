@@ -1,13 +1,11 @@
 # frozen_string_literal: true
 
-require 'mojo/console/config/pry'
-
 module Mojo
   module Console
     module Prompt
       module_function
 
-      def apply! # rubocop:disable Metrics/MethodLength
+      def apply!
         input_method = Pry::VERSION > '0.12' ? :input_ring : :input_array
 
         prompts = [
