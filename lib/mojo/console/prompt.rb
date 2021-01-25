@@ -10,10 +10,6 @@ module Mojo
       def pwd
         Dir.pwd.sub(ENV['HOME'], '~')
       end
-
-      def size(str = prompt)
-        str.gsub(/\e\[.*?m/, '').size
-      end
     end
   end
 end

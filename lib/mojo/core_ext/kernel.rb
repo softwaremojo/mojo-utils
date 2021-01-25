@@ -3,4 +3,8 @@
 module Kernel
   delegate :ruby_version, to: :Mojo
   delegate :chuck, to: :"Mojo::Chucker"
+
+  def null
+    Mojo::DevNull
+  end
 end
