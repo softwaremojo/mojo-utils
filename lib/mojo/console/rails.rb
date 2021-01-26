@@ -14,7 +14,7 @@ module Mojo
         @__loggers ||= {
           rails: ::Rails.logger.clone,
           ar_base: ::ActiveRecord::Base.logger.clone,
-          stdout: ActiveSupport::TaggedLogging.new(Logger.new(STDOUT))
+          stdout: ActiveSupport::TaggedLogging.new(Logger.new($stdout))
         }
       end
 

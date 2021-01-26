@@ -82,9 +82,11 @@ module Mojo
         def build_prompt
           puts '' unless @waiting
 
-          @segments.each_with_index.inject('') do |current_prompt, (segment, index)|
-            current_prompt + segment.to_prompt + prompt_separator(segment, index)
-          end + ' '
+          "#{
+            @segments.each_with_index.inject('') do |current_prompt, (segment, index)|
+              current_prompt + segment.to_prompt + prompt_separator(segment, index)
+            end
+          } "
         end
 
         class Segment

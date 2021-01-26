@@ -6,6 +6,8 @@ gemspec
 
 group :test do
   gem 'minitest-reporters', '~> 1.4'
+  gem 'pry'
   gem 'rake'
-  gem 'rubocop', '~> 0.85', require: false
+  gem 'rubocop', require: false
+  gem 'rubocop-rake', require: false
 end

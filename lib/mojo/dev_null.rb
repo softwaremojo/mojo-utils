@@ -1,12 +1,18 @@
-module Mojo
-  module DevNull
-    module_function
+# frozen_string_literal: true
 
-    def respond_to_missing?(method_name, include_private = false)
+module Mojo
+  class DevNull < BasicObject
+    def new
+      self
+    end
+
+    private
+
+    def respond_to_missing?(*)
       true
     end
 
-    def method_missing(method_name, *args, &block)
+    def method_missing(*)
       self
     end
   end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Mojo
   module Shouter
     module Refinements
@@ -23,7 +25,7 @@ module Mojo
       end
 
       refine Symbol do
-        def __shout(_depth = 0, key = false)
+        def __shout(_depth = 0, key: false)
           key ? as_json : inspect
         end
       end
@@ -42,7 +44,7 @@ module Mojo
         end
 
         def __shout(depth = 0, *)
-          nl = new_lines?(depth) ? "\n" : ""
+          nl = new_lines?(depth) ? "\n" : ''
 
           indent = !nl.empty?
           depth += 1
@@ -51,15 +53,15 @@ module Mojo
 
           each do |obj|
             buffer << ",#{' ' unless indent}#{nl}" unless first
-            buffer << "  " * depth if indent
+            buffer << '  ' * depth if indent
             buffer << obj.__shout(depth)
             first = false
           end
 
           depth -= 1
           buffer << nl
-          buffer << "  " * depth if indent
-          buffer << "]"
+          buffer << '  ' * depth if indent
+          buffer << ']'
         end
       end
 
@@ -71,7 +73,7 @@ module Mojo
         end
 
         def __shout(depth = 0, *)
-          nl = new_lines?(depth) ? "\n" : ""
+          nl = new_lines?(depth) ? "\n" : ''
 
           indent = !nl.empty?
           depth += 1
@@ -80,16 +82,16 @@ module Mojo
 
           each do |key, val|
             buffer << ",#{' ' unless indent}#{nl}" unless first
-            buffer << "  " * depth if indent
-            buffer << key.__shout(depth, true)
-            buffer << (key.is_a?(Symbol) ? ": " : " => ")
+            buffer << '  ' * depth if indent
+            buffer << key.__shout(depth, key: true)
+            buffer << (key.is_a?(Symbol) ? ': ' : ' => ')
             buffer << val.__shout(depth)
             first = false
           end
 
           depth -= 1
           buffer << nl
-          buffer << "  " * depth if indent
+          buffer << '  ' * depth if indent
           buffer << "#{' ' unless indent}}"
         end
       end
