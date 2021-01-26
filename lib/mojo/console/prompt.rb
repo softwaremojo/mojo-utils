@@ -19,4 +19,5 @@ end
 
   require "mojo/console/prompt/#{repl.to_s.underscore}"
   Mojo::Console::Prompt.apply!
+  break
 end

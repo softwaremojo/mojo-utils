@@ -8,7 +8,7 @@ class Object
   end
 
   def interesting_methods
-    if self.class == Module
+    if instance_of? Module
       (singleton_methods + instance_methods).uniq.sort
     else
       (public_methods - Object.methods).sort

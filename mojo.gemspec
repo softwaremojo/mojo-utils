@@ -22,6 +22,7 @@ Gem::Specification.new do |s|
   s.test_files  = s.files.grep(%r{^(test)/})
   s.require_paths = ['lib']
 
+  s.required_ruby_version = '>= 2.3.7' # rubocop:disable Gemspec/RequiredRubyVersion
   s.add_runtime_dependency('activesupport', '>= 5', '<= 100')
   s.add_runtime_dependency('amazing_print', '~> 1.2')
   s.add_runtime_dependency('hirb-unicode-steakknife', '~> 0')

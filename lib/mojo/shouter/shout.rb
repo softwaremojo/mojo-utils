@@ -72,12 +72,12 @@ module Mojo
 
         parts = [recolour(str.to_s.__send__(pos == 1 ? :white : :yellow), BOX[pos][1], :red)]
 
-        if pos != 2
-          parts.unshift (BOX[pos][0..1]).red
-          parts.push (BOX[pos][1] * repeat(str) + BOX[pos][2]).red
-        else
+        if pos == 2
           parts.unshift (BOX[pos][0] + BOX[pos][1] * repeat(str)).red
           parts.push (BOX[pos][1..-1]).red
+        else
+          parts.unshift (BOX[pos][0..1]).red
+          parts.push (BOX[pos][1] * repeat(str) + BOX[pos][2]).red
         end
 
         parts.join(' ')

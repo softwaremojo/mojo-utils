@@ -1,7 +1,11 @@
+require:
+  - rubocop-rake
+
 AllCops:
   TargetRubyVersion: 2.6
   DisplayCopNames: true
   UseCache: true
+  NewCops: enable
 
 Layout/LineLength:
   Max: 100
@@ -39,6 +43,9 @@ Style/Documentation:
 Style/DoubleNegation:
   Enabled: false
 
+Style/ExplicitBlockArgument:
+  Enabled: false
+
 Style/Lambda:
   Enabled: false
 
@@ -51,75 +58,8 @@ Style/PerlBackrefs:
 Style/RescueModifier:
   Enabled: false
 
-Style/SymbolArray:
+Style/SlicingWithRange:
   Enabled: false
 
-# 0.8x new cops
-Layout/EmptyLinesAroundAttributeAccessor:
-  Enabled: true
-
-Layout/SpaceAroundMethodCallOperator:
-  Enabled: true
-
-Lint/DeprecatedOpenSSLConstant:
-  Enabled: true
-
-Lint/MixedRegexpCaptureTypes:
-  Enabled: true
-
-Lint/RaiseException:
-  Enabled: true
-
-Lint/StructNewOverride:
-  Enabled: true
-
-Style/ExponentialNotation:
-  Enabled: true
-
-Style/HashEachMethods:
-  Enabled: true
-
-Style/HashTransformKeys:
-  Enabled: true
-
-Style/HashTransformValues:
-  Enabled: true
-
-Style/RedundantRegexpCharacterClass:
-  Enabled: true
-
-Style/RedundantRegexpEscape:
-  Enabled: true
-
-Style/SlicingWithRange:
-  Enabled: true
-
-Lint/DuplicateElsifCondition:
-  Enabled: true
-
-Style/AccessorGrouping:
-  Enabled: true
-
-Style/ArrayCoercion:
-  Enabled: true
-
-Style/BisectedAttrAccessor:
-  Enabled: true
-
-Style/CaseLikeIf:
-  Enabled: true
-
-Style/HashAsLastArrayItem:
-  Enabled: true
-
-Style/HashLikeCase:
-  Enabled: true
-
-Style/RedundantAssignment:
-  Enabled: true
-
-Style/RedundantFetchBlock:
-  Enabled: true
-
-Style/RedundantFileExtensionInRequire:
-  Enabled: true
+Style/SymbolArray:
+  Enabled: false
