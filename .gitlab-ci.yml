@@ -16,11 +16,10 @@ before_script:
   # - apt-get update -q && apt-get install nodejs -yqq
   - bundle install -j $(nproc) --path vendor  # Install dependencies into ./vendor/ruby
 
-# Optional - Delete if not using `rubocop`
 rubocop:
   script:
-    - rake rubocop
+    - bundle exec rake rubocop
 
 test:
   script:
-    - rake test
+    - bundle exec rake test
