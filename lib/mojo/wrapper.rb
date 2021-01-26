@@ -10,7 +10,12 @@ module Mojo
 
       SEMAPHORE.synchronize do
         method_names.flatten.each do |method_name|
-          previous_method_name = "__wrap_previous_#{method_name}_#{SecureRandom.base36(8)}"
+          previous_method_name = [
+            :_, :wrap, :previous, method_name,
+            SecureRandom.public_send(
+              (SecureRandom.respond_to?(:base36) ? :base36 : :base58), 8
+            )
+          ].join('_')
 
           module_eval <<~CODE, __FILE__, __LINE__ + 1
             method = instance_method(:#{method_name}) rescue nil                          # method = instance_method(:foobar) rescue nil
