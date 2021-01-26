@@ -19,8 +19,8 @@ before_script:
 # Optional - Delete if not using `rubocop`
 rubocop:
   script:
-    - rubocop
+    - rake rubocop
 
-rspec:
+test:
   script:
-    - rspec spec
+    - rake test
