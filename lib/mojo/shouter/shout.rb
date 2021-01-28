@@ -1,26 +1,31 @@
 # frozen_string_literal: true
 
 require 'rainbow/refinement'
-require 'mojo/shouter/refinements'
+require 'mojo/shouter/util'
+
+Dir.glob(File.expand_path('types/*.rb', __dir__)).sort.each do |path|
+  require path
+end
 
 using Rainbow
-using Mojo::Shouter::Refinements
+using Mojo::Shouter::Types
 
 module Mojo
   module Shouter
     class Shout
       TIOCGWISZ = 1_074_295_912 # Terminal IOCtl Get WIndow SiZe
+
       BOX = <<~SHAPE.split("\n").freeze
         ┏━┓
         ┃ ┃
         ┗━┛
       SHAPE
 
-      attr_reader :obj, :top, :mid, :bot, :location
-
       def self.out(obj, *args, &block)
         new(obj, *args, &block).out
       end
+
+      attr_reader :obj, :top, :mid, :bot, :location
 
       def initialize(obj, *args)
         @location = caller_locations[3]
@@ -62,7 +67,14 @@ module Mojo
       private
 
       def render_class(obj)
-        "#{obj.class} < #{obj.class.superclass}"
+        superclass =
+          if obj.respond_to? :__getobj__
+            "#{obj.__getobj__.class} (Delegated)"
+          else
+            obj.class.superclass
+          end
+
+        "#{obj.class} < #{superclass}"
       end
 
       def format(str = nil, pos = 1)

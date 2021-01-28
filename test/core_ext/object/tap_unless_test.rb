@@ -83,7 +83,7 @@ module CoreExt
 
       context 'when the method argument evaluates falsily' do
         setup do
-          @objects = [[1, :negative?], [[], :any?], [{ foo: :bar }, :key?, :baz]]
+          @objects = [[1, :negative?], [[], :any?], [{ foo: :bar }, :key?, :baz], [:foobar, nil]]
         end
 
         test 'executes the block' do

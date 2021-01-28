@@ -15,7 +15,7 @@ module Mojo
             SecureRandom.public_send(
               (SecureRandom.respond_to?(:base36) ? :base36 : :base58), 8
             )
-          ].join('_')
+          ].join '_'
 
           module_eval <<~CODE, __FILE__, __LINE__ + 1
             method = instance_method(:#{method_name}) rescue nil                          # method = instance_method(:foobar) rescue nil
@@ -40,12 +40,12 @@ module Mojo
             end                                                                           # end
 
             def #{method_name}(*args, &blk)                                               # def foobar(*args, &blk)
-              context = if __is_a?(Module)                                                #   context = if __is_a?(Module)
+              context = if __is_a? Module                                                 #   context = if __is_a? Module
                           eigenclass                                                      #               eigenclass
-                        elsif self == TOPLEVEL_BINDING.eval('self')                       #             elsif self == TOPLEVEL_BINDING.eval('self')
-                          self                                                            #               self
-                        else                                                              #             else
+                        elsif __class.respond_to? :#{previous_method_name}                #             elsif __class.respond_to? :__wrap_previous_foobar_zhf8oj9w
                           __class                                                         #               __class
+                        else                                                              #             else
+                          self                                                            #               self
                         end                                                               #             end
 
               previous = nil                                                              #   previous = nil
@@ -72,7 +72,7 @@ module Mojo
                 retry if _self = _self.superclass                                         #     retry if _self = _self.superclass
               end                                                                         #   end
 
-              new.call(old, args, blk, self)                                              #   new.call(old, args, blk, self)
+              new.call old, args, blk, self                                               #   new.call old, args, blk, self
             end                                                                           # end
 
             return unless instance_of? Module                                             # return unless instance_of? Module
@@ -119,6 +119,6 @@ module Mojo
       end
     end
   end
-
-  Module.include Wrapper
 end
+
+Module.include Mojo::Wrapper

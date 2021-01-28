@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'test_helper'
-require 'pry'
 
 module Mojo
   class WrapperTest < Test
@@ -45,7 +44,7 @@ module Mojo
         end
       end
 
-      test 'wrapping instance methods' do
+      test 'wrapping class instance methods' do
         @class.before(:foo) { RESULT << [:class, :before] }
         @class.after(:foo, :bar) { RESULT << [:class, :after] }
 
@@ -92,6 +91,24 @@ module Mojo
           [:subclass, :after]
         ], RESULT
       end
+
+      test 'wrapping instance methods' do
+        instance = @class.new
+        other = @class.new
+
+        instance.eigenclass.before(:foo) { RESULT << [:instance, :before] }
+        instance.eigenclass.after(:foo) { RESULT << [:instance, :after] }
+
+        assert_equal 'class#foo(instance)', instance.foo(:instance)
+        assert_equal 'class#foo(other)', other.foo(:other)
+
+        assert_equal [
+          [:instance, :before],
+          [:class, :foo, :instance],
+          [:instance, :after],
+          [:class, :foo, :other]
+        ], RESULT
+      end
     end
 
     context 'modules' do
@@ -101,7 +118,7 @@ module Mojo
         (@module = Module.new).module_eval do
           def bar
             RESULT << [:module, :bar]
-            foo('module.bar')
+            foo :bar
           end
 
           module_function
@@ -128,7 +145,7 @@ module Mojo
 
         instance = @class.new
 
-        assert_equal 'module.foo(module.bar)', instance.bar
+        assert_equal 'module.foo(bar)', instance.bar
         assert_raises NoMethodError do
           instance.foo
         end
@@ -139,7 +156,7 @@ module Mojo
           [:module, :after],
           [:module, :bar],
           [:module, :before],
-          [:module, :foo, 'module.bar'],
+          [:module, :foo, :bar],
           [:module, :after],
           [:module, :after]
         ], RESULT

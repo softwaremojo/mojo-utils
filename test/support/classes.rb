@@ -27,6 +27,12 @@ class Foo < Bar
   def foo_instance_method; end
 end
 
+class Bam < Foo
+  def as_json(*)
+    { attr_reader: @attr_reader.class }
+  end
+end
+
 module Qux
   def qux_instance_method; end
 
@@ -39,4 +45,10 @@ end
 
 class QuxIncluded < Foo
   include Qux
+end
+
+class Baz < DelegateClass(Bar)
+  def delegatee
+    __getobj__.class.inspect
+  end
 end

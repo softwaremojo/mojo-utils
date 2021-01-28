@@ -1,9 +1,19 @@
 # frozen_string_literal: true
 
-require 'mojo'
+require 'simplecov'
+
+SimpleCov.start do
+  enable_coverage :branch
+  add_filter %r{^/test/}
+  add_filter { |file| file.lines.count < 5 }
+end
+
+require 'pry'
 require 'minitest/autorun'
 require 'minitest/reporters'
+require 'minitest/benchmark'
 require 'active_support/test_case'
+require 'mojo/console'
 
 Minitest::Reporters.use! Minitest::Reporters::ProgressReporter.new
 
