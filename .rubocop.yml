@@ -63,3 +63,6 @@ Style/SlicingWithRange:
 
 Style/SymbolArray:
   Enabled: false
+
+Style/EvalWithLocation:
+  Enabled: false

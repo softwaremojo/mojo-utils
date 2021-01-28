@@ -7,6 +7,16 @@ using Mojo::Shouter::Types
 
 module Mojo
   class ShouterTest < Test
+    Shouter::Shout.prepend(
+      Module.new do
+        private
+
+        def window_width
+          80
+        end
+      end
+    )
+
     test 'block takes precedence over argument' do
       assert_output shout_content('true', 'TrueClass < Object') do
         false.shout { true }

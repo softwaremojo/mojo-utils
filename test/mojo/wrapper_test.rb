@@ -4,7 +4,7 @@ require 'test_helper'
 
 module Mojo
   class WrapperTest < Test
-    RESULT ||= [] # rubocop:disable Style/MutableConstant
+    RESULT = [] # rubocop:disable Style/MutableConstant
 
     context 'classes' do
       setup do
