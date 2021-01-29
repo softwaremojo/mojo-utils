@@ -7,12 +7,14 @@ using Mojo::Shouter::Types
 
 module Mojo
   class ShouterTest < Test
+    define_method(:mu_pp, &:itself)
+
     Shouter::Shout.prepend(
       Module.new do
         private
 
         def window_width
-          80
+          200
         end
       end
     )
@@ -119,8 +121,16 @@ module Mojo
           assert_shout('Foo < Bar') { Foo }
         end
 
-        test 'delegated subclass' do
-          assert_shout(/Baz < #<Class:0x\h{16}>/) { Baz }
+        test 'delegate class' do
+          assert_shout('Baz < DelegateClass(Bar)', title: 'Class < Module') { Baz }
+        end
+
+        test 'delegate class instance' do
+          assert_shout('{ "attr_reader" => "foo" }', title: 'Baz < DelegateClass(Bar)') do
+            Baz.new(
+              Bar.new(:foo)
+            )
+          end
         end
 
         test 'delegated subclass instance' do
@@ -134,7 +144,7 @@ module Mojo
             }
           CONTENT
 
-          assert_shout(expected, title: 'Baz < OpenStruct (Delegated)') do
+          assert_shout(expected, title: 'Baz < DelegateClass(OpenStruct)') do
             Baz.new(
               OpenStruct.new(foo: :bar, bar: :baz, baz: [1, 2, :qux])
             )

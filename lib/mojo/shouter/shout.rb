@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'rainbow/refinement'
+require 'mojo/shouter/delegate_class'
 require 'mojo/shouter/util'
 
 Dir.glob(File.expand_path('types/*.rb', __dir__)).sort.each do |path|
@@ -21,11 +22,17 @@ module Mojo
         ┗━┛
       SHAPE
 
-      def self.out(obj, *args, &block)
-        new(obj, *args, &block).out
+      class << self
+        def out(obj, *args, &block)
+          new(obj, *args, &block).out
+        end
+
+        def content(obj, *args, &block)
+          new(obj, *args, &block).content
+        end
       end
 
-      attr_reader :obj, :top, :mid, :bot, :location
+      attr_reader :obj, :location
 
       def initialize(obj, *args)
         @location = caller_locations[3]
@@ -36,15 +43,35 @@ module Mojo
         @args = args
 
         if block_given?
-          @top = render_class(yielded_obj = yield(obj))
-          @mid = yielded_obj.__shout
+          @raw_title = render_class(yielded_obj = yield(obj))
+          @raw_body = yielded_obj.__shout
         else
-          @top = render_class(obj)
-          @mid = obj.__shout
+          @raw_title = render_class(obj)
+          @raw_body = obj.__shout
         end
 
-        @top = [@top, *args].join(" #{BOX[0][1]} ")
-        @bot = [path, location.lineno, label].join(" #{BOX[2][1]} ")
+        @raw_title = [@raw_title, *args]
+        @raw_footer = [path, location.lineno, label]
+      end
+
+      def content
+        {
+          title: @raw_title,
+          body: @raw_body,
+          footer: @raw_footer
+        }
+      end
+
+      def title
+        @title ||= @raw_title.join(" #{BOX[0][1]} ")
+      end
+
+      def body
+        @body ||= @raw_body
+      end
+
+      def footer
+        @footer ||= @raw_footer.join(" #{BOX[2][1]} ")
       end
 
       def out
@@ -53,7 +80,7 @@ module Mojo
 
         puts
 
-        [top, mid, bot].each_with_index do |str, i|
+        [title, body, footer].each_with_index do |str, i|
           puts format if i == 1
           str.split("\n").each { |s| puts format(s, i) }
           puts format if i == 1
@@ -69,7 +96,7 @@ module Mojo
       def render_class(obj)
         superclass =
           if obj.respond_to? :__getobj__
-            "#{obj.__getobj__.class} (Delegated)"
+            "DelegateClass(#{obj.__getobj__.class})"
           else
             obj.class.superclass
           end
@@ -107,7 +134,12 @@ module Mojo
       end
 
       def max_str_width
-        [[top, *mid.split("\n"), bot].max { |a, b| a.length <=> b.length }.length, @limit].min + 1
+        [
+          [title, *body.split("\n"), footer].max do |a, b|
+            a.length <=> b.length
+          end.length,
+          @limit
+        ].min + 1
       end
 
       def window_width

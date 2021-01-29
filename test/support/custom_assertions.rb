@@ -15,19 +15,19 @@ module Minitest
     FILE = __FILE__.sub(/.*?(?=test)/, '')
     METHOD = 'block in assert_shout'
 
-    TOP_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}"
-    TOP_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}"
-    TOP = "#{START}#{NL}#{TOP_LEFT}.*?#{TOP_RIGHT}"
+    TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}"
+    TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}"
+    TITLE = "#{START}#{NL}#{TITLE_LEFT}.*?#{TITLE_RIGHT}"
 
-    MID_LEFT = "#{RED}┃ #{BLANK} #{WHITE}"
-    MID_RIGHT = "#{BLANK} #{RED} +┃#{BLANK}"
-    MID = "#{MID_LEFT} +.*? +#{MID_RIGHT}"
+    BODY_LEFT = "#{RED}┃ #{BLANK} #{WHITE}"
+    BODY_RIGHT = "#{BLANK} #{RED} +┃#{BLANK}"
+    BODY = "#{BODY_LEFT} +.*? +#{BODY_RIGHT}"
 
-    BOTTOM_LEFT = "#{RED}┗━+#{BLANK} #{YELLOW}"
-    BOTTOM_RIGHT = "#{BLANK} #{RED}━┛#{BLANK}"
-    BOTTOM_CONTENT = "#{FILE} #{RED}━#{BLANK}#{YELLOW} " \
+    FOOTER_LEFT = "#{RED}┗━+#{BLANK} #{YELLOW}"
+    FOOTER_RIGHT = "#{BLANK} #{RED}━┛#{BLANK}"
+    FOOTER_CONTENT = "#{FILE} #{RED}━#{BLANK}#{YELLOW} " \
                      "\\d+ #{RED}━#{BLANK}#{YELLOW} #{METHOD}"
-    BOTTOM = "#{BOTTOM_LEFT}#{BOTTOM_CONTENT}#{BOTTOM_RIGHT}#{NL}#{NL}#{FINISH}"
+    FOOTER = "#{FOOTER_LEFT}#{FOOTER_CONTENT}#{FOOTER_RIGHT}#{NL}#{NL}#{FINISH}"
 
     def assert_shout(content, title: nil)
       assert_output shout_content(content, title) do
@@ -42,7 +42,7 @@ module Minitest
           content_line(nil),
           prepare_shout(content),
           content_line(nil),
-          caller_locations(1, 1)[0].path.match(FILE) ? BOTTOM : nil
+          caller_locations(1, 1)[0].path.match(FILE) ? FOOTER : nil
         ].join(NL)
       }/m
     end
@@ -50,7 +50,7 @@ module Minitest
     private
 
     def prepare_title(content)
-      return TOP unless content
+      return TITLE unless content
 
       if content.is_a? Regexp
         top_content_line content
@@ -70,11 +70,11 @@ module Minitest
     end
 
     def top_content_line(str)
-      [START, NL, TOP_LEFT, str, TOP_RIGHT].join
+      [START, NL, TITLE_LEFT, str, TITLE_RIGHT].join
     end
 
     def content_line(str)
-      [MID_LEFT, str, MID_RIGHT].join
+      [BODY_LEFT, str, BODY_RIGHT].join
     end
   end
 end
