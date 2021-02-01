@@ -88,7 +88,7 @@ module Mojo
 
         puts
 
-        obj unless location.path == '(pry)'
+        location.path == '(pry)' ? DevNull : obj
       end
 
       private

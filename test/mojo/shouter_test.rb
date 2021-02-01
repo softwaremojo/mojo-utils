@@ -48,7 +48,7 @@ module Mojo
       result = true
       capture_io { result = Pry::Testable::PryTester.new.eval(':foo.shout') }
 
-      assert_nil result
+      assert_equal DevNull, result
     end
 
     context 'formatting' do
