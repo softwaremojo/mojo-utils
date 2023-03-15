@@ -34,7 +34,7 @@ module Mojo
           [^c]+c{#{width - 6}}[^c]+
           [^c]+c{#{width - 7}}"
         /mx
-      ) { ('c' * (width * 3 - 20)).shout }
+      ) { ('c' * ((width * 3) - 20)).shout }
     end
 
     test 'returns the object' do
@@ -83,10 +83,10 @@ module Mojo
             <<~CONTENT
               /
                 (?:              # foo
-                  [^\\\(\\\)]*       # bar
-                  (\\\([^\\n]*?\\\))  # baz
+                  [^\\(\\)]*       # bar
+                  (\\([^\\n]*?\\))  # baz
                 )*               # qux
-                [^\\\(\\\)]*         # quux
+                [^\\(\\)]*         # quux
               /x
             CONTENT
           ) do
@@ -146,7 +146,7 @@ module Mojo
 
           assert_shout(expected, title: 'Baz < DelegateClass(OpenStruct)') do
             Baz.new(
-              OpenStruct.new(foo: :bar, bar: :baz, baz: [1, 2, :qux])
+              OpenStruct.new(foo: :bar, bar: :baz, baz: [1, 2, :qux]) # rubocop:disable Style/OpenStructUse
             )
           end
         end

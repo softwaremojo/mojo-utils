@@ -10,10 +10,10 @@ module Mojo
       end
 
       def interesting_methods
-        if instance_of? Module
+        if instance_of? ::Module
           (singleton_methods + instance_methods).uniq.sort
         else
-          (public_methods - Module.methods).sort
+          (public_methods - ::Object.methods - ::Module.methods).sort
         end
       end
       alias im interesting_methods

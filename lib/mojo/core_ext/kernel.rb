@@ -2,5 +2,5 @@
 
 module Kernel
   delegate :ruby_version, to: :Mojo
-  delegate :chuck, to: :"Mojo::Chucker"
+  delegate :chuck, to: :'Mojo::Chucker'
 end
