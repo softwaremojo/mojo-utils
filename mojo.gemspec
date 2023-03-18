@@ -24,8 +24,9 @@ Gem::Specification.new do |s|
 
   s.add_runtime_dependency('activesupport', '>= 5', '<= 100')
   s.add_runtime_dependency('amazing_print', '~> 1.2')
-  s.add_runtime_dependency('hirb', '~> 0.7')
-  s.add_runtime_dependency('hirb-unicode-steakknife', '~> 0')
+  s.add_runtime_dependency('hirber', '~> 0.8')
   s.add_runtime_dependency('rainbow', '~> 3.0')
+  s.add_runtime_dependency('unicode-display_width', '~> 2')
+
   s.metadata['rubygems_mfa_required'] = 'true'
 end

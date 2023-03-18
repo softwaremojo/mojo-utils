@@ -24,7 +24,7 @@ module Mojo
               segment pwd
               pry_context
               time
-              segment '*', :white, :blue
+              segment '    *', :white, :blue
             end.to_s
           end
         ]
