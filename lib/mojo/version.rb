@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 module Mojo
-  VERSION = '0.8.1'
+  VERSION = '0.8.2'
 
   module_function
 

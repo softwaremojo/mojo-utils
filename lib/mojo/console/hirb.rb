@@ -2,7 +2,7 @@
 
 require 'hirber'
 require 'unicode/display_width'
-require 'unicode/display_width/string_ext'
+require 'unicode/display_width/string_ext' rescue nil
 
 # Unicode support by miaout17
 # [https://github.com/miaout17/hirb-unicode]
