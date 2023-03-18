@@ -16,13 +16,11 @@ Gem::Specification.new do |s|
   s.summary     = 'SoftwareMojo library'
   s.description = 'A library of useful ruby stuff'
 
-  s.files       = `git ls-files`.split "\n"
-  s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
+  s.files         = `git ls-files`.split "\n"
+  s.executables   = s.files.grep(%r{^bin/}) { |f| File.basename f }
   s.require_paths = ['lib']
 
-  if s.respond_to? :required_ruby_version=
-    s.required_ruby_version = Gem::Requirement.new('>= 2.3.7') # rubocop:disable Gemspec/RequiredRubyVersion
-  end
+  s.required_ruby_version = Gem::Requirement.new('>= 2.7')
 
   s.add_runtime_dependency('activesupport', '>= 5', '<= 100')
   s.add_runtime_dependency('amazing_print', '~> 1.2')
