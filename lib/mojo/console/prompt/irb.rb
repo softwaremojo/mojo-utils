@@ -13,39 +13,50 @@ module Mojo
         IRB.conf.merge!(
           USE_READLINE: true,
           AUTO_INDENT: false,
-          HISTORY_FILE: "#{ENV['HOME']}/.irb-save-history}",
+          HISTORY_FILE: "#{Dir.home}/.irb-save-history}",
           SAVE_HISTORY: 1000,
           PROMPT_MODE: :INFORMATIVE,
           PROMPT: {
             SHORT: {
-              PROMPT_I: "%n #{Ragnoster::SEPARATOR * 3} ",
+              PROMPT_I: "%n #{Builder::Segment::SEPARATOR * 3} ",
               PROMPT_S: '%n%l ',
               PROMPT_C: '%n   * ',
-              PROMPT_N: "%n #{Ragnoster::SEPARATOR * 3} ",
-              RETURN: "#{Ragnoster::SEPARATOR.red} %s\n"
+              PROMPT_N: "%n #{Builder::Segment::SEPARATOR * 3} ",
+              RETURN: "#{Builder::Segment::SEPARATOR.red} %s\n"
             },
             INFORMATIVE: {
               PROMPT_I: prompt,
               PROMPT_S: short_prompt,
               PROMPT_C: short_prompt,
               PROMPT_N: short_prompt,
-              RETURN: "#{Ragnoster::SEPARATOR.red} %s\n"
+              RETURN: "#{Builder::Segment::SEPARATOR.red} %s\n"
             }
           }
         )
       end
 
+      def version
+        "#{ruby_version} (mojo #{Mojo.version})"
+      end
+
       def prompt
-        Ragnoster.new(
-          line: '%n',
-          title: "#{ruby_version} (mojo #{Mojo.version})",
-          other: pwd,
-          nesting: '%m:%i'
-        ).build_prompt
+        Builder.new(version: version, pwd: pwd) do
+          segment version, :white,  :red
+          segment pwd,     :yellow, :black
+          segment '%m',    :white,  :red
+          time             :yellow, :black
+          segment '%n',    :white,  :red
+        end.to_s
       end
 
       def short_prompt
-        Ragnoster.new(waiting: true).build_prompt
+        Builder.new(version: version, pwd: pwd) do
+          segment version
+          segment pwd
+          segment '%m', :black, :black
+          time
+          segment '*', :white, :blue
+        end.to_s
       end
     end
   end

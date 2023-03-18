@@ -8,7 +8,6 @@ require 'mojo/version'
 Gem::Specification.new do |s|
   s.name        = 'mojo-fission'
   s.version     = Mojo::VERSION
-  s.date        = Time.new.strftime '%Y-%m-%d'
   s.author      = 'Fission Xuiptz'
   s.email       = 'fissionxuiptz@softwaremojo.com'
   s.homepage    = 'http://gitlab.com/fissionxuiptz/mojo'
@@ -19,7 +18,6 @@ Gem::Specification.new do |s|
 
   s.files       = `git ls-files`.split "\n"
   s.executables = s.files.grep(%r{^bin/}) { |f| File.basename f }
-  s.test_files  = s.files.grep(%r{^(test)/})
   s.require_paths = ['lib']
 
   if s.respond_to? :required_ruby_version=
@@ -28,6 +26,8 @@ Gem::Specification.new do |s|
 
   s.add_runtime_dependency('activesupport', '>= 5', '<= 100')
   s.add_runtime_dependency('amazing_print', '~> 1.2')
+  s.add_runtime_dependency('hirb', '~> 0.7')
   s.add_runtime_dependency('hirb-unicode-steakknife', '~> 0')
   s.add_runtime_dependency('rainbow', '~> 3.0')
+  s.metadata['rubygems_mfa_required'] = 'true'
 end

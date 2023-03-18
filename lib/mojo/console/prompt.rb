@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'mojo/console/prompt/ragnoster'
+require 'mojo/console/prompt/builder'
 
 module Mojo
   module Console
@@ -8,7 +8,7 @@ module Mojo
       module_function
 
       def pwd
-        Dir.pwd.sub(ENV['HOME'], '~')
+        Dir.pwd.sub Dir.home, '~'
       end
     end
   end

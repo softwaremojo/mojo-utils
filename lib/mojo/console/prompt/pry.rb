@@ -6,22 +6,31 @@ module Mojo
       module_function
 
       def apply!
-        input_method = Pry::VERSION > '0.12' ? :input_ring : :input_array
+        version = "#{ruby_version} (mojo #{Mojo.version})"
 
         prompts = [
-          proc do |obj, level, pry|
-            Ragnoster.new(
-              line: pry.__send__(input_method).size,
-              title: "#{ruby_version} (mojo #{Mojo.version})",
-              other: pwd,
-              nesting: "#{Pry.view_clip(obj)}#{":#{level}" unless level.zero?}"
-            ).build_prompt
+          proc do |*args|
+            Builder.new(*args, version: version, pwd: pwd) do
+              segment version,  :white,  :red
+              segment pwd,      :yellow, :black
+              pry_context       :white,  :red
+              time              :yellow, :black
+              pry_input_counter :white,  :red
+            end.to_s
           end,
-          proc { Ragnoster.new(waiting: true).build_prompt }
+          proc do |*args|
+            Builder.new(*args, version: version, pwd: pwd) do
+              segment version
+              segment pwd
+              pry_context
+              time
+              segment '*', :white, :blue
+            end.to_s
+          end
         ]
 
         Pry.config.prompt =
-          if Pry::VERSION > '0.12'
+          if defined? Pry::Prompt
             Pry::Prompt.new('mojo', 'mojo prompt', prompts)
           else
             prompts

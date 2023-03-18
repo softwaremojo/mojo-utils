@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Mojo
-  VERSION = '0.7.9'
+  VERSION = '0.8.0'
 
   module_function
 
@@ -10,6 +10,6 @@ module Mojo
   end
 
   def ruby_version
-    [(RUBY_ENGINE == 'ruby' ? nil : RUBY_ENGINE), RUBY_VERSION].compact.join(' ')
+    [(RUBY_ENGINE == 'ruby' ? ' ' : RUBY_ENGINE), RUBY_ENGINE_VERSION].compact.join(' ')
   end
 end
