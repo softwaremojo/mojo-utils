@@ -41,11 +41,11 @@ module Mojo
 
       def prompt
         Builder.new(version: version, pwd: pwd) do
-          segment version, :white,  :red
-          segment pwd,     :yellow, :black
-          segment '%m',    :white,  :red
-          time             :yellow, :black
-          segment '%n',    :white,  :red
+          segment version,  :white,  :red
+          segment pwd,      :yellow, :black
+          segment '%m',     :white,  :red
+          time              :yellow, :black
+          segment 'irb:%n', :white,  :red
         end.to_s
       end
 
@@ -55,7 +55,7 @@ module Mojo
           segment pwd
           segment '%m', :black, :black
           time
-          segment '*', :white, :blue
+          segment '    *', :white, :blue
         end.to_s
       end
     end

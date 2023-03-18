@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'amazing_print'
-require 'hirb-unicode'
 
 require 'mojo'
 require 'mojo/console/benchmark'

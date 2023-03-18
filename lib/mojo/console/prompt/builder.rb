@@ -8,8 +8,6 @@ module Mojo
   module Console
     module Prompt
       class Builder
-        SEPARATOR = ''
-
         delegate :to_s, to: :@segments
 
         def initialize(*args, &block)
@@ -41,7 +39,7 @@ module Mojo
           return unless @pry_instance
 
           method = @pry_instance.respond_to?(:input_ring) ? :input_ring : :input_array
-          segment @pry_instance.__send__(method).count, *args
+          segment "pry:#{@pry_instance.__send__(method).count}", *args
         end
 
         def time(*args)
@@ -49,6 +47,8 @@ module Mojo
         end
 
         class Segment
+          SEPARATOR = ''
+
           attr_reader :content, :colour, :background
 
           def initialize(content = nil, colour = nil, background = nil)
