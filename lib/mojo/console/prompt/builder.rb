@@ -38,12 +38,20 @@ module Mojo
         def pry_input_counter(*args)
           return unless @pry_instance
 
-          method = @pry_instance.respond_to?(:input_ring) ? :input_ring : :input_array
-          segment "pry:#{@pry_instance.__send__(method).count}", *args
+          segment "pry:#{pry_input_count}", *args
         end
 
         def time(*args)
           segment Time.parse(`date`).strftime('%l:%M:%S%P'), *args
+        end
+
+        private
+
+        def pry_input_count
+          return unless @pry_instance
+
+          method = @pry_instance.respond_to?(:input_ring) ? :input_ring : :input_array
+          @pry_instance.__send__(method).count
         end
 
         class Segment

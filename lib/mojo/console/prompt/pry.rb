@@ -24,7 +24,9 @@ module Mojo
               segment pwd
               pry_context
               time
-              segment '    *', :white, :blue
+
+              indent = (pry_input_count.to_s.size + 3) * ' '
+              segment "#{indent}*", :white, :blue
             end.to_s
           end
         ]
