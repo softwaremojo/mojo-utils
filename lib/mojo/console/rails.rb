@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'logger'
+require "logger"
 
 module Mojo
   module Console
     module Rails
-      def sql(str = '')
+      def sql(str = "")
         res = ::ActiveRecord::Base.connection.execute(str)
         res.entries.any? ? res.entries : res
       end
@@ -38,10 +38,10 @@ module Mojo
         end
       end
     end
-
-    if defined? ::Rails
-      chuck(Rails).on_top
-      chuck(Rails::ActiveRecord).on ::ActiveRecord::Base
-    end
   end
+end
+
+if defined? Rails
+  top_level.extend Mojo::Console::Rails
+  ActiveRecord::Base.extend Mojo::Console::Rails::ActiveRecord
 end

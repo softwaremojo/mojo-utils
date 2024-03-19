@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require 'hirber'
-require 'unicode/display_width'
-require 'unicode/display_width/string_ext' rescue nil
+require "hirber"
+require "unicode/display_width"
+require "unicode/display_width/string_ext" rescue nil
 
 # Unicode support by miaout17
 # [https://github.com/miaout17/hirb-unicode]
@@ -31,15 +31,15 @@ module Mojo
       end
 
       def ljust(string, desired_width)
-        string + (' ' * (desired_width - size(string)))
+        string + (" " * (desired_width - size(string)))
       end
 
       def rjust(string, desired_width)
-        (' ' * (desired_width - size(string))) + string
+        (" " * (desired_width - size(string))) + string
       end
     end
   end
 end
 
-chuck(Mojo::Console::Unicode).on Hirb::String
+Hirb::String.extend Mojo::Console::Unicode
 Hirb.enable pager: false

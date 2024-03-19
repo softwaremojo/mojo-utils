@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'rainbow/refinement'
+require "rainbow/refinement"
 
 using Rainbow
 
@@ -42,7 +42,7 @@ module Mojo
         end
 
         def time(*args)
-          segment Time.parse(`date`).strftime('%l:%M:%S%P'), *args
+          segment Time.parse(`date`).strftime("%l:%M:%S%P"), *args
         end
 
         private
@@ -55,12 +55,12 @@ module Mojo
         end
 
         class Segment
-          SEPARATOR = ''
+          SEPARATOR = ""
 
           attr_reader :content, :colour, :background
 
           def initialize(content = nil, colour = nil, background = nil)
-            @content = colour ? content.to_s : ' ' * content.to_s.size
+            @content = colour ? content.to_s : " " * content.to_s.size
             @colour = colour
             @background = background
             @next = nil

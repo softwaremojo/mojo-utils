@@ -1,14 +1,11 @@
 # frozen_string_literal: true
 
-require 'amazing_print'
+require "amazing_print"
+require "mojo"
 
-require 'mojo'
-require 'mojo/console/benchmark'
-require 'mojo/console/grab'
-require 'mojo/console/hirb'
-require 'mojo/console/prompt'
-require 'mojo/console/rails'
-require 'mojo/console/shell'
+Dir["#{__dir__}/console/*.rb"].sort.each do |file|
+  require "mojo/console/#{File.basename(file, '.rb')}"
+end
 
-chuck('Hirb::Console').on_top
-chuck('FactoryBot::Syntax::Methods').on_top
+top_level.extend Hirb::Console               if defined? Hirb::Console
+top_level.extend FactoryBot::Syntax::Methods if defined? FactoryBot::Syntax::Methods

@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require 'rainbow/refinement'
-require 'mojo/shouter/delegate_class'
-require 'mojo/shouter/util'
+require "rainbow/refinement"
+require "mojo/shouter/delegate_class"
+require "mojo/shouter/util"
 
-Dir.glob(File.expand_path('types/*.rb', __dir__)).sort.each do |path|
+Dir.glob(File.expand_path("types/*.rb", __dir__)).sort.each do |path|
   require path
 end
 
@@ -14,8 +14,6 @@ using Mojo::Shouter::Types
 module Mojo
   module Shouter
     class Shout
-      TIOCGWISZ = 1_074_295_912 # Terminal IOCtl Get WIndow SiZe
-
       BOX = <<~SHAPE.split("\n").freeze
         ┏━┓
         ┃ ┃
@@ -36,7 +34,7 @@ module Mojo
 
       def initialize(obj, *args)
         @location = caller_locations[3]
-        path = location.path.sub(%r{#{Dir.pwd}/}, '').sub(Dir.home, '~')
+        path = location.path.sub(%r{#{Dir.pwd}/}, "").sub(Dir.home, "~")
         label = "#{'#' if location.label =~ /\A[A-Za-z0-9_]+\z/}#{location.label}"
 
         @obj = obj
@@ -88,7 +86,7 @@ module Mojo
 
         puts
 
-        location.path == '(pry)' ? DevNull : obj
+        location.path == "(pry)" ? DevNull : obj
       end
 
       private
@@ -119,18 +117,18 @@ module Mojo
           parts.push ((BOX[pos][1] * repeat(str)) + BOX[pos][2]).red
         end
 
-        parts.join(' ')
+        parts.join(" ")
       end
 
       def recolour(str, search, colour)
-        return str if search == ' '
+        return str if search == " "
 
         old_colour = str.scan(/\e\[[0-9;]*m/).first
         str.gsub(search, search.__send__(colour) + old_colour.to_s)
       end
 
       def repeat(str)
-        @width - [(str&.length || 0), @limit].min
+        @width - [str&.length || 0, @limit].min
       end
 
       def max_str_width
@@ -143,9 +141,9 @@ module Mojo
       end
 
       def window_width
-        fd = IO.sysopen(`tty`.chomp, 'w')
-        IO.new(fd, 'w').ioctl(TIOCGWISZ, window = [0, 0].pack('SS'))
-        window.unpack('SS').last
+        fd = IO.sysopen(`tty`.chomp, "w")
+        IO.new(fd, "w").ioctl(OS::TIOCGWINSZ, window = [0, 0].pack("SS"))
+        window.unpack("SS").last
       end
     end
   end

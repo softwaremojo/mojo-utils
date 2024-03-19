@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'mojo/shouter/shout'
+require "mojo/shouter/shout"
 
 module Mojo
   module Shouter
@@ -12,4 +12,4 @@ module Mojo
 end
 
 Delegator.include Mojo::Shouter
-Object.include Mojo::Shouter
+Object.include    Mojo::Shouter

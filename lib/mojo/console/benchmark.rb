@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'benchmark'
+require "benchmark"
 
 module Mojo
   module Console
@@ -14,7 +14,7 @@ module Mojo
         puts(::Benchmark.measure { yield })
       end
     end
-
-    chuck(Benchmark).on_top
   end
 end
+
+top_level.extend Mojo::Console::Benchmark
