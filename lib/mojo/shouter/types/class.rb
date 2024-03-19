@@ -12,7 +12,7 @@ module Mojo
               self.superclass
             end
 
-          [self, key ? nil : superclass].compact.join ' < '
+          [self, key ? nil : superclass].compact.join " < "
         end
       end
     end

@@ -25,12 +25,9 @@ module Mojo
         end
 
         case args[0]
-        when Proc
-          yield self if instance_exec(&args[0])
-        when Symbol
-          yield self if respond_to? args.first and public_send(*args)
-        else
-          yield self if args[0]
+        when Proc   then yield self if instance_exec(&args[0])
+        when Symbol then yield self if try(*args)
+        else             yield self if args[0]
         end
 
         self
@@ -43,12 +40,9 @@ module Mojo
         end
 
         case args[0]
-        when Proc
-          yield self unless instance_exec(&args[0])
-        when Symbol
-          yield self unless respond_to? args.first and public_send(*args)
-        when nil, false
-          yield self
+        when Proc       then yield self unless instance_exec(&args[0])
+        when Symbol     then yield self unless try(*args)
+        when nil, false then yield self
         end
 
         self
@@ -57,4 +51,5 @@ module Mojo
   end
 end
 
-Object.include Mojo::CoreExt::Object
+Object.prepend Mojo::CoreExt::Object
+NilClass.prepend Mojo::CoreExt::Object

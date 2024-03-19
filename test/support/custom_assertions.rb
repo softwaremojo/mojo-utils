@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'minitest/assertions'
+require "minitest/assertions"
 
 module Minitest
   module Assertions
@@ -12,8 +12,8 @@ module Minitest
     RED = COL[31]
     YELLOW = COL[33]
     WHITE = COL[37]
-    FILE = __FILE__.sub(/.*?(?=test)/, '')
-    METHOD = 'block in assert_shout'
+    FILE = __FILE__.sub(/.*?(?=test)/, "")
+    METHOD = "block in assert_shout"
 
     TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}"
     TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}"

@@ -11,9 +11,9 @@ module Mojo
         end
 
         def __shout(depth = 0, *)
-          nl = single_line?(depth) ? '' : "\n"
-          indent, ws = nl.empty? ? ['', ' '] : ['  ', '']
-          sep = ' '
+          nl = single_line?(depth) ? "" : "\n"
+          indent, ws = nl.empty? ? ["", " "] : ["  ", ""]
+          sep = " "
           depth += 1
           first = true
           result = "{#{ws if keys.present?}#{nl}"

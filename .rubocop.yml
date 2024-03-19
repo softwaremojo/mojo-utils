@@ -7,8 +7,14 @@ AllCops:
   UseCache: true
   NewCops: enable
 
+Layout/ExtraSpacing:
+  Enabled: false
+
 Layout/LineLength:
   Max: 100
+
+Lint/ElseLayout:
+  Enabled: false
 
 Metrics/AbcSize:
   Enabled: false
@@ -46,10 +52,16 @@ Style/DoubleNegation:
 Style/Encoding:
   Enabled: false
 
+Style/EvalWithLocation:
+  Enabled: false
+
 Style/ExplicitBlockArgument:
   Enabled: false
 
 Style/Lambda:
+  Enabled: false
+
+Style/Not:
   Enabled: false
 
 Style/ParallelAssignment:
@@ -64,8 +76,8 @@ Style/RescueModifier:
 Style/SlicingWithRange:
   Enabled: false
 
-Style/SymbolArray:
-  Enabled: false
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
 
-Style/EvalWithLocation:
+Style/SymbolArray:
   Enabled: false

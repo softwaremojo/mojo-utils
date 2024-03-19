@@ -4,10 +4,10 @@ module Mojo
   module Console
     module Shell
       def paste
-        IO.popen('pbpaste', 'r').read
+        IO.popen("pbpaste", "r").read
       end
     end
-
-    chuck(Shell).on_top
   end
 end
+
+top_level.extend Mojo::Console::Shell

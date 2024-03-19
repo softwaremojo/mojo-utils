@@ -5,8 +5,8 @@ module Mojo
     SEMAPHORE = Mutex.new
 
     def wrap(*method_names, &block) # rubocop:disable Lint/UnusedMethodArgument
-      raise ArgumentError, 'method_name is missing' if method_names.empty?
-      raise ArgumentError, 'block is missing' unless block_given?
+      raise ArgumentError, "method_name is missing" if method_names.empty?
+      raise ArgumentError, "block is missing" unless block_given?
 
       SEMAPHORE.synchronize do
         method_names.flatten.each do |method_name|
@@ -15,7 +15,7 @@ module Mojo
             SecureRandom.public_send(
               (SecureRandom.respond_to?(:base36) ? :base36 : :base58), 8
             )
-          ].join '_'
+          ].join "_"
 
           module_eval <<~CODE, __FILE__, __LINE__ + 1
             method = instance_method(:#{method_name}) rescue nil                          # method = instance_method(:foobar) rescue nil
@@ -105,8 +105,8 @@ module Mojo
     end
 
     def around(*method_names, before: false, after: false)
-      raise ArgumentError, 'method_name is missing' if method_names.empty?
-      raise ArgumentError, 'block is missing' unless block_given?
+      raise ArgumentError, "method_name is missing" if method_names.empty?
+      raise ArgumentError, "block is missing" unless block_given?
 
       method_names.flatten.each do |method_name|
         wrap(method_name) do |original, args, block, obj|

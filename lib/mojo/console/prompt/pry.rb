@@ -25,7 +25,7 @@ module Mojo
               pry_context
               time
 
-              indent = ' ' * (pry_input_count.to_s.size + 3)
+              indent = " " * (pry_input_count.to_s.size + 3)
               segment "#{indent}*", :white, :blue
             end.to_s
           end
@@ -33,7 +33,7 @@ module Mojo
 
         Pry.config.prompt =
           if defined? Pry::Prompt
-            Pry::Prompt.new('mojo', 'mojo prompt', prompts)
+            Pry::Prompt.new("mojo", "mojo prompt", prompts)
           else
             prompts
           end
