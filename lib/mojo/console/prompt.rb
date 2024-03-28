@@ -14,7 +14,7 @@ module Mojo
   end
 end
 
-%i[Pry IRB].each do |repl|
+%i[IRB Pry].each do |repl|
   next unless Object.const_defined? repl
 
   require "mojo/console/prompt/#{repl.to_s.underscore}"

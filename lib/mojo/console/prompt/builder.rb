@@ -8,6 +8,10 @@ module Mojo
   module Console
     module Prompt
       class Builder
+        def self.string(...)
+          new(...).to_s
+        end
+
         delegate :to_s, to: :@segments
 
         def initialize(*args, &block)
