@@ -33,23 +33,23 @@ module Mojo
       end
 
       def prompt
-        Builder.new(version: version, pwd: pwd) do
+        Builder.string(version: version, pwd: pwd) do
           segment version,  :white,  :red
           segment pwd,      :yellow, :black
           segment "%m",     :white,  :red
           time              :yellow, :black
           segment "irb:%n", :white,  :red
-        end.to_s
+        end
       end
 
       def short_prompt
-        Builder.new(version: version, pwd: pwd) do
+        Builder.string(version: version, pwd: pwd) do
           segment version
           segment pwd
           segment "%m", :black, :black
           time
           segment "    *", :white, :blue
-        end.to_s
+        end
       end
     end
   end

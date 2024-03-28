@@ -40,6 +40,9 @@ Metrics/BlockLength:
 Naming/MethodParameterName:
   Enabled: false
 
+Style/AccessModifierDeclarations:
+  Enabled: false
+
 Style/AndOr:
   Enabled: false
 

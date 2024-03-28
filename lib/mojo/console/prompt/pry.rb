@@ -10,16 +10,16 @@ module Mojo
 
         prompts = [
           proc do |*args|
-            Builder.new(*args, version: version, pwd: pwd) do
+            Builder.string(*args, version: version, pwd: pwd) do
               segment version,  :white,  :red
               segment pwd,      :yellow, :black
               pry_context       :white,  :red
               time              :yellow, :black
               pry_input_counter :white,  :red
-            end.to_s
+            end
           end,
           proc do |*args|
-            Builder.new(*args, version: version, pwd: pwd) do
+            Builder.string(*args, version: version, pwd: pwd) do
               segment version
               segment pwd
               pry_context
@@ -27,7 +27,7 @@ module Mojo
 
               indent = " " * (pry_input_count.to_s.size + 3)
               segment "#{indent}*", :white, :blue
-            end.to_s
+            end
           end
         ]
 
