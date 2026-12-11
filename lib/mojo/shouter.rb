@@ -4,8 +4,8 @@ require "mojo/shouter/shout"
 
 module Mojo
   module Shouter
-    def out(*args, &block)
-      Shout.out self, *args, &block
+    def out(*, &)
+      Shout.out self, *, &
     end
     alias shout out
   end

@@ -5,8 +5,8 @@ require "benchmark"
 module Mojo
   module Console
     module Benchmark
-      def quick(reps = 100, &block)
-        ::Benchmark.bmbm { |b| b.report { reps.times(&block) } }
+      def quick(reps = 100, &)
+        ::Benchmark.bmbm { |b| b.report { reps.times(&) } }
         nil
       end
 

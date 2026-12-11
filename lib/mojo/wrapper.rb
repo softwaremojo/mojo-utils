@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module Mojo
+  # Adapted from Erik Veenstra's Ruby Monitor-Functions (Meta-Meta-Programming in Ruby).
+  # https://www.erikveen.dds.nl/monitorfunctions/index.html
   module Wrapper
     SEMAPHORE = Mutex.new
 
-    def wrap(*method_names, &block) # rubocop:disable Lint/UnusedMethodArgument
+    def wrap(*method_names, &)
       raise ArgumentError, "method_name is missing" if method_names.empty?
       raise ArgumentError, "block is missing" unless block_given?
 
@@ -96,12 +98,12 @@ module Mojo
       end
     end
 
-    def before(*method_names, &block)
-      around(*method_names, before: true, &block)
+    def before(*method_names, &)
+      around(*method_names, before: true, &)
     end
 
-    def after(*method_names, &block)
-      around(*method_names, after: true, &block)
+    def after(*method_names, &)
+      around(*method_names, after: true, &)
     end
 
     def around(*method_names, before: false, after: false)
@@ -112,6 +114,7 @@ module Mojo
         wrap(method_name) do |original, args, block, obj|
           yield obj, method_name, args, block if before
 
+          # tap_if is defined on `nil` so this is safe
           original&.call(*args, &block).tap_if(after) do # rubocop:disable Lint/SafeNavigationChain
             yield obj, method_name, args, block
           end

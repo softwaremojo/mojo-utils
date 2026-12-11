@@ -3,7 +3,7 @@
 require "amazing_print"
 require "mojo"
 
-Dir["#{__dir__}/console/*.rb"].sort.each do |file|
+Dir["#{__dir__}/console/*.rb"].each do |file|
   require "mojo/console/#{File.basename(file, '.rb')}"
 end
 

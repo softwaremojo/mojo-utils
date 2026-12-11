@@ -15,19 +15,20 @@ module Minitest
     FILE = __FILE__.sub(/.*?(?=test)/, "")
     METHOD = "block in assert_shout"
 
-    TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}"
-    TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}"
-    TITLE = "#{START}#{NL}#{TITLE_LEFT}.*?#{TITLE_RIGHT}"
+    TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}".freeze
+    TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}".freeze
+    TITLE = "#{START}#{NL}#{TITLE_LEFT}.*?#{TITLE_RIGHT}".freeze
 
-    BODY_LEFT = "#{RED}┃ #{BLANK} #{WHITE}"
-    BODY_RIGHT = "#{BLANK} #{RED} +┃#{BLANK}"
-    BODY = "#{BODY_LEFT} +.*? +#{BODY_RIGHT}"
+    BODY_LEFT = "#{RED}┃ #{BLANK} #{WHITE}".freeze
+    BODY_RIGHT = "#{BLANK} #{RED} +┃#{BLANK}".freeze
+    BODY = "#{BODY_LEFT} +.*? +#{BODY_RIGHT}".freeze
 
-    FOOTER_LEFT = "#{RED}┗━+#{BLANK} #{YELLOW}"
-    FOOTER_RIGHT = "#{BLANK} #{RED}━┛#{BLANK}"
+    FOOTER_LEFT = "#{RED}┗━+#{BLANK} #{YELLOW}".freeze
+    FOOTER_RIGHT = "#{BLANK} #{RED}━┛#{BLANK}".freeze
     FOOTER_CONTENT = "#{FILE} #{RED}━#{BLANK}#{YELLOW} " \
-                     "\\d+ #{RED}━#{BLANK}#{YELLOW} #{METHOD}"
-    FOOTER = "#{FOOTER_LEFT}#{FOOTER_CONTENT}#{FOOTER_RIGHT}#{NL}#{NL}#{FINISH}"
+                     "\\d+ #{RED}━#{BLANK}#{YELLOW} #{METHOD}".freeze
+    FOOTER = "#{FOOTER_LEFT}#{FOOTER_CONTENT}#{FOOTER_RIGHT}" \
+             "#{NL}#{NL}#{FINISH}".freeze
 
     def assert_shout(content, title: nil)
       assert_output shout_content(content, title) do

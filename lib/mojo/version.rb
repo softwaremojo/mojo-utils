@@ -11,6 +11,9 @@ module Mojo
   end
 
   def ruby_version
-    [(RUBY_ENGINE == "ruby" ? " " : RUBY_ENGINE), RUBY_ENGINE_VERSION].compact.join(" ")
+    [
+      (RUBY_ENGINE == "ruby" ? " " : RUBY_ENGINE),
+      RUBY_ENGINE_VERSION
+    ].compact.join(" ")
   end
 end

@@ -1,8 +1,7 @@
-require:
-  - rubocop-rake
+plugins: rubocop-rake
 
 AllCops:
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 3.4
   DisplayCopNames: true
   UseCache: true
   NewCops: enable
@@ -11,7 +10,7 @@ Layout/ExtraSpacing:
   Enabled: false
 
 Layout/LineLength:
-  Max: 100
+  Max: 90
 
 Lint/ElseLayout:
   Enabled: false

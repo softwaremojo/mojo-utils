@@ -42,7 +42,8 @@ module Mojo
         @pool.shutdown
       end
 
-      assert_operator 0.2, :>, elapsed, format("Elapsed time was too long: %.1f seconds", elapsed)
+      assert_operator 0.2, :>, elapsed,
+        format("Elapsed time was too long: %.1f seconds", elapsed)
     end
 
     test "pool size limits" do

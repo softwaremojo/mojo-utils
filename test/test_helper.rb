@@ -17,11 +17,11 @@ require "active_support/test_case"
 
 Minitest::Reporters.use! Minitest::Reporters::ProgressReporter.new
 
-Dir[File.expand_path("support/**/*.rb", __dir__)].sort.each(&method(:require))
+Dir[File.expand_path("support/**/*.rb", __dir__)].each(&method(:require))
 
 module Mojo
   class Test < ActiveSupport::TestCase
-    def self.context(desc, &block)
+    def self.context(desc, &)
       desc = desc.titleize.gsub(/\W/, "")
       klass = const_set(desc, Class.new(self))
 
@@ -31,7 +31,7 @@ module Mojo
         end
       end
 
-      klass.class_eval(&block)
+      klass.class_eval(&)
     end
   end
 end

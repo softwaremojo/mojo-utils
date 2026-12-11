@@ -4,7 +4,7 @@ require "rainbow/refinement"
 require "mojo/shouter/delegate_class"
 require "mojo/shouter/util"
 
-Dir.glob(File.expand_path("types/*.rb", __dir__)).sort.each do |path|
+Dir.glob(File.expand_path("types/*.rb", __dir__)).each do |path|
   require path
 end
 
@@ -21,12 +21,12 @@ module Mojo
       SHAPE
 
       class << self
-        def out(obj, *args, &block)
-          new(obj, *args, &block).out
+        def out(obj, *, &)
+          new(obj, *, &).out
         end
 
-        def content(obj, *args, &block)
-          new(obj, *args, &block).content
+        def content(obj, *, &)
+          new(obj, *, &).content
         end
       end
 
@@ -107,13 +107,17 @@ module Mojo
           return str.scan(/.{1,#{@limit}}/).map { |s| format s }
         end
 
-        parts = [recolour(str.to_s.__send__(pos == 1 ? :white : :yellow), BOX[pos][1], :red)]
+        parts = [recolour(
+          str.to_s.__send__(pos == 1 ? :white : :yellow),
+          BOX[pos][1],
+          :red
+        )]
 
         if pos == 2
           parts.unshift (BOX[pos][0] + (BOX[pos][1] * repeat(str))).red
-          parts.push (BOX[pos][1..-1]).red
+          parts.push BOX[pos][1..-1].red
         else
-          parts.unshift (BOX[pos][0..1]).red
+          parts.unshift BOX[pos][0..1].red
           parts.push ((BOX[pos][1] * repeat(str)) + BOX[pos][2]).red
         end
 
