@@ -4,12 +4,13 @@ require "simplecov"
 
 SimpleCov.start do
   enable_coverage :branch
-  add_filter %r{^/test/}
-  add_filter { |file| file.lines.count < 5 }
+  skip %r{^/test/}
+  skip { |file| file.lines.count < 5 }
 end
 
 require "pry"
 require "minitest/autorun"
+require "minitest/mock"
 require "minitest/reporters"
 require "minitest/benchmark"
 require "mojo/console"

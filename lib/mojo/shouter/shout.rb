@@ -21,12 +21,12 @@ module Mojo
       SHAPE
 
       class << self
-        def out(obj, *, &)
-          new(obj, *, &).out
+        def out(...)
+          new(...).out
         end
 
-        def content(obj, *, &)
-          new(obj, *, &).content
+        def content(...)
+          new(...).content
         end
       end
 
