@@ -14,7 +14,7 @@ module Mojo
 
         delegate :to_s, to: :@segments
 
-        def initialize(*args, &block)
+        def initialize(*args, &)
           params = args.extract_options!
 
           @context, @nesting, @pry_instance = args
@@ -24,29 +24,29 @@ module Mojo
             define_singleton_method(ivar) { instance_variable_get "@#{ivar}" }
           end
 
-          instance_eval(&block) if block_given?
+          instance_eval(&) if block_given?
         end
 
-        def segment(*args)
-          Segment.new(*args).tap do |segment|
+        def segment(*)
+          Segment.new(*).tap do |segment|
             @segments ? @segments << segment : @segments = segment
           end
         end
 
-        def pry_context(*args)
+        def pry_context(*)
           return unless @context and @nesting
 
-          segment "#{Pry.view_clip(@context)}#{":#{@nesting}" if @nesting.positive?}", *args
+          segment("#{Pry.view_clip(@context)}#{":#{@nesting}" if @nesting.positive?}", *)
         end
 
-        def pry_input_counter(*args)
+        def pry_input_counter(*)
           return unless @pry_instance
 
-          segment "pry:#{pry_input_count}", *args
+          segment("pry:#{pry_input_count}", *)
         end
 
-        def time(*args)
-          segment Time.parse(`date`).strftime("%l:%M:%S%P"), *args
+        def time(*)
+          segment(Time.parse(`date`).strftime("%l:%M:%S%P"), *)
         end
 
         private
@@ -78,8 +78,14 @@ module Mojo
             str =
               if content.size.positive?
                 next_colour = @next ? @next.background || :black : nil
-                { fg: colour, bg: background || :black }.inject(" #{content} ", &maybe_colour) +
-                  { fg: background || :black, bg: next_colour }.inject(SEPARATOR, &maybe_colour)
+                {
+                  fg: colour,
+                  bg: background || :black
+                }.inject(" #{content} ", &maybe_colour) +
+                  {
+                    fg: background || :black,
+                    bg: next_colour
+                  }.inject(SEPARATOR, &maybe_colour)
               end
 
             "#{str}#{@next || ' '}"

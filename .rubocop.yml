@@ -6,6 +6,9 @@ AllCops:
   UseCache: true
   NewCops: enable
 
+Layout/ArgumentAlignment:
+  Enabled: false
+
 Layout/ExtraSpacing:
   Enabled: false
 
