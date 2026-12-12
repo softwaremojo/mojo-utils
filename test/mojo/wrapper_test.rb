@@ -6,6 +6,35 @@ module Mojo
   class WrapperTest < Test
     RESULT = [] # rubocop:disable Style/MutableConstant
 
+    test "validates arguments independently of methods on the target" do
+      target = Module.new do
+        def self.validate_wrap_arguments
+          :unrelated
+        end
+      end
+
+      %i[wrap around].each do |operation|
+        error = assert_raises(ArgumentError) { target.public_send(operation) }
+        assert_equal "method_name is missing", error.message
+
+        error = assert_raises(ArgumentError) { target.public_send(operation, :foo) }
+        assert_equal "block is missing", error.message
+      end
+    end
+
+    test "accepts a block without calling predicate methods on it" do
+      target = Class.new do
+        def value = :original
+      end
+
+      callback = proc { :wrapped }
+      def callback.nil? = true
+
+      target.wrap :value, &callback
+
+      assert_equal :wrapped, target.new.value
+    end
+
     context "classes" do
       setup do
         RESULT.clear

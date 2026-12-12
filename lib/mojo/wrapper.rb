@@ -6,9 +6,14 @@ module Mojo
   module Wrapper
     SEMAPHORE = Mutex.new
 
-    def wrap(*method_names, &block)
+    VALIDATE_ARGUMENTS = lambda do |method_names, has_block|
       raise ArgumentError, "method_name is missing" if method_names.empty?
-      raise ArgumentError, "block is missing" unless block
+      raise ArgumentError, "block is missing" unless has_block
+    end
+    private_constant :VALIDATE_ARGUMENTS
+
+    def wrap(*method_names, &block)
+      VALIDATE_ARGUMENTS.call(method_names, block)
 
       SEMAPHORE.synchronize do
         method_names.flatten.each do |method_name|
@@ -107,8 +112,7 @@ module Mojo
     end
 
     def around(*method_names, before: false, after: false, &)
-      raise ArgumentError, "method_name is missing" if method_names.empty?
-      raise ArgumentError, "block is missing" unless block_given?
+      VALIDATE_ARGUMENTS.call(method_names, block_given?)
 
       method_names.flatten.each do |method_name|
         wrap(method_name) do |original, args, block, obj|
