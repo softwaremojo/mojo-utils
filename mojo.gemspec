@@ -10,7 +10,7 @@ Gem::Specification.new do |s|
   s.version     = Mojo::VERSION
   s.author      = "Sauce"
   s.email       = "sauce@softwaremojo.com"
-  s.homepage    = "github.com/softwaremojo/mojo-utils"
+  s.homepage    = "https://github.com/softwaremojo/mojo-utils"
   s.license     = "MIT"
 
   s.summary     = "SoftwareMojo REPL utilities"
@@ -22,12 +22,12 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = Gem::Requirement.new(">= 3.4")
 
-  s.add_dependency "activesupport", ">= 5", "<= 100"
-  s.add_dependency "amazing_print", ">= 1.2", "<= 100"
-  s.add_dependency "benchmark", ">= 0.5", "<= 100"
-  s.add_dependency "hirber", ">= 0.8", "<= 100"
-  s.add_dependency "rainbow", ">= 3.0", "<= 100"
-  s.add_dependency "unicode-display_width", ">= 1.8", "<= 100"
+  s.add_dependency "activesupport", ">= 7", "<= 100"
+  s.add_dependency "amazing_print", "~> 3"
+  s.add_dependency "benchmark", "~> 0"
+  s.add_dependency "hirber", "~> 0"
+  s.add_dependency "rainbow", "~> 3"
+  s.add_dependency "unicode-display_width", "~> 3"
 
   s.metadata["rubygems_mfa_required"] = "true"
 end
