@@ -6,13 +6,8 @@ Mojo started as a way to debug work codebases without adding anything to them: i
 
 ## Installation
 
-Mojo isn't on RubyGems yet, so build it from a checkout:
-
 ```sh
-git clone git@github.com:softwaremojo/mojo-utils.git
-cd mojo-utils
-gem build mojo.gemspec
-gem install mojo-utils-*.gem
+gem install mojo-utils
 ```
 
 The gem is called `mojo-utils`; the library is `mojo`.

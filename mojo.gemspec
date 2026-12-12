@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
-# Gemfury doesn't like __dir__
-lib = File.expand_path '../lib', __FILE__ # rubocop:disable Style/ExpandPathArguments
-$LOAD_PATH.unshift lib unless $LOAD_PATH.include? lib
-require 'mojo/version'
+require_relative 'lib/mojo/version'
 
 Gem::Specification.new do |s|
   s.name        = 'mojo-utils'
@@ -16,8 +13,8 @@ Gem::Specification.new do |s|
   s.summary     = 'SoftwareMojo REPL utilities'
   s.description = 'A library of useful ruby stuff'
 
-  s.files         = `git ls-files`.split "\n"
-  s.executables   = s.files.grep(%r{^bin/}) { |f| File.basename f }
+  # Ship only what's needed to run it; the tests and tooling stay in the repo.
+  s.files         = Dir['lib/**/*.rb', 'README.md', 'LICENSE']
   s.require_paths = ['lib']
 
   s.required_ruby_version = Gem::Requirement.new('>= 3.4')
@@ -28,5 +25,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'rainbow', '~> 3'
   s.add_dependency 'unicode-display_width', '~> 3'
 
+  s.metadata['source_code_uri'] = s.homepage
+  s.metadata['bug_tracker_uri'] = "#{s.homepage}/issues"
   s.metadata['rubygems_mfa_required'] = 'true'
 end
