@@ -33,9 +33,6 @@ Metrics/BlockLength:
 Style/AndOr:
   Enabled: false
 
-Style/Documentation:
-  Enabled: false
-
 Style/Encoding:
   Enabled: false
 

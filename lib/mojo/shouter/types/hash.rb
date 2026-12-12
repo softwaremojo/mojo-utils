@@ -2,6 +2,8 @@
 
 module Mojo
   module Shouter
+    # Small hashes of simple values stay on one line; larger or nested ones get
+    # one pair per line. Symbol keys use the +key:+ shorthand, as in source.
     module Types
       refine Hash do
         def single_line?(depth)

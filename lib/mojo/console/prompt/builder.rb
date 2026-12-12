@@ -7,6 +7,11 @@ using Rainbow
 module Mojo
   module Console
     module Prompt
+      # Builds one prompt line from coloured segments. The block is
+      # instance-evaluated so a prompt definition reads as a plain list of
+      # segments. Keyword arguments become readers on the builder, which lets
+      # the IRB and Pry prompts pass in what they know without a shared
+      # signature.
       class Builder
         def self.string(...)
           new(...).to_s
@@ -57,6 +62,8 @@ module Mojo
 
         private
 
+        # Pry renamed its input history from +input_array+ to +input_ring+;
+        # supporting both keeps the counter working across Pry versions.
         def pry_input_count
           return unless @pry_instance
 
@@ -64,11 +71,19 @@ module Mojo
           @pry_instance.__send__(method).count
         end
 
+        # One coloured block of the prompt. Segments form a linked list because
+        # each separator arrow is drawn in its own segment's background over
+        # the next segment's background, so a segment can't render without
+        # knowing its neighbour.
         class Segment
+          # Powerline's solid right arrow (U+E0B0).
           SEPARATOR = ''
 
           attr_reader :content, :colour, :background
 
+          # Without a colour, the content renders as blanks of the same width.
+          # Continuation prompts use that to keep multi-line input aligned under
+          # the first line without repeating its text.
           def initialize(content = nil, colour = nil, background = nil)
             content =
               case content

@@ -13,6 +13,9 @@ using Mojo::Shouter::Types
 
 module Mojo
   module Shouter
+    # One shout. Created per call because it records the caller's location
+    # when it's built. Values render through the Types refinements rather than
+    # +inspect+, so nested hashes and arrays are laid out one level per line.
     class Shout
       BOX = <<~SHAPE.split("\n").freeze
         ┏━┓
@@ -30,6 +33,8 @@ module Mojo
         end
       end
 
+      # Shouter's own files are skipped when finding the caller, so the footer
+      # names the code that shouted, not the shouting machinery.
       INTERNAL_PATHS = [
         __FILE__,
         File.expand_path('../shouter.rb', __dir__)
@@ -153,6 +158,8 @@ module Mojo
         ].min + 1
       end
 
+      # Asks the controlling terminal for its width, so the box fits the
+      # window even when stdout is captured or redirected.
       def window_width
         fd = IO.sysopen(`tty`.chomp, 'w')
         IO.new(fd, 'w').ioctl(OS::TIOCGWINSZ, window = [0, 0].pack('SS'))

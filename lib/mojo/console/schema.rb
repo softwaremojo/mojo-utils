@@ -4,9 +4,17 @@ require 'mojo/console/table'
 
 module Mojo
   module Console
+    # Summarises a table's schema as the database reports it, not as
+    # schema.rb records it, so constraints added outside migrations and drift
+    # between environments both show up.
+    #
+    # A section the adapter can't report says so instead of "None.", so a
+    # missing listing is never mistaken for a table without constraints.
     module Schema
       include Tables
 
+      # Uses Active Record's default connection unless +connection+ is given,
+      # for inspecting a second database or one Active Record doesn't manage.
       def describe_table(name, connection: nil)
         return print_table_schema(connection, name.to_s) if connection
 
@@ -91,6 +99,9 @@ module Mojo
         end
       end
 
+      # Older adapters lack newer predicates such as
+      # +supports_unique_constraints?+, so a missing predicate counts as
+      # unsupported rather than raising.
       def schema_supported?(adapter, feature)
         predicate = :"supports_#{feature}?"
         adapter.respond_to?(predicate) && adapter.public_send(predicate)

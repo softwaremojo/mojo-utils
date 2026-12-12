@@ -2,6 +2,7 @@
 
 module Mojo
   module Shouter
+    # Modules render by name.
     module Types
       refine Module do
         def __shout(*)

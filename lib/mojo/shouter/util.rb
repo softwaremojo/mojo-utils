@@ -2,6 +2,7 @@
 
 module Mojo
   module Shouter
+    # Decides whether a value is simple enough to print on one line.
     module Util
       SIMPLE_DATA_TYPES = [
         NilClass, FalseClass, TrueClass, Numeric, String, Symbol, Module

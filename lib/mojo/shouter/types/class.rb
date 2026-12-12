@@ -2,6 +2,8 @@
 
 module Mojo
   module Shouter
+    # Classes show their superclass, so you can see what you're dealing with.
+    # As a hash key the superclass is left out to keep the key short.
     module Types
       refine Class do
         def __shout(_depth = 0, key: false)

@@ -6,6 +6,9 @@ using Rainbow
 
 module Mojo
   module Console
+    # The IRB flavour of the prompt. IRB prompts are format strings built once,
+    # not procs called per line, so the context and line number come from
+    # IRB's own escapes (%m, %n) instead of the builder's live segments.
     module Prompt
       module_function
 

@@ -2,6 +2,8 @@
 
 module Mojo
   module Shouter
+    # Arrays of simple values stay on one line, as you'd write them; anything
+    # nested gets one element per line so the structure is readable.
     module Types
       refine Array do
         def __shout(depth = 0, *)

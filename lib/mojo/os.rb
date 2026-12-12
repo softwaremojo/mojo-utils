@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module Mojo
+  # Platform checks, and the request code Shouter passes to +ioctl+ to read
+  # the terminal's size. The code differs by platform.
   module OS
     class << self
       def windows?

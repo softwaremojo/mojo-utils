@@ -2,6 +2,10 @@
 
 module Mojo
   module Shouter
+    # A DelegateClass that remembers the class it wraps, so a shout can title
+    # it "Baz < DelegateClass(Bar)" rather than naming an anonymous class. It
+    # also keeps +shout+ and +out+ for itself instead of forwarding them, so
+    # shouting a delegator shouts the wrapper.
     module DelegateClass
       def DelegateClass(superclass) # rubocop:disable Naming/MethodName
         Class.new(Delegator).tap do |klass|

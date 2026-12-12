@@ -2,6 +2,8 @@
 
 module Mojo
   module Shouter
+    # Delegators render their JSON form, like other objects. They need their own
+    # refinement because Delegator isn't an Object subclass.
     module Types
       refine Delegator do
         def __shout(depth = 0, *)
