@@ -4,7 +4,7 @@
 # Kept apart from lib/mojo.rb so the gemspec can read the version without
 # loading Active Support and the core extensions.
 module Mojo
-  VERSION = '0.8.7'
+  VERSION = '0.9.0'
 
   module_function
 
