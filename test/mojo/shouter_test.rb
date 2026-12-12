@@ -45,11 +45,11 @@ module Mojo
       assert_equal :foo, result
     end
 
-    test "returns nil when called from pry" do
+    test "returns DevNull when called from Pry" do
       result = true
       capture_io { result = Pry::Testable::PryTester.new.eval(":foo.shout") }
 
-      assert_equal DevNull, result
+      assert_same DevNull, result
     end
 
     context "formatting" do

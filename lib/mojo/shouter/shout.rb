@@ -30,10 +30,19 @@ module Mojo
         end
       end
 
+      INTERNAL_PATHS = [
+        __FILE__,
+        File.expand_path("../shouter.rb", __dir__)
+      ].freeze
+      private_constant :INTERNAL_PATHS
+
       attr_reader :obj, :location
 
       def initialize(obj, *args)
-        @location = caller_locations[3]
+        @location = caller_locations.find do |frame|
+          !INTERNAL_PATHS.include? frame.path
+        end
+
         path = location.path.sub(%r{#{Dir.pwd}/}, "").sub(Dir.home, "~")
         label = "#{'#' if location.label =~ /\A[A-Za-z0-9_]+\z/}#{location.label}"
 

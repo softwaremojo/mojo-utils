@@ -2,7 +2,7 @@
 
 module Mojo
   # Adapted from Erik Veenstra's Ruby Monitor-Functions (Meta-Meta-Programming in Ruby).
-  # https://www.erikveen.dds.nl/monitorfunctions/index.html
+  # http://www.erikveen.dds.nl/monitorfunctions/
   module Wrapper
     SEMAPHORE = Mutex.new
 
