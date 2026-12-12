@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "ostruct"
 require "pry/testable"
 
 using Mojo::Shouter::Types

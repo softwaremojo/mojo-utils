@@ -7,6 +7,7 @@ gemspec
 group :test do
   gem "minitest-mock"
   gem "minitest-reporters", "~> 1.4"
+  gem "ostruct"
   gem "pry"
   gem "rake"
   gem "rubocop", require: false
