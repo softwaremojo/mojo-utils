@@ -37,19 +37,21 @@ module Mojo
           return unless @context and @nesting
 
           context = Pry.view_clip(@context)
-          suffix = ":#{@nesting}" if @nesting.positive?
-          segment("#{context}#{suffix}", *)
+          suffix = @nesting if @nesting.positive?
+
+          segment([context, suffix], *)
         end
 
         def pry_input_counter(*)
           return unless @pry_instance
 
-          segment("pry:#{pry_input_count}", *)
+          segment(["pry", pry_input_count], *)
         end
 
         def time(*)
           current_time = Time.parse(`date`)
           formatted_time = current_time.strftime("%l:%M:%S%P")
+
           segment(formatted_time, *)
         end
 
@@ -68,7 +70,13 @@ module Mojo
           attr_reader :content, :colour, :background
 
           def initialize(content = nil, colour = nil, background = nil)
-            @content = colour ? content.to_s : " " * content.to_s.size
+            content =
+              case content
+              when Array then content.compact.join(":")
+              else            content.to_s
+              end
+
+            @content = colour ? content : " " * content.size
             @colour = colour
             @background = background
             @next = nil
