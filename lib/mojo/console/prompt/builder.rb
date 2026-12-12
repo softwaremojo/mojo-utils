@@ -36,7 +36,9 @@ module Mojo
         def pry_context(*)
           return unless @context and @nesting
 
-          segment("#{Pry.view_clip(@context)}#{":#{@nesting}" if @nesting.positive?}", *)
+          context = Pry.view_clip(@context)
+          suffix = ":#{@nesting}" if @nesting.positive?
+          segment("#{context}#{suffix}", *)
         end
 
         def pry_input_counter(*)
@@ -46,7 +48,9 @@ module Mojo
         end
 
         def time(*)
-          segment(Time.parse(`date`).strftime("%l:%M:%S%P"), *)
+          current_time = Time.parse(`date`)
+          formatted_time = current_time.strftime("%l:%M:%S%P")
+          segment(formatted_time, *)
         end
 
         private
@@ -77,15 +81,15 @@ module Mojo
           def to_s
             str =
               if content.size.positive?
+                background_colour = background || :black
                 next_colour = @next ? @next.background || :black : nil
-                {
-                  fg: colour,
-                  bg: background || :black
-                }.inject(" #{content} ", &maybe_colour) +
-                  {
-                    fg: background || :black,
-                    bg: next_colour
-                  }.inject(SEPARATOR, &maybe_colour)
+
+                content_colours = { fg: colour, bg: background_colour }
+                separator_colours = { fg: background_colour, bg: next_colour }
+
+                rendered_content = content_colours.inject(" #{content} ", &maybe_colour)
+                rendered_separator = separator_colours.inject(SEPARATOR, &maybe_colour)
+                rendered_content + rendered_separator
               end
 
             "#{str}#{@next || ' '}"
