@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Resolve CGI before Amazing Print autoloads it and Active Support loads its escapes.
+require(RUBY_VERSION.start_with?('3.') ? 'cgi' : 'cgi/escape')
 require 'amazing_print'
 require 'mojo'
 
