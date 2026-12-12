@@ -10,8 +10,8 @@ Gem::Specification.new do |s|
   s.homepage    = 'https://github.com/softwaremojo/mojo-utils'
   s.license     = 'MIT'
 
-  s.summary     = 'SoftwareMojo REPL utilities'
-  s.description = 'A library of useful ruby stuff'
+  s.summary     = 'Ruby jiggery-pokery mojo'
+  s.description = 'Helpful jiggery-pokery for Ruby REPLs'
 
   # Ship only what's needed to run it; the tests and tooling stay in the repo.
   s.files         = Dir['lib/**/*.rb', 'README.md', 'LICENSE']
@@ -19,7 +19,7 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = Gem::Requirement.new('>= 3.4')
 
-  s.add_dependency 'activesupport', '>= 7', '<= 100'
+  s.add_dependency 'activesupport', '>= 7'
   s.add_dependency 'amazing_print', '~> 3'
   s.add_dependency 'benchmark', '~> 0'
   s.add_dependency 'rainbow', '~> 3'
