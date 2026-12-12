@@ -7,14 +7,11 @@ module Minitest
   module Assertions
     NL = '\n'
     START = '\A'
-    FINISH = '\z'
     COL = ->(n) { "\\e\\[#{n}m" }
     BLANK = COL[0]
     RED = COL[31]
     YELLOW = COL[33]
     WHITE = COL[37]
-    FILE = __FILE__.sub(/.*?(?=test)/, "")
-    METHOD = 'block(?: \(\d+ levels\))? in (?:Minitest::Assertions#)?assert_shout'
 
     TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}".freeze
     TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}".freeze
@@ -23,13 +20,6 @@ module Minitest
     BODY_LEFT = "#{RED}┃ #{BLANK} #{WHITE}".freeze
     BODY_RIGHT = "#{BLANK} #{RED} +┃#{BLANK}".freeze
     BODY = "#{BODY_LEFT} +.*? +#{BODY_RIGHT}".freeze
-
-    FOOTER_LEFT = "#{RED}┗━+#{BLANK} #{YELLOW}".freeze
-    FOOTER_RIGHT = "#{BLANK} #{RED}━┛#{BLANK}".freeze
-    FOOTER_CONTENT = "#{FILE} #{RED}━#{BLANK}#{YELLOW} " \
-                     "\\d+ #{RED}━#{BLANK}#{YELLOW} #{METHOD}".freeze
-    FOOTER = "#{FOOTER_LEFT}#{FOOTER_CONTENT}#{FOOTER_RIGHT}" \
-             "#{NL}#{NL}#{FINISH}".freeze
 
     def assert_shout(content, title: nil)
       with_shout_colour do
@@ -45,8 +35,7 @@ module Minitest
           prepare_title(title),
           content_line(nil),
           prepare_shout(content),
-          content_line(nil),
-          caller_locations(1, 1)[0].path.match(FILE) ? FOOTER : nil
+          content_line(nil)
         ].join(NL)
       }/m
     end

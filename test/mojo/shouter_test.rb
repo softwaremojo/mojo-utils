@@ -54,6 +54,19 @@ module Mojo
       assert_same DevNull, result
     end
 
+    test "shows the caller in the footer" do
+      stdout, = capture_io { shout_from_fixture }
+      text = stdout.gsub(/\e\[[0-9;]*m/, "")
+      footer = text.lines.find { |line| line.start_with?("┗") }
+
+      assert_match %r{test/mojo/shouter_test\.rb .*\bshout_from_fixture\b}, footer
+    end
+
+    def shout_from_fixture
+      :foo.shout
+    end
+    private :shout_from_fixture
+
     context "formatting" do
       context "simple types" do
         test "finite BigDecimal" do
