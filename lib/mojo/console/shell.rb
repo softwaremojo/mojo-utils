@@ -4,7 +4,7 @@ module Mojo
   module Console
     module Shell
       def paste
-        IO.popen("pbpaste", "r").read
+        IO.popen('pbpaste', 'r').read
       end
     end
   end

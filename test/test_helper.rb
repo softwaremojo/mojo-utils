@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "simplecov"
+require 'simplecov'
 
 SimpleCov.start do
   enable_coverage :branch
@@ -8,22 +8,22 @@ SimpleCov.start do
   skip { |file| file.lines.count < 5 }
 end
 
-require "pry"
-require "minitest/autorun"
-require "minitest/mock"
-require "minitest/reporters"
-require "minitest/benchmark"
-require "mojo/console"
-require "active_support/test_case"
+require 'pry'
+require 'minitest/autorun'
+require 'minitest/mock'
+require 'minitest/reporters'
+require 'minitest/benchmark'
+require 'mojo/console'
+require 'active_support/test_case'
 
 Minitest::Reporters.use! Minitest::Reporters::ProgressReporter.new
 
-Dir[File.expand_path("support/**/*.rb", __dir__)].each(&method(:require))
+Dir[File.expand_path('support/**/*.rb', __dir__)].each(&method(:require))
 
 module Mojo
   class Test < ActiveSupport::TestCase
     def self.context(desc, &)
-      desc = desc.titleize.gsub(/\W/, "")
+      desc = desc.titleize.gsub(/\W/, '')
       klass = const_set(desc, Class.new(self))
 
       klass.class_eval do

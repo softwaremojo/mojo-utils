@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "minitest/assertions"
-require "rainbow"
+require 'minitest/assertions'
+require 'rainbow'
 
 module Minitest
   module Assertions

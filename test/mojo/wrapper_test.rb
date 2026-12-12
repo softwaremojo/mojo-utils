@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-require "test_helper"
+require 'test_helper'
 
 module Mojo
   class WrapperTest < Test
     RESULT = [] # rubocop:disable Style/MutableConstant
 
-    test "validates arguments independently of methods on the target" do
+    test 'validates arguments independently of methods on the target' do
       target = Module.new do
         def self.validate_wrap_arguments
           :unrelated
@@ -15,14 +15,14 @@ module Mojo
 
       %i[wrap around].each do |operation|
         error = assert_raises(ArgumentError) { target.public_send(operation) }
-        assert_equal "method_name is missing", error.message
+        assert_equal 'method_name is missing', error.message
 
         error = assert_raises(ArgumentError) { target.public_send(operation, :foo) }
-        assert_equal "block is missing", error.message
+        assert_equal 'block is missing', error.message
       end
     end
 
-    test "accepts a block without calling predicate methods on it" do
+    test 'accepts a block without calling predicate methods on it' do
       target = Class.new do
         def value = :original
       end
@@ -35,7 +35,7 @@ module Mojo
       assert_equal :wrapped, target.new.value
     end
 
-    context "classes" do
+    context 'classes' do
       setup do
         RESULT.clear
 
@@ -43,13 +43,13 @@ module Mojo
           class << self
             def foo
               RESULT << [:class, :foo]
-              "class.foo"
+              'class.foo'
             end
           end
 
           def self.bar
             RESULT << [:class, :bar]
-            "class.bar"
+            'class.bar'
           end
 
           def foo(arg)
@@ -59,7 +59,7 @@ module Mojo
 
           def bar
             RESULT << [:class, :bar]
-            "class#bar"
+            'class#bar'
           end
         end
 
@@ -73,14 +73,14 @@ module Mojo
         end
       end
 
-      test "wrapping class instance methods" do
+      test 'wrapping class instance methods' do
         @class.before(:foo) { RESULT << [:class, :before] }
         @class.after(:foo, :bar) { RESULT << [:class, :after] }
 
         instance = @class.new
 
-        assert_equal "class#foo(qux)", instance.foo(:qux)
-        assert_equal "class#bar", instance.bar
+        assert_equal 'class#foo(qux)', instance.foo(:qux)
+        assert_equal 'class#bar', instance.bar
 
         assert_equal [
           [:class, :before],
@@ -91,12 +91,12 @@ module Mojo
         ], RESULT
       end
 
-      test "wrapping class methods" do
+      test 'wrapping class methods' do
         @class.eigenclass.before(:foo) { RESULT << [:class, :before] }
         @class.eigenclass.after(:foo, :bar) { RESULT << [:class, :after] }
 
-        assert_equal "class.foo", @class.foo
-        assert_equal "class.bar", @class.bar
+        assert_equal 'class.foo', @class.foo
+        assert_equal 'class.bar', @class.bar
 
         assert_equal [
           [:class, :before],
@@ -107,11 +107,11 @@ module Mojo
         ], RESULT
       end
 
-      test "wrapping subclass instance methods" do
+      test 'wrapping subclass instance methods' do
         @subclass.before(:foo) { RESULT << [:subclass, :before] }
         @subclass.after(:foo) { RESULT << [:subclass, :after] }
 
-        assert_equal "subclass#foo(quux)", @subclass.new.foo(:quux)
+        assert_equal 'subclass#foo(quux)', @subclass.new.foo(:quux)
         assert_equal [
           [:subclass, :before],
           [:subclass, :foo, :quux, :before],
@@ -121,15 +121,15 @@ module Mojo
         ], RESULT
       end
 
-      test "wrapping instance methods" do
+      test 'wrapping instance methods' do
         instance = @class.new
         other = @class.new
 
         instance.eigenclass.before(:foo) { RESULT << [:instance, :before] }
         instance.eigenclass.after(:foo) { RESULT << [:instance, :after] }
 
-        assert_equal "class#foo(instance)", instance.foo(:instance)
-        assert_equal "class#foo(other)", other.foo(:other)
+        assert_equal 'class#foo(instance)', instance.foo(:instance)
+        assert_equal 'class#foo(other)', other.foo(:other)
 
         assert_equal [
           [:instance, :before],
@@ -140,7 +140,7 @@ module Mojo
       end
     end
 
-    context "modules" do
+    context 'modules' do
       setup do
         RESULT.clear
 
@@ -162,11 +162,11 @@ module Mojo
         @class.include @module
       end
 
-      test "wrapping module methods" do
+      test 'wrapping module methods' do
         @module.before(:foo) { RESULT << [:module, :before] }
         @module.after(:foo, :bar) { RESULT << [:module, :after] }
 
-        assert_equal "module.foo()", @module.foo
+        assert_equal 'module.foo()', @module.foo
 
         assert_raises NoMethodError do
           @module.bar
@@ -174,7 +174,7 @@ module Mojo
 
         instance = @class.new
 
-        assert_equal "module.foo(bar)", instance.bar
+        assert_equal 'module.foo(bar)', instance.bar
         assert_raises NoMethodError do
           instance.foo
         end
@@ -192,7 +192,7 @@ module Mojo
       end
     end
 
-    context "main" do
+    context 'main' do
       setup do
         RESULT.clear
 
@@ -204,12 +204,12 @@ module Mojo
         end
       end
 
-      test "wrapping main methods" do
-        (main = TOPLEVEL_BINDING.eval("self")).extend @module
+      test 'wrapping main methods' do
+        (main = TOPLEVEL_BINDING.eval('self')).extend @module
         main.eigenclass.before(:foo) { RESULT << [:main, :before] }
         main.eigenclass.after(:foo) { RESULT << [:main, :after] }
 
-        assert_equal "module.foo(qux)", main.foo(:qux)
+        assert_equal 'module.foo(qux)', main.foo(:qux)
 
         assert_equal [
           [:main, :before],

@@ -9,7 +9,7 @@ module Mojo
         begin
           require lib_name
         rescue LoadError
-          require "rubygems/dependency_installer"
+          require 'rubygems/dependency_installer'
 
           Gem::DependencyInstaller.new.install gem_name
           require lib_name rescue nil # Well we tried

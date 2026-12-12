@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "rainbow/refinement"
+require 'rainbow/refinement'
 
 using Rainbow
 
@@ -45,12 +45,12 @@ module Mojo
         def pry_input_counter(*)
           return unless @pry_instance
 
-          segment(["pry", pry_input_count], *)
+          segment(['pry', pry_input_count], *)
         end
 
         def time(*)
           current_time = Time.parse(`date`)
-          formatted_time = current_time.strftime("%l:%M:%S%P")
+          formatted_time = current_time.strftime('%l:%M:%S%P')
 
           segment(formatted_time, *)
         end
@@ -65,18 +65,18 @@ module Mojo
         end
 
         class Segment
-          SEPARATOR = ""
+          SEPARATOR = ''
 
           attr_reader :content, :colour, :background
 
           def initialize(content = nil, colour = nil, background = nil)
             content =
               case content
-              when Array then content.compact.join(":")
+              when Array then content.compact.join(':')
               else            content.to_s
               end
 
-            @content = colour ? content : " " * content.size
+            @content = colour ? content : ' ' * content.size
             @colour = colour
             @background = background
             @next = nil

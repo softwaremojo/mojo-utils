@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "rainbow/refinement"
+require 'rainbow/refinement'
 
 using Rainbow
 
@@ -12,8 +12,8 @@ module Mojo
       def apply!
         IRB.conf[:PROMPT][:SHORT] = {
           PROMPT_I: "%n #{Builder::Segment::SEPARATOR * 3} ",
-          PROMPT_S: "%n%l ",
-          PROMPT_C: "%n   * ",
+          PROMPT_S: '%n%l ',
+          PROMPT_C: '%n   * ',
           RETURN: "#{Builder::Segment::SEPARATOR.red} %s\n"
         }
 
@@ -36,9 +36,9 @@ module Mojo
         Builder.string(version: version, pwd: pwd) do
           segment version,  :white,  :red
           segment pwd,      :yellow, :black
-          segment "%m",     :white,  :red
+          segment '%m',     :white,  :red
           time              :yellow, :black
-          segment "irb:%n", :white,  :red
+          segment 'irb:%n', :white,  :red
         end
       end
 
@@ -46,9 +46,9 @@ module Mojo
         Builder.string(version: version, pwd: pwd) do
           segment version
           segment pwd
-          segment "%m", :black, :black
+          segment '%m', :black, :black
           time
-          segment "    *", :white, :blue
+          segment '    *', :white, :blue
         end
       end
     end

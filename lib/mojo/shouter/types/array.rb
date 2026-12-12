@@ -5,8 +5,8 @@ module Mojo
     module Types
       refine Array do
         def __shout(depth = 0, *)
-          nl = Util.simple_data_types?(self) ? "" : "\n"
-          indent, ws = nl.empty? ? ["", " "] : ["  ", ""]
+          nl = Util.simple_data_types?(self) ? '' : "\n"
+          indent, ws = nl.empty? ? ['', ' '] : ['  ', '']
           depth += 1
           first = true
           result = "[#{nl}"

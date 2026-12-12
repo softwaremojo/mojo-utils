@@ -7,8 +7,8 @@ module Mojo
     SEMAPHORE = Mutex.new
 
     VALIDATE_ARGUMENTS = lambda do |method_names, has_block|
-      raise ArgumentError, "method_name is missing" if method_names.empty?
-      raise ArgumentError, "block is missing" unless has_block
+      raise ArgumentError, 'method_name is missing' if method_names.empty?
+      raise ArgumentError, 'block is missing' unless has_block
     end
     private_constant :VALIDATE_ARGUMENTS
 
@@ -22,7 +22,7 @@ module Mojo
             SecureRandom.public_send(
               (SecureRandom.respond_to?(:base36) ? :base36 : :base58), 8
             )
-          ].join "_"
+          ].join '_'
 
           module_eval <<~CODE, __FILE__, __LINE__ + 1
             method = instance_method(:#{method_name}) rescue nil                          # method = instance_method(:foobar) rescue nil

@@ -17,14 +17,14 @@ module Mojo
               unless defined?(@delegate_dc_obj)
                 return yield if block_given?
 
-                __raise__ ::ArgumentError, "not delegated"
+                __raise__ ::ArgumentError, 'not delegated'
               end
 
               @delegate_dc_obj
             end
 
             def __setobj__(obj)
-              __raise__ ::ArgumentError, "cannot delegate to self" if equal? obj
+              __raise__ ::ArgumentError, 'cannot delegate to self' if equal? obj
               @delegate_dc_obj = obj
             end
 

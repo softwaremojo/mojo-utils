@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "amazing_print"
-require "mojo"
+require 'amazing_print'
+require 'mojo'
 
 Dir["#{__dir__}/console/*.rb"].each do |file|
   require "mojo/console/#{File.basename(file, '.rb')}"

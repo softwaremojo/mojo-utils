@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "test_helper"
+require 'test_helper'
 
 module Mojo
   class ThreadPoolTest < Test
@@ -16,7 +16,7 @@ module Mojo
       @mutex = Mutex.new
     end
 
-    test "basic usage" do
+    test 'basic usage' do
       iterations = @pool_size * 3
       results = Array.new(iterations)
 
@@ -33,7 +33,7 @@ module Mojo
       assert_equal 1.upto(@pool_size * 3).to_a, results
     end
 
-    test "time savings" do
+    test 'time savings' do
       elapsed = time_taken do
         @pool_size.times do
           @pool.call { sleep 0.1 }
@@ -43,10 +43,10 @@ module Mojo
       end
 
       assert_operator 0.2, :>, elapsed,
-        format("Elapsed time was too long: %.1f seconds", elapsed)
+        format('Elapsed time was too long: %.1f seconds', elapsed)
     end
 
-    test "pool size limits" do
+    test 'pool size limits' do
       threads = Set.new
 
       1_000.times do
@@ -63,7 +63,7 @@ module Mojo
       assert_equal @pool_size, threads.size
     end
 
-    test "thread ids" do
+    test 'thread ids' do
       @id = nil
 
       @pool.call do

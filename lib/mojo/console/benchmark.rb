@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "benchmark"
+require 'benchmark'
 
 module Mojo
   module Console
