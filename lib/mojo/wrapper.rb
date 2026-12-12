@@ -1,104 +1,23 @@
 # frozen_string_literal: true
 
 module Mojo
-  # Adapted from Erik Veenstra's Ruby Monitor-Functions (Meta-Meta-Programming in Ruby).
-  # http://www.erikveen.dds.nl/monitorfunctions/
+  # Wraps existing methods in a block that receives the original method, its
+  # arguments, its block and the receiver. That allows tracing or patching
+  # code you don't own without editing it. It works for instance methods,
+  # class methods and module functions, and a method can be wrapped more than
+  # once.
+  #
+  # Each wrap prepends a small anonymous module that redefines the method, so
+  # the original stays untouched further up the ancestor chain, where +super+
+  # reaches it. Wrapping again prepends another layer on top.
+  #
+  # The idea was inspired by Erik Veenstra's Ruby Monitor-Functions
+  # (http://www.erikveen.dds.nl/monitorfunctions/); no code is shared.
   module Wrapper
-    SEMAPHORE = Mutex.new
-
-    VALIDATE_ARGUMENTS = lambda do |method_names, has_block|
-      raise ArgumentError, 'method_name is missing' if method_names.empty?
-      raise ArgumentError, 'block is missing' unless has_block
-    end
-    private_constant :VALIDATE_ARGUMENTS
-
-    def wrap(*method_names, &block)
-      VALIDATE_ARGUMENTS.call(method_names, block)
-
-      SEMAPHORE.synchronize do
-        method_names.flatten.each do |method_name|
-          previous_method_name = [
-            :_, :wrap, :previous, method_name,
-            SecureRandom.public_send(
-              (SecureRandom.respond_to?(:base36) ? :base36 : :base58), 8
-            )
-          ].join '_'
-
-          module_eval <<~CODE, __FILE__, __LINE__ + 1
-            method = instance_method(:#{method_name}) rescue nil                          # method = instance_method(:foobar) rescue nil
-
-            define_method(:#{previous_method_name}) do                                    # define_method(:__wrap_previous_foobar_zhf8oj9w) do
-              [method, block]                                                             #   [method, block]
-            end                                                                           # end
-
-            undef_method :__class rescue nil                                              # undef_method :__class rescue nil
-            undef_method :__is_a? rescue nil                                              # undef_method :__is_a? rescue nil
-
-            define_method :__class do                                                     # define_method :__class do
-              Object.instance_method(:class).bind(self).call                              #   Object.instance_method(:class).bind(self).call
-            end                                                                           # end
-
-            define_method :__is_a? do |klass|                                             # define_method :__is_a? do |klass|
-              Object.instance_method(:is_a?).bind(self).call klass                        #   Object.instance_method(:is_a?).bind(self).call klass
-            end                                                                           # end
-
-            unless :#{method_name} == :initialize                                         # unless :foobar == :initialize
-              undef_method :#{method_name} rescue nil                                     #   undef_method :foobar rescue nil
-            end                                                                           # end
-
-            def #{method_name}(*args, &blk)                                               # def foobar(*args, &blk)
-              context = if __is_a? Module                                                 #   context = if __is_a? Module
-                          eigenclass                                                      #               eigenclass
-                        elsif __class.respond_to? :#{previous_method_name}                #             elsif __class.respond_to? :__wrap_previous_foobar_zhf8oj9w
-                          __class                                                         #               __class
-                        else                                                              #             else
-                          self                                                            #               self
-                        end                                                               #             end
-
-              previous = nil                                                              #   previous = nil
-
-              if context.respond_to? :instance_method                                     #   if context.respond_to? :instance_method
-                previous = context.instance_method(:#{previous_method_name})              #     previous = context.instance_method(:__wrap_previous_foobar_zhf8oj9w)
-
-                begin                                                                     #     begin
-                  previous = previous.bind(_self ||= self)                                #       previous = previous.bind(_self ||= self)
-                rescue TypeError                                                          #     rescue TypeError
-                  retry if _self = _self.superclass                                       #       retry if _self = _self.superclass
-                end                                                                       #     end
-              else                                                                        #   else
-                previous = context.method(:#{previous_method_name})                       #     previous = context.method(:__wrap_previous_foobar_zhf8oj9w)
-              end                                                                         #   end
-
-              old, new = previous.call                                                    #   old, new = previous.call
-
-              old ||= context.superclass.instance_method(:#{method_name}) rescue nil      #   old ||= context.superclass.instance_method(:foobar) rescue nil
-
-              begin                                                                       #   begin
-                old &&= old.bind(_self ||= self)                                          #     old &&= old.bind(_self ||= self)
-              rescue TypeError                                                            #   rescue TypeError
-                retry if _self = _self.superclass                                         #     retry if _self = _self.superclass
-              end                                                                         #   end
-
-              new.call old, args, blk, self                                               #   new.call old, args, blk, self
-            end                                                                           # end
-
-            return unless instance_of? Module                                             # return unless instance_of? Module
-
-            # If our new method is already available publicly, the module has
-            # extended itself and we're good to go
-            return if singleton_methods.include? :#{previous_method_name}                 # return if singleton_methods.include? :__wrap_previous_foobar_zhf8oj9w
-
-            # If the original method isn't already a singleton method,
-            # it's not intended to be a module_function, so respect that
-            return unless singleton_methods.include? :#{method_name}                      # return unless singleton_methods.include? :foobar
-
-            class << self                                                                 # class << self
-              # Hush the redefinition warning from using module_function
-              undef_method :#{method_name}                                                #   undef_method :foobar
-            end                                                                           # end
-
-            module_function :#{method_name}, :#{previous_method_name}, :__class, :__is_a? # module_function :foobar, :__wrap_previous_foobar_zhf8oj9w, :__class, :__is_a?
-          CODE
+    def wrap(*method_names, &callback)
+      Wrapper.validate!(method_names, callback).each do |name|
+        Wrapper.targets(self, name).each do |target|
+          target.prepend Wrapper.layer(target, name, callback)
         end
       end
     end
@@ -111,17 +30,71 @@ module Mojo
       around(*method_names, after: true, &)
     end
 
-    def around(*method_names, before: false, after: false, &)
-      VALIDATE_ARGUMENTS.call(method_names, block_given?)
+    # Runs the block before or after the method, or both, without changing its
+    # result. The block receives the receiver, method name, arguments and
+    # block, which is usually all tracing needs.
+    def around(*method_names, before: false, after: false, &callback)
+      Wrapper.validate!(method_names, callback).each do |name|
+        wrap(name) do |original, args, block, receiver|
+          callback.call(receiver, name, args, block) if before
+          result = original&.call(*args, &block)
+          callback.call(receiver, name, args, block) if after
+          result
+        end
+      end
+    end
 
-      method_names.flatten.each do |method_name|
-        wrap(method_name) do |original, args, block, obj|
-          yield obj, method_name, args, block if before
+    # The helpers are Wrapper's own singleton methods, so they never become
+    # methods on the modules Wrapper is mixed into, where they could clash
+    # with the code being wrapped.
+    class << self
+      def validate!(method_names, callback)
+        method_names = method_names.flatten
+        raise ArgumentError, 'method_name is missing' if method_names.empty?
+        raise ArgumentError, 'block is missing' unless callback
 
-          # tap_if is defined on `nil` so this is safe
-          original&.call(*args, &block).tap_if(after) do # rubocop:disable Lint/SafeNavigationChain
-            yield obj, method_name, args, block
+        method_names
+      end
+
+      # A module_function exists twice: as a private instance method and as a
+      # public method on the module itself. Wrap whichever copies exist, so
+      # callers of either see the wrapper.
+      def targets(mod, name)
+        return [mod] if mod.is_a?(Class)
+
+        singleton = mod.singleton_class.method_defined?(name)
+        instance = mod.method_defined?(name) || mod.private_method_defined?(name)
+
+        [(mod if instance || !singleton), (mod.singleton_class if singleton)].compact
+      end
+
+      # The layer finds the original through its own position in the ancestor
+      # chain, so stacked layers each call the one beneath them. A method that
+      # doesn't exist yet has no original, and the callback gets nil.
+      def layer(target, name, callback)
+        visibility = visibility(target, name)
+
+        Module.new do |layer|
+          method = proc do |*args, &block|
+            original = layer.instance_method(name).bind(self).super_method
+            callback.call(original, args, block, self)
           end
+          # Lets keyword arguments travel through the args array to the original.
+          method.ruby2_keywords
+
+          define_method(name, &method)
+          send(visibility, name)
+        end
+      end
+
+      private
+
+      # The wrapper keeps the original's visibility, so a wrapped private
+      # method stays private.
+      def visibility(target, name)
+        if target.private_method_defined?(name) then :private
+        elsif target.protected_method_defined?(name) then :protected
+        else :public
         end
       end
     end
