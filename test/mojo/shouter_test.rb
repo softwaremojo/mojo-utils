@@ -21,8 +21,10 @@ module Mojo
     )
 
     test "block takes precedence over argument" do
-      assert_output shout_content("true", "TrueClass < Object") do
-        false.shout { true }
+      with_shout_colour do
+        assert_output shout_content("true", "TrueClass < Object") do
+          false.shout { true }
+        end
       end
     end
 

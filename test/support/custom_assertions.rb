@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/assertions"
+require "rainbow"
 
 module Minitest
   module Assertions
@@ -13,7 +14,7 @@ module Minitest
     YELLOW = COL[33]
     WHITE = COL[37]
     FILE = __FILE__.sub(/.*?(?=test)/, "")
-    METHOD = "block in assert_shout"
+    METHOD = 'block(?: \(\d+ levels\))? in (?:Minitest::Assertions#)?assert_shout'
 
     TITLE_LEFT = "#{RED}┏━#{BLANK} #{YELLOW}".freeze
     TITLE_RIGHT = "#{BLANK} #{RED}━+┓#{BLANK}".freeze
@@ -31,8 +32,10 @@ module Minitest
              "#{NL}#{NL}#{FINISH}".freeze
 
     def assert_shout(content, title: nil)
-      assert_output shout_content(content, title) do
-        yield.shout
+      with_shout_colour do
+        assert_output shout_content(content, title) do
+          yield.shout
+        end
       end
     end
 
@@ -49,6 +52,14 @@ module Minitest
     end
 
     private
+
+    def with_shout_colour
+      colour_enabled = Rainbow.enabled
+      Rainbow.enabled = true
+      yield
+    ensure
+      Rainbow.enabled = colour_enabled
+    end
 
     def prepare_title(content)
       return TITLE unless content
