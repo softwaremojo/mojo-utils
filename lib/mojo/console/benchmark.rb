@@ -10,8 +10,8 @@ module Mojo
         nil
       end
 
-      def timer
-        puts(::Benchmark.measure { yield })
+      def timer(&)
+        puts ::Benchmark.measure(&)
       end
     end
   end

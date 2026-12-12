@@ -34,7 +34,7 @@ module CoreExt
 
         @result = nil
 
-        @block = ->(obj) {
+        @block = lambda { |obj|
           @mock.call
           @result = obj
         }

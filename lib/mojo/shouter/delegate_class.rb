@@ -7,8 +7,8 @@ module Mojo
         Class.new(Delegator).tap do |klass|
           methods = superclass.instance_methods
           methods -= ::Delegator.public_api
-          methods -= [:to_s, :inspect, :=~, :!~, :===]
-          methods -= [:shout, :out]
+          methods -= %i[to_s inspect =~ !~ ===]
+          methods -= %i[shout out]
 
           klass.module_eval do
             mattr_reader :delegate_class, default: superclass

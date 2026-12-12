@@ -6,7 +6,7 @@ module CoreExt
   module Object
     class InterestingMethodsTest < ActiveSupport::TestCase
       test 'is a method on all objects' do
-        [:interesting_methods, :im].each do |method|
+        %i[interesting_methods im].each do |method|
           assert_respond_to ::Object.new, method
           assert_respond_to ::Object, method
           assert_respond_to Module, method

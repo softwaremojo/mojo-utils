@@ -9,14 +9,8 @@ AllCops:
 Layout/ArgumentAlignment:
   Enabled: false
 
-Layout/ExtraSpacing:
-  Enabled: false
-
 Layout/LineLength:
   Max: 90
-
-Lint/ElseLayout:
-  Enabled: false
 
 Metrics/AbcSize:
   Enabled: false
@@ -33,16 +27,7 @@ Metrics/PerceivedComplexity:
 Metrics/ClassLength:
   Enabled: false
 
-Metrics/ModuleLength:
-  Enabled: false
-
 Metrics/BlockLength:
-  Enabled: false
-
-Naming/MethodParameterName:
-  Enabled: false
-
-Style/AccessModifierDeclarations:
   Enabled: false
 
 Style/AndOr:
@@ -51,35 +36,11 @@ Style/AndOr:
 Style/Documentation:
   Enabled: false
 
-Style/DoubleNegation:
-  Enabled: false
-
 Style/Encoding:
-  Enabled: false
-
-Style/EvalWithLocation:
-  Enabled: false
-
-Style/ExplicitBlockArgument:
-  Enabled: false
-
-Style/Lambda:
   Enabled: false
 
 Style/Not:
   Enabled: false
 
-Style/ParallelAssignment:
-  Enabled: false
-
-Style/PerlBackrefs:
-  Enabled: false
-
 Style/RescueModifier:
-  Enabled: false
-
-Style/SlicingWithRange:
-  Enabled: false
-
-Style/SymbolArray:
   Enabled: false

@@ -106,7 +106,7 @@ module Mojo
           private
 
           def maybe_colour
-            ->(str, (type, colour)) {
+            lambda { |str, (type, colour)|
               colour ? str.public_send(type, colour) : str
             }
           end

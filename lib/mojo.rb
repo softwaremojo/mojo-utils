@@ -6,7 +6,9 @@ require 'active_support/core_ext'
 require 'mojo/version'
 
 module Mojo
-  module_function def top_level
+  module_function
+
+  def top_level
     TOPLEVEL_BINDING.eval 'self'
   end
 end
