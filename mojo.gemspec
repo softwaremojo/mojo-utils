@@ -25,7 +25,6 @@ Gem::Specification.new do |s|
   s.add_dependency 'activesupport', '>= 7', '<= 100'
   s.add_dependency 'amazing_print', '~> 3'
   s.add_dependency 'benchmark', '~> 0'
-  s.add_dependency 'hirber', '~> 0'
   s.add_dependency 'rainbow', '~> 3'
   s.add_dependency 'unicode-display_width', '~> 3'
 
