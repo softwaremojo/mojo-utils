@@ -1,5 +1,7 @@
 # mojo-utils
 
+[![CI](https://github.com/softwaremojo/mojo-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/softwaremojo/mojo-utils/actions/workflows/ci.yml)
+
 Helpful jiggery-pokery for Ruby REPLs.
 
 Mojo started as a way to debug work codebases without adding anything to them: it loads from `~/.irbrc` or `~/.pryrc`, never from an application's Gemfile. It's a personal toolkit, shared in case it's useful to someone else. It tracks current releases of its dependencies and drops older Rubies soon after a new major version settles, so expect breaking changes. It requires Ruby 3.4 or newer.
