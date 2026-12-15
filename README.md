@@ -23,34 +23,45 @@ require 'mojo/console'
 
 That extends the REPL's main object with the console helpers below, installs a prompt and turns on [Amazing Print](https://github.com/amazing-print/amazing_print). Require plain `mojo` instead to get only the core extensions (`shout`, `tap_if`, `interesting_methods`, `wrap` and `ThreadPool`), without the prompt or console helpers.
 
-In a Bundler-managed console, such as `rails console`, Mojo isn't part of the application's bundle, so your startup file has to reach outside the bundle to load it.
+In a Bundler-managed console, such as `rails console`, Mojo isn't part of the application's bundle, so your startup file has to reach outside the bundle to load it. This can't live in the gem, because it runs before the gem can load. Wrap the require like this:
+
+```ruby
+# ~/.pryrc or ~/.irbrc
+retried = false
+
+begin
+  require 'mojo/console'
+rescue LoadError
+  # Give up quietly the second time, so the session still starts without Mojo.
+  unless retried
+    # Undo Bundler's hold on RubyGems so gems outside the bundle can load.
+    Gem.post_reset_hooks.reject! do |hook|
+      hook.source_location.first =~ %r{/bundler/}
+    end if defined? Bundler
+
+    Gem.clear_paths
+
+    begin
+      old_verbose, $VERBOSE = $VERBOSE, nil
+      load 'rubygems/core_ext/kernel_require.rb'
+      load 'rubygems/core_ext/kernel_gem.rb'
+    ensure
+      $VERBOSE = old_verbose
+    end
+
+    if Gem.respond_to? :discover_gems_on_require
+      Gem.discover_gems_on_require = true
+    end
+
+    retried = true
+    retry
+  end
+end
+```
 
 ### The prompt
 
 The prompt shows the Ruby, working directory, context, time and input counter on every line, so you can tell at a glance which project and Ruby a session belongs to. Its separators and Ruby glyph come from [Powerline](https://github.com/powerline/fonts) and [Nerd Fonts](https://www.nerdfonts.com), so your terminal needs a patched font to render them.
-
-### A Pry print hook
-
-From Pry, `shout` returns `Mojo::DevNull` instead of the value it printed, so a print hook can skip echoing the same value a second time. The same hook can show Active Record results with `table`:
-
-```ruby
-# ~/.pryrc
-old_print = Pry.config.print
-
-Pry.config.print = proc do |output, value, pry|
-  next if value == Mojo::DevNull
-
-  rows =
-    if defined?(ActiveRecord::Base)
-      case value
-      when ActiveRecord::Base then [value]
-      when ActiveRecord::Relation, ActiveRecord::Result then value
-      end
-    end
-
-  rows ? Mojo.top_level.table(rows) : old_print.call(output, value, pry)
-end
-```
 
 ## Debugging
 
@@ -197,7 +208,26 @@ A section the adapter can't report says so instead of "None.", so a missing list
 
 - `install(lib, gem = lib)` requires a library, installing its gem first if needed, so you can pull in a profiler without editing a Gemfile. Under Bundler the freshly installed gem may still be unloadable.
 - `paste` returns the macOS clipboard's text, for working with something copied from a browser or a log.
+- `source_for(object, :method)` opens a method's definition in your editor and returns its file and line. The editor is Pry's `editor` setting when that's a command, else `$VISUAL` or `$EDITOR`, and it's given the location as `file:line`.
 - `Mojo::ThreadPool.new(5)` fans out slow, IO-bound work: `pool.call { fetch(id) }` for each job, then `pool.shutdown` to wait for them.
+
+### Pry
+
+When Pry is loaded, the console also gets a print hook that:
+
+- shows Active Record records, relations, query results and arrays of records with `table`;
+- skips the echo after a `shout`, which returns `Mojo::DevNull` from Pry for this reason;
+- prints an `ActiveSupport::SafeBuffer` as a string, marked "(HTML safe)".
+
+Anything else goes to the print hook that was set before, which is Amazing Print's. Under Rails, each session also sends Rails and Active Record logging to the console while it's open and puts the original loggers back when it closes.
+
+It adds these commands:
+
+- `pwd`, `chdir [dir]` and `dir [path]` show, change and list directories. `chdir` with no argument goes home.
+- `copy [text]` copies the text, or else the last result, to the clipboard, and `ep` evaluates the clipboard's contents. Both rely on macOS's `pbcopy` and `pbpaste`.
+- `clear` clears the screen and, under Rails, shows the Rails environment again.
+- `h` shows the last 20 commands, `hg <expr>` the last 20 that match, `hG <expr>` every match ever, and `hr <number>` runs one again.
+- With pry-byebug loaded, single letters for `whereami`, `step`, `next`, `continue`, `finish`, `up`, `down` and `break`, and `fr` for `frame`.
 
 ### Rails
 
