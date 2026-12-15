@@ -1,0 +1,45 @@
+# Shared Dependabot setup (see dependabot-setup/README.md): weekly, Monday 04:48 Brisbane,
+# minor and patch grouped per ecosystem, majors one at a time, 3-day cooldown.
+# A gem with no Gemfile.lock: Bundler updates only move the gemspec and Gemfile ranges when a
+# release falls outside them, so expect few PRs.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:48"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 20
+    cooldown:
+      default-days: 3
+    # Conventional Commits titles ("chore(deps): …", "chore(deps-dev): …"), which squash
+    # merges turn into main's commit subject.
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      bundler:
+        update-types: [minor, patch]
+      bundler-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:48"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 20
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        update-types: [minor, patch]
