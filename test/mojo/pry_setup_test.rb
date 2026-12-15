@@ -33,7 +33,7 @@ module Mojo
       output = StringIO.new
       @printer.call(output, '<b>hi</b>'.html_safe, nil)
 
-      assert_match(/<b>hi<\/b>.* \(HTML safe\)$/, output.string)
+      assert_match(%r{<b>hi</b>.* \(HTML safe\)$}, output.string)
       assert_empty @fallback_calls
     end
 
